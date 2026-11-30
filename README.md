@@ -31,7 +31,7 @@ track record that runs for 4 to 6 weeks before launch.
 
 All sources are free and need no API keys.
 
-## Cities (v1)
+## Cities
 
 | Key | Kalshi series | Settles on |
 |---|---|---|
@@ -41,9 +41,21 @@ All sources are free and need no API keys.
 | AUS | KXHIGHAUS | Austin Bergstrom (CLIAUS) |
 | DEN | KXHIGHDEN | Denver Intl (CLIDEN) |
 | PHL | KXHIGHPHIL | Philadelphia Intl (CLIPHL) |
+| LAX | KXHIGHLAX | Los Angeles Intl (CLILAX) |
+| DC | KXHIGHTDC | Reagan National (CLIDCA) |
+| BOS | KXHIGHTBOS | Boston Logan (CLIBOS) |
+| ATL | KXHIGHTATL | Atlanta Hartsfield (CLIATL) |
+| LAS | KXHIGHTLV | Las Vegas Harry Reid (CLILAS) |
+| DFW | KXHIGHTDAL | Dallas/Fort Worth (CLIDFW) |
+| PHX | KXHIGHTPHX | Phoenix Sky Harbor (CLIPHX) |
+| SFO | KXHIGHTSFO | San Francisco Intl (CLISFO) |
+| OKC | KXHIGHTOKC | Oklahoma City Will Rogers (CLIOKC) |
+| HOU | KXHIGHTHOU | Houston Hobby (CLIHOU) |
+| SAT | KXHIGHTSATX | San Antonio Intl (CLISAT) |
+| SEA | KXHIGHTSEA | Seattle-Tacoma (CLISEA) |
 
-Kalshi now lists about 50 daily-high series (Houston, Boston, DC, Atlanta, Dallas,
-LA, Seattle and many international cities). Add a city by adding a line to
+The 12 added on Nov 30 were picked by Kalshi trading volume. Still not covered: Minneapolis,
+Louisville, New Orleans, San Diego, Newark, Trenton and about 25 international cities. Add a city by adding a line to
 `CITIES` in `dewpoint/config.py`. `python -m dewpoint discover` prints the live list.
 
 Note: Kalshi's rules now say the value comes "according to The Weather Company"
