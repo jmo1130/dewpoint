@@ -36,6 +36,10 @@ window.DEWPOINT = {
     foundingMonthly: "",// https://buy.stripe.com/... $19 per month, first 100
     customerPortal: ""  // https://billing.stripe.com/p/login/...
   },
+  // Core founding-seat waitlist (no payment). Signups join the Beehiiv list
+  // with utm_campaign=<campaign> and utm_content=monthly, annual or undecided.
+  // In Beehiiv: Audience > Segments, condition UTM Campaign = core-waitlist.
+  waitlist: { campaign: "core-waitlist" },
   foundingSeats: 100,
   foundingTaken: 0,
 
