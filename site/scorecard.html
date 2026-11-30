@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scorecard · Dewpoint</title>
+<meta name="description" content="Every Dewpoint forecast graded against the settled high and the market's own odds.">
+<meta property="og:title" content="Scorecard · Dewpoint">
+<meta property="og:description" content="Every Dewpoint forecast graded against the settled high and the market's own odds.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://dewpoint.markets/scorecard">
+<meta property="og:url" content="https://dewpoint.markets/scorecard">
+<meta property="og:site_name" content="Dewpoint">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F1E24">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head dark">
+<div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Dewpoint home">
+<svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M46.8 56.5 C43.8 51 47.6 46.2 43.1 41.6 C39.4 37.9 36.9 34.6 32.6 30.5" stroke="#F0675C" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M15.2 56.5 C18.9 51.2 16.3 46.7 21.4 41.9 C25.1 38.5 28.3 34.7 32.4 30.6" stroke="#4CC38A" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M32.5 30.5 C30.9 24.2 33.8 19.3 29.2 12.4" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="32.5" cy="30.5" r="3.8" fill="#FFFFFF"/><rect x="4" y="4" width="56" height="56" rx="10" stroke="#FFFFFF" stroke-width="3" fill="none"/></svg>
+<span>Dewpoint</span>
+</a>
+<nav class="nav" aria-label="Main">
+<a href="scorecard.html" aria-current="page">Scorecard</a>
+<a href="index.html#how">Methods</a>
+<a href="index.html#pricing">Pricing</a>
+<a href="faq.html">FAQ</a>
+<a class="btn btn-green" href="index.html#join">Get the free board</a>
+</nav>
+</div>
+</header>
+<main id="main" data-scorecard>
+<div class="wrap page-head">
+<span class="badge" data-sc-sample hidden>Sample data</span>
+<h1 data-sc-title>Public scorecard</h1>
+<p data-sc-range>Every forecast graded against the settled high and the market’s own odds.</p>
+</div>
+
+<div class="wrap" data-sc-empty hidden style="padding-bottom:64px">
+<div class="empty">
+<span class="badge">Not started</span>
+<h2>The track record starts <span data-track-start>Dec 7, 2026</span>.</h2>
+<p>From that day, every fair value we publish is timestamped at the market’s 11:00 a.m. ET snapshot, never edited, and graded here after the NWS Daily Climate Report settles each city. Wins and misses both stay up.</p>
+<p>We will score ourselves with the Brier score over every bracket, a reliability diagram, and skill against the market’s implied probabilities. <a href="scorecard.html?sample=1">See how the page will look with sample data</a>.</p>
+<a class="btn btn-solid btn-lg" href="index.html#join">Get the free board</a>
+</div>
+</div>
+
+<div data-sc-live hidden>
+<div class="wrap" style="padding-bottom:24px"><div class="kpis" data-sc-kpis></div></div>
+
+<div class="wrap grid2" style="padding-bottom:32px">
+<div class="panel">
+<h2>Calibration: when we say 35%, how often it happens</h2>
+<div class="legend"><span><span style="color:#127A55">●</span> Dewpoint</span><span><span style="color:#C8372D">◆</span> Market</span><span>Diagonal = perfect calibration</span></div>
+<svg viewBox="0 0 540 400" style="width:100%;height:auto" role="img" aria-label="Reliability diagram comparing Dewpoint and market calibration" data-sc-reliability></svg>
+</div>
+<div class="panel">
+<h2>Rolling 7-day Brier</h2>
+<div class="legend"><span><span style="color:#127A55">━</span> Dewpoint</span><span><span style="color:#C8372D">━</span> Market</span><span>Lower is better</span></div>
+<svg viewBox="0 0 660 280" style="width:100%;height:auto" role="img" aria-label="Rolling 7-day Brier score for Dewpoint and the market" data-sc-rolling></svg>
+</div>
+</div>
+
+<div class="wrap grid2" style="padding-bottom:32px">
+<div class="tblock">
+<h2>By city</h2>
+<div class="tscroll"><table class="data">
+<thead><tr><th>City</th><th class="r">Dewpoint</th><th class="r">Market</th><th style="width:40%">Skill vs market</th></tr></thead>
+<tbody data-sc-cities></tbody>
+</table></div>
+<p class="note">Skill = 1 − Dewpoint Brier ÷ market Brier. Positive means sharper than the market.</p>
+</div>
+<div class="tblock">
+<h2>Latest settles, <span data-sc-settles-date></span></h2>
+<div class="tscroll"><table class="data">
+<thead><tr><th>City</th><th class="r">CLI high</th><th>Settled</th><th class="r">Dewpoint</th><th class="r">Market</th></tr></thead>
+<tbody data-sc-settles></tbody>
+</table></div>
+<p class="note">Probability each side gave the bracket that settled. Green where we gave it more than the market did.</p>
+</div>
+</div>
+</div>
+
+<div class="band" style="background:var(--mist)">
+<div class="wrap" style="padding-top:24px;padding-bottom:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)">
+<span>Brier score over all brackets, each city-day; lower is better. Market probability is the bracket’s mid price at the 11:00 a.m. ET snapshot, the day before, normalised to sum to 100%. Every forecast is stored with that snapshot and never edited. <a href="#" data-sc-csv hidden>Download the full history as CSV</a></span>
+<a href="index.html#join" style="font-weight:600">Get the free board</a>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+<div class="wrap foot-bar">
+<span><strong>Dewpoint</strong>&nbsp;&nbsp;Forecasts that settle.</span>
+<nav aria-label="Footer">
+<a href="scorecard.html">Scorecard</a>
+<a href="faq.html">FAQ</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="terms.html">Terms</a>
+<a href="privacy.html">Privacy</a>
+<a href="mailto:desk@dewpoint.markets" data-contact>desk@dewpoint.markets</a>
+</nav>
+</div>
+<p class="wrap foot-legal">Dewpoint publishes weather research, not financial, investment or trading advice. Event contracts carry risk of total loss. Past forecast accuracy does not guarantee future results. Dewpoint is not affiliated with, endorsed by, or sponsored by Kalshi or the National Weather Service. &copy; <span data-year>2026</span> Dewpoint.</p>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/*
+  Dewpoint site settings. This is the only file you need to edit to go live.
+  Every value left as "" keeps a safe placeholder on the page.
+*/
+window.DEWPOINT = {
+  // Contact address shown in the footer and on the legal pages.
+  // Primary domain: dewpoint.markets. A .com fallback and social handle are still to be chosen.
+  contactEmail: "desk@dewpoint.markets",
+
+  // Newsletter signup. provider is "beehiiv" or "substack".
+  // publicationUrl is your publication's home, for example
+  //   "https://dewpoint.beehiiv.com"  or  "https://dewpoint.substack.com".
+  // The signup form sends readers to that publication's subscribe page with
+  // their email filled in. Leave it "" and the form says signup opens soon.
+  newsletter: {
+    provider: "beehiiv",
+    publicationUrl: ""
+  },
+
+  // Live engine data. false keeps the forecast track record private: the home
+  // page shows a labelled sample board and the scorecard shows "starts" until
+  // you flip this to true (and delete .vercelignore so the feed is deployed).
+  liveData: false,
+
+  // Paid plans. Keep paidOpen false until the track record shows an edge.
+  // While false, the Core buttons collect founding-list emails instead of
+  // taking payment. Paste Stripe Payment Links here when you open Core.
+  paidOpen: false,
+  stripe: {
+    coreMonthly: "",    // https://buy.stripe.com/... $29 per month
+    coreYearly: "",     // https://buy.stripe.com/... $290 per year
+    foundingMonthly: "",// https://buy.stripe.com/... $19 per month, first 100
+    customerPortal: ""  // https://billing.stripe.com/p/login/...
+  },
+  foundingSeats: 100,
+  foundingTaken: 0,
+
+  // Date the public track record begins (YYYY-MM-DD). Shown on the scorecard.
+  trackRecordStart: "2026-12-01"
+};

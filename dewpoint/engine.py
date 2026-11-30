@@ -267,7 +267,7 @@ def discover():
         print(f"{t:<16} {s.get('title','')[:50]:<50} {srcs}")
 
 
-# ---------- website feed (data contract in dewpoint-site/README.md) ----------
+# ---------- website feed (data contract in site/README.md) ----------
 
 SITE_LEAD = 1   # the published board is tomorrow's, snapshotted at the 11 AM ET run
 
