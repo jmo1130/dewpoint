@@ -90,8 +90,8 @@
 
     var s = C.stripe || {};
     var coreLink = yearly ? s.coreYearly : s.coreMonthly;
-    wirePlanButton($("[data-plan=core]"), coreLink, "Start Core", "Join the Core waitlist");
-    wirePlanButton($("[data-plan=founding]"), s.foundingMonthly, "Claim a founding seat", "Reserve a founding seat");
+    wirePlanButton($("[data-plan=core]"), coreLink, "Start Core", "Reserve a founding seat");
+    wirePlanButton($("[data-plan=founding]"), s.foundingMonthly, "Claim a founding seat", "Reserve the $19 rate");
   }
   function wirePlanButton(btn, link, openLabel, closedLabel) {
     if (!btn) return;
@@ -100,7 +100,7 @@
       btn.textContent = openLabel;
       btn.removeAttribute("data-intent");
     } else {
-      btn.href = "#join";
+      btn.href = "#reserve";
       btn.textContent = closedLabel;
       btn.setAttribute("data-intent", btn.getAttribute("data-plan") === "founding" ? "founding" : "core-waitlist");
     }
@@ -110,15 +110,59 @@
   });
   $$("[data-plan]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var intent = btn.getAttribute("data-intent");
-      if (!intent) return;
-      var form = $("#join form[data-signup]");
-      if (form) form.setAttribute("data-signup", intent);
-      var h = $("#join h2");
-      if (h) h.textContent = intent === "founding" ? "Reserve a founding seat at $19 a month." : "Get on the Core waitlist.";
-      setTimeout(function () { var i = $("#join input[type=email]"); if (i) i.focus(); }, 300);
+      if (!btn.getAttribute("data-intent")) return;
+      // Carry the pricing toggle into the waitlist form's billing choice.
+      var pick = $("#reserve input[name=billing][value=" + (yearly ? "annual" : "monthly") + "]");
+      if (pick) pick.checked = true;
+      setTimeout(function () { var i = $("#reserve-email"); if (i) i.focus(); }, 300);
     });
   });
+
+  /* Core founding-seat waitlist. No payment: the reader is subscribed to the
+     free newsletter on Beehiiv, tagged utm_campaign=core-waitlist and
+     utm_content=<billing choice>, so the waitlist is a Beehiiv segment. */
+  function waitlistUrl(email, billing) {
+    var n = C.newsletter || {};
+    if (!n.publicationUrl) return "";
+    var w = C.waitlist || {};
+    return n.publicationUrl.replace(/\/+$/, "") + "/subscribe?email=" + encodeURIComponent(email) +
+      "&utm_source=dewpoint-site&utm_medium=web&utm_campaign=" + encodeURIComponent(w.campaign || "core-waitlist") +
+      "&utm_content=" + encodeURIComponent(billing);
+  }
+  var waitlistFormId = (C.waitlist || {}).beehiivFormId;
+  if (waitlistFormId) {
+    $$("form[data-reserve]").forEach(function (form) {
+      var holder = document.createElement("div");
+      holder.className = "beehiiv-embed";
+      var sc = document.createElement("script");
+      sc.async = true;
+      sc.src = "https://subscribe-forms.beehiiv.com/v3/loader.js";
+      sc.setAttribute("data-beehiiv-form", waitlistFormId);
+      holder.appendChild(sc);
+      form.parentNode.replaceChild(holder, form);
+    });
+  }
+  $$("form[data-reserve]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = $("input[type=email]", form);
+      var note = form.parentNode.querySelector("[data-reserve-note]");
+      var email = (input.value || "").trim();
+      if (!input.checkValidity() || !email) {
+        if (note) note.textContent = "Enter a valid email address.";
+        input.focus();
+        return;
+      }
+      var picked = $("input[name=billing]:checked", form);
+      var url = waitlistUrl(email, picked ? picked.value : "undecided");
+      if (url) {
+        window.location.href = url;
+      } else if (note) {
+        note.textContent = "Email " + (C.contactEmail || "us") + " to reserve a seat today.";
+      }
+    });
+  });
+
   var seats = $("[data-seats]");
   if (seats) {
     var total = C.foundingSeats || 100, taken = Math.min(C.foundingTaken || 0, total);

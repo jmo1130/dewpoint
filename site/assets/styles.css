@@ -152,6 +152,14 @@ p { margin: 0; }
 .band .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: center; padding-top: 48px; padding-bottom: 48px; }
 .band h2 { font-weight: 800; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; }
 .band p { color: var(--body-2); margin-top: 8px; }
+.reserve { background: var(--paper); }
+.reserve .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: center; padding-top: 48px; padding-bottom: 48px; }
+.reserve h2 { font-weight: 800; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; margin-top: 6px; }
+.reserve p { color: var(--body-2); margin-top: 8px; }
+.billing-pick { flex: 1 1 100%; border: 0; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.billing-pick legend { font-weight: 600; font-size: 15px; margin-bottom: 4px; padding: 0; }
+.billing-pick label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; cursor: pointer; }
+.billing-pick input { width: 18px; height: 18px; accent-color: var(--green); }
 
 /* FAQ and legal */
 .page-head { padding-top: 48px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
