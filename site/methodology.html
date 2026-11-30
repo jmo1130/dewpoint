@@ -40,10 +40,10 @@
 <div class="wrap method-head">
 <span class="kicker">Technical note DP-01 &nbsp;·&nbsp; Engine v1 &nbsp;·&nbsp; Revised November 30, 2026</span>
 <h1>How a Dewpoint fair value is built</h1>
-<p class="method-abstract"><strong>Abstract.</strong> Every Kalshi daily-high contract settles on one integer: the maximum temperature at a single NWS climate station over a standard-time climate day. Dewpoint estimates the full probability distribution of that integer from a weighted consensus of six numerical weather prediction models, two ensemble systems and the official NWS forecast, corrects it for each station’s observed bias, sizes its uncertainty from ensemble spread and model disagreement, and integrates it over the exchange’s bracket structure. Each estimate is written to the record at a fixed daily snapshot, next to the market’s own implied odds, and is graded against the settled value with proper scoring rules. This note documents each step, the formulas and parameters in use, and the method’s known limitations.</p>
+<p class="method-abstract"><strong>Abstract.</strong> Every Kalshi daily-high contract settles on one integer: the maximum temperature at a single NWS climate station over a standard-time climate day. Dewpoint estimates the full probability distribution of that integer from a weighted consensus of global and regional numerical weather prediction (NWP) models, multi-centre ensembles and the official NWS forecast, corrects it for each station’s observed bias, sizes its uncertainty from ensemble spread and model disagreement, and integrates it over the exchange’s bracket structure. Each estimate is written to the record at a fixed daily snapshot, next to the market’s own implied odds, and is graded against the settled value with proper scoring rules. This note documents each step, the form of the model at each stage, and the method’s known limitations.</p>
 <dl class="method-meta">
 <div><dt>Target variable</dt><dd>CLI daily maximum, whole °F</dd></div>
-<div><dt>Guidance inputs</dt><dd>6 NWP models · 2 ensembles · NWS</dd></div>
+<div><dt>Guidance inputs</dt><dd>NWP · ensembles · NWS · obs</dd></div>
 <div><dt>Snapshot</dt><dd>11:00 a.m. ET, daily</dd></div>
 <div><dt>Scoring</dt><dd>Brier · log loss · reliability</dd></div>
 </dl>
@@ -66,7 +66,6 @@
 <li><a href="#s11">Settlement and verification</a></li>
 <li><a href="#s12">Known limitations</a></li>
 <li><a href="#s13">The desk</a></li>
-<li><a href="#appA">Appendix A: parameters</a></li>
 </ol>
 </nav>
 
@@ -93,10 +92,10 @@
 <p>The engine runs once a day per city and per lead time (<var>L</var> = 0 for today, <var>L</var> = 1 for tomorrow). The stages below run in order; each is described in the section noted.</p>
 <figure class="fig">
 <ol class="pipe">
-<li><span class="pn">01</span><strong>Ingest</strong><span>6 deterministic models, 2 ensembles, NWS point forecast, station obs</span><em>§3</em></li>
+<li><span class="pn">01</span><strong>Ingest</strong><span>Global and regional NWP, ensembles, NWS forecast, station obs</span><em>§3</em></li>
 <li><span class="pn">02</span><strong>Window &amp; correct</strong><span>Max over the LST climate day, diurnal-peak adjustment</span><em>§1, §4</em></li>
 <li><span class="pn">03</span><strong>Blend</strong><span>Weighted consensus μ<sub>raw</sub></span><em>§5</em></li>
-<li><span class="pn">04</span><strong>De-bias</strong><span>Shrunk 30-day station error, per lead</span><em>§6</em></li>
+<li><span class="pn">04</span><strong>De-bias</strong><span>Shrunk rolling station error, per lead</span><em>§6</em></li>
 <li><span class="pn">05</span><strong>Spread</strong><span>Ensemble σ ⊕ model disagreement, floored</span><em>§7</em></li>
 <li><span class="pn">06</span><strong>Discretise</strong><span>P(<var>Y</var> = <var>k</var>) for every integer <var>k</var></span><em>§8</em></li>
 <li><span class="pn">07</span><strong>Price</strong><span>Sum into Kalshi brackets, compare to mid</span><em>§9</em></li>
@@ -109,85 +108,65 @@
 
 <section id="s3">
 <h2><span class="sn">3</span>Guidance ingestion</h2>
-<p>For each city the engine requests hourly 2 m temperature at the settlement station’s coordinates from the sources in Table 1. Model output is retrieved through Open-Meteo’s public forecast and ensemble interfaces; the NWS forecast and station observations come from api.weather.gov. A source that fails or returns incomplete data is dropped for that run rather than filled.</p>
+<p>For each city the engine requests hourly 2 m temperature at the settlement station’s coordinates from the classes of guidance in Table 1, drawn from operational model output and the National Weather Service. A source that fails or returns incomplete data is dropped for that run rather than filled.</p>
 <div class="tscroll">
 <table class="data method-table">
 <caption><strong>Table 1.</strong> Guidance sources and their role.</caption>
 <thead><tr><th>Source</th><th>Type</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td>National Blend of Models (NBM)</td><td>Deterministic, CONUS</td><td>Blend member</td></tr>
-<tr><td>NOAA GFS</td><td>Deterministic, global</td><td>Blend member</td></tr>
-<tr><td>NOAA HRRR</td><td>Deterministic, convection-allowing</td><td>Blend member</td></tr>
-<tr><td>ECMWF IFS 0.25°</td><td>Deterministic, global</td><td>Blend member</td></tr>
-<tr><td>DWD ICON</td><td>Deterministic, global</td><td>Blend member</td></tr>
-<tr><td>CMC GEM</td><td>Deterministic, global</td><td>Blend member</td></tr>
-<tr><td>GFS ensemble (31 members)</td><td>Ensemble</td><td>Spread; pooled mean is a blend member</td></tr>
-<tr><td>ECMWF ensemble (51 members)</td><td>Ensemble</td><td>Spread; pooled mean is a blend member</td></tr>
+<tr><td>Global deterministic NWP, several centres</td><td>Deterministic</td><td>Blend members</td></tr>
+<tr><td>Regional convection-allowing NWP</td><td>Deterministic, CONUS</td><td>Blend member</td></tr>
+<tr><td>Statistically post-processed guidance</td><td>Calibrated blend</td><td>Blend member</td></tr>
+<tr><td>Global ensembles, multiple centres</td><td>Ensemble</td><td>Spread; pooled mean is a blend member</td></tr>
 <tr><td>NWS point forecast</td><td>Official forecast high</td><td>Blend member</td></tr>
 <tr><td>Station observations</td><td>ASOS, reported temperature</td><td>Same-day lower bound (§8)</td></tr>
 </tbody>
 </table>
 </div>
-<p>For each model <var>m</var>, the forecast high is the maximum of its hourly series inside the climate-day window (1). A model’s value is only accepted when at least 18 of the 24 hours are present, so a truncated run cannot report a spuriously low maximum:</p>
+<p>For each model <var>m</var>, the forecast high is the maximum of its hourly series inside the climate-day window (1). A model’s value is only accepted when the window is substantially covered, so a truncated run cannot report a spuriously low maximum:</p>
 <div class="eq" role="math">
-<span><var>x</var><sub><var>m</var></sub> = max { <var>T</var><sub><var>m</var></sub>(<var>t</var>) : <var>t</var> ∈ 𝒲<sub><var>c</var>,<var>d</var></sub> }, &nbsp;accepted if |{ <var>t</var> ∈ 𝒲 : <var>T</var><sub><var>m</var></sub>(<var>t</var>) defined }| ≥ 18</span>
+<span><var>x</var><sub><var>m</var></sub> = max { <var>T</var><sub><var>m</var></sub>(<var>t</var>) : <var>t</var> ∈ 𝒲<sub><var>c</var>,<var>d</var></sub> }, &nbsp;accepted if coverage(𝒲) ≥ <var>h</var><sub>min</sub></span>
 <span class="eqn">(2)</span>
 </div>
-<p>Ensemble members from both systems are processed the same way and pooled into a single set of up to 82 member maxima, {<var>e</var><sub>1</sub>, …, <var>e</var><sub><var>M</var></sub>}.</p>
+<p>Ensemble members from each system are processed the same way and pooled into a single set of member maxima, {<var>e</var><sub>1</sub>, …, <var>e</var><sub><var>M</var></sub>}.</p>
 </section>
 
 <section id="s4">
 <h2><span class="sn">4</span>Diurnal-peak correction</h2>
-<p>Hourly model output samples the temperature curve once an hour, while the ASOS sensor that settles the contract records a continuous maximum. The true peak usually falls between samples, so an hourly maximum tends to read cold. Every hourly-derived value, including each ensemble member, receives a fixed additive correction before blending:</p>
-<div class="eq" role="math"><span><var>x̃</var><sub><var>m</var></sub> = <var>x</var><sub><var>m</var></sub> + δ<sub>h</sub>, &nbsp;&nbsp; δ<sub>h</sub> = 0.6 °F</span><span class="eqn">(3)</span></div>
+<p>Hourly model output samples the temperature curve once an hour, while the ASOS sensor that settles the contract records a continuous maximum. The true peak usually falls between samples, so an hourly maximum tends to read cold. Every hourly-derived value, including each ensemble member, receives a small, fixed additive correction before blending:</p>
+<div class="eq" role="math"><span><var>x̃</var><sub><var>m</var></sub> = <var>x</var><sub><var>m</var></sub> + δ<sub>h</sub>, &nbsp;&nbsp; δ<sub>h</sub> &gt; 0</span><span class="eqn">(3)</span></div>
 <p>The NWS forecast is already a forecast of the daily maximum and is not adjusted.</p>
 </section>
 
 <section id="s5">
 <h2><span class="sn">5</span>Consensus blend</h2>
-<p>The central estimate is a weighted mean over every component <var>i</var> available that day: the six deterministic models, the NWS forecast, and the pooled ensemble mean (included when at least 10 members are present).</p>
+<p>The central estimate is a weighted mean over every component <var>i</var> available that day: the deterministic models, the NWS forecast, and the pooled ensemble mean (included when enough members are present).</p>
 <div class="eq" role="math"><span>μ<sub>raw</sub> = <span class="frac"><span>Σ<sub><var>i</var></sub> <var>w</var><sub><var>i</var></sub> <var>x̃</var><sub><var>i</var></sub></span><span>Σ<sub><var>i</var></sub> <var>w</var><sub><var>i</var></sub></span></span></span><span class="eqn">(4)</span></div>
-<p>Weights favour guidance that is already post-processed toward station observations (the NBM and the NWS forecast) and the highest-skill global system (ECMWF). Because the denominator sums only the components present, a missing model reweights the rest automatically.</p>
-<div class="tscroll">
-<table class="data method-table">
-<caption><strong>Table 2.</strong> Prior blend weights, engine v1.</caption>
-<thead><tr><th>Component</th><th class="r">Weight <var>w</var><sub><var>i</var></sub></th><th class="r">Share when all present</th></tr></thead>
-<tbody>
-<tr><td>NWS point forecast</td><td class="r num">2.00</td><td class="r num">19.5%</td></tr>
-<tr><td>NBM</td><td class="r num">2.00</td><td class="r num">19.5%</td></tr>
-<tr><td>ECMWF IFS</td><td class="r num">1.50</td><td class="r num">14.6%</td></tr>
-<tr><td>HRRR</td><td class="r num">1.00</td><td class="r num">9.8%</td></tr>
-<tr><td>GFS</td><td class="r num">1.00</td><td class="r num">9.8%</td></tr>
-<tr><td>ICON</td><td class="r num">1.00</td><td class="r num">9.8%</td></tr>
-<tr><td>Pooled ensemble mean</td><td class="r num">1.00</td><td class="r num">9.8%</td></tr>
-<tr><td>GEM</td><td class="r num">0.75</td><td class="r num">7.3%</td></tr>
-</tbody>
-</table>
-</div>
-<p>These are prior weights set from general model-skill experience, not fitted to Dewpoint’s own record. Every component value is stored with each forecast, so the weights can be re-estimated from settled data once enough has accumulated (§12).</p>
+<p>Weights favour guidance that is already post-processed toward station observations and the highest-skill global systems, and are deliberately not equal: no single model dominates, but none is trusted as much as the calibrated guidance. Because the denominator sums only the components present, a missing model reweights the rest automatically.</p>
+<p>The weights are priors set from general model-skill experience, not yet fitted to Dewpoint’s own record. Every component value is stored with each forecast, so the weights can be re-estimated from settled data once enough has accumulated (§12).</p>
 </section>
 
 <section id="s6">
 <h2><span class="sn">6</span>Station bias correction</h2>
-<p>Gridded guidance carries systematic errors at individual sensors: a park canopy, an urban heat island, a sea-breeze front that arrives an hour early. The engine learns these from its own record. For city <var>c</var> and lead <var>L</var>, it collects the errors of the first logged forecast for each of the previous 30 settled days, <var>ε</var><sub><var>j</var></sub> = <var>y</var><sub><var>j</var></sub> − μ<sub>raw,<var>j</var></sub>, and forms a shrinkage estimate of the bias:</p>
-<div class="eq" role="math"><span><var>b</var><sub><var>c</var>,<var>L</var></sub> = <span class="frac"><span>Σ<sub><var>j</var>=1</sub><sup><var>n</var></sup> <var>ε</var><sub><var>j</var></sub></span><span><var>n</var> + <var>n</var><sub>0</sub></span></span>, &nbsp;&nbsp; <var>n</var><sub>0</sub> = 10, &nbsp;&nbsp; μ = μ<sub>raw</sub> + <var>b</var><sub><var>c</var>,<var>L</var></sub></span><span class="eqn">(5)</span></div>
-<p>The pseudo-count <var>n</var><sub>0</sub> pulls the estimate toward zero when evidence is thin: after 5 settled days only one third of the observed mean error is applied, after 30 days three quarters. The correction is learned separately for each lead because same-day and next-day errors differ. With no settled history the correction is zero.</p>
+<p>Gridded guidance carries systematic errors at individual sensors: a park canopy, an urban heat island, a sea-breeze front that arrives an hour early. The engine learns these from its own record. For city <var>c</var> and lead <var>L</var>, it collects the errors of the first logged forecast for each settled day in a trailing window, <var>ε</var><sub><var>j</var></sub> = <var>y</var><sub><var>j</var></sub> − μ<sub>raw,<var>j</var></sub>, and forms a shrinkage estimate of the bias:</p>
+<div class="eq" role="math"><span><var>b</var><sub><var>c</var>,<var>L</var></sub> = <span class="frac"><span>Σ<sub><var>j</var>=1</sub><sup><var>n</var></sup> <var>ε</var><sub><var>j</var></sub></span><span><var>n</var> + <var>n</var><sub>0</sub></span></span>, &nbsp;&nbsp; μ = μ<sub>raw</sub> + <var>b</var><sub><var>c</var>,<var>L</var></sub></span><span class="eqn">(5)</span></div>
+<p>The pseudo-count <var>n</var><sub>0</sub> pulls the estimate toward zero when evidence is thin, so a handful of unusual days cannot swing the forecast; the correction approaches the full observed mean error only as the sample grows. The correction is learned separately for each lead because same-day and next-day errors differ. With no settled history the correction is zero.</p>
 </section>
 
 <section id="s7">
 <h2><span class="sn">7</span>Forecast uncertainty</h2>
 <p>Two independent signals measure how uncertain the day is: the spread of the pooled ensemble, <var>s</var><sub>ens</sub>, and the disagreement among the blend components themselves, <var>s</var><sub>dis</sub> (both population standard deviations, each used only when enough members exist). They are combined in quadrature, inflated, and bounded below:</p>
-<div class="eq" role="math"><span>σ = max ( σ<sub>floor</sub>(<var>L</var>) , &nbsp;λ · √( <var>s</var><sub>ens</sub><sup>2</sup> + ½ <var>s</var><sub>dis</sub><sup>2</sup> ) ), &nbsp;&nbsp; λ = 1.15</span><span class="eqn">(6)</span></div>
-<p>Raw ensembles are known to be under-dispersive for near-surface temperature at short range: the members agree with each other more than they agree with the verifying observation. The inflation factor λ and the lead-dependent floor correct for that. The floor is 1.3 °F for today and 1.8 °F for tomorrow, so the engine never claims more certainty than short-range temperature forecasting supports.</p>
+<div class="eq" role="math"><span>σ = max ( σ<sub>floor</sub>(<var>L</var>) , &nbsp;λ · √( <var>s</var><sub>ens</sub><sup>2</sup> + α <var>s</var><sub>dis</sub><sup>2</sup> ) ), &nbsp;&nbsp; λ &gt; 1</span><span class="eqn">(6)</span></div>
+<p>Raw ensembles are known to be under-dispersive for near-surface temperature at short range: the members agree with each other more than they agree with the verifying observation. The inflation factor λ and the lead-dependent floor correct for that. The floor rises with lead time, so the engine never claims more certainty than short-range temperature forecasting supports. The weight α sets how much model disagreement counts relative to ensemble spread.</p>
 </section>
 
 <section id="s8">
 <h2><span class="sn">8</span>The integer-high distribution</h2>
 <p>The settled high is an integer, so the engine assigns probability to integers directly. Treating the underlying maximum as normal with mean μ and standard deviation σ, the probability that the CLI reports exactly <var>k</var> °F is the mass within half a degree of <var>k</var>:</p>
 <div class="eq" role="math"><span>P(<var>Y</var> = <var>k</var>) = Φ ( <span class="frac"><span><var>k</var> + ½ − μ</span><span>σ</span></span> ) − Φ ( <span class="frac"><span><var>k</var> − ½ − μ</span><span>σ</span></span> )</span><span class="eqn">(7)</span></div>
-<p>where Φ is the standard normal CDF. The support is truncated at μ ± 7σ and renormalised to sum to one.</p>
-<p><strong>Same-day observation floor.</strong> For today’s forecast the engine also reads every observation the station has reported since the start of the climate day. The daily maximum cannot finish below a temperature already recorded, so all integers below the observed floor receive zero probability and the remainder is renormalised. Many stations report temperature in whole degrees Celsius, which spans almost two degrees Fahrenheit, so the floor is taken conservatively:</p>
-<div class="eq" role="math"><span><var>k</var><sub>min</sub> = ⌊ max<sub><var>t</var></sub> <var>T</var><sub>obs</sub>(<var>t</var>) − 0.4 ⌋, &nbsp;&nbsp; P(<var>Y</var> = <var>k</var>) = 0 for <var>k</var> &lt; <var>k</var><sub>min</sub></span><span class="eqn">(8)</span></div>
+<p>where Φ is the standard normal CDF. The support extends far into both tails and is renormalised to sum to one.</p>
+<p><strong>Same-day observation floor.</strong> For today’s forecast the engine also reads every observation the station has reported since the start of the climate day. The daily maximum cannot finish below a temperature already recorded, so all integers below the observed floor receive zero probability and the remainder is renormalised. Many stations report temperature in whole degrees Celsius, which spans almost two degrees Fahrenheit, so the floor is taken with a conservative margin <var>m</var>:</p>
+<div class="eq" role="math"><span><var>k</var><sub>min</sub> = ⌊ max<sub><var>t</var></sub> <var>T</var><sub>obs</sub>(<var>t</var>) − <var>m</var> ⌋, &nbsp;&nbsp; P(<var>Y</var> = <var>k</var>) = 0 for <var>k</var> &lt; <var>k</var><sub>min</sub></span><span class="eqn">(8)</span></div>
 </section>
 
 <section id="s9">
@@ -288,7 +267,7 @@
 <h2><span class="sn">12</span>Known limitations</h2>
 <p>We publish the weaknesses of the method alongside the method.</p>
 <ul>
-<li><strong>Weights and spread parameters are priors.</strong> The blend weights (Table 2), δ<sub>h</sub>, λ and the σ floors are starting values. They will be re-estimated from the stored component values after several weeks of settled data, and any change will be versioned in this note.</li>
+<li><strong>Weights and spread parameters are priors.</strong> The blend weights, δ<sub>h</sub>, λ, α and the σ floors are starting values. They will be re-estimated from the stored component values after several weeks of settled data, and any change will be versioned in this note.</li>
 <li><strong>Bias correction needs history.</strong> Equation (5) is zero until settlements accumulate and is heavily shrunk for the first weeks of the record.</li>
 <li><strong>The distribution is unimodal.</strong> A normal shape cannot represent a genuinely two-outcome day, such as a front that either arrives before the afternoon peak or does not. On those days ensemble spread widens σ, but the shape stays single-peaked.</li>
 <li><strong>Same-day forecasts.</strong> The observation floor is the only same-day observational input. By mid-afternoon the high is largely known and the market will usually be sharper than the model.</li>
@@ -303,30 +282,7 @@
 <p class="placeholder">[Placeholder for Jeff: specific credentials, for example years of experience, markets or desks traded, and any meteorology training. Delete this line if not used.]</p>
 </section>
 
-<section id="appA">
-<h2><span class="sn">A</span>Appendix: parameters, engine v1</h2>
-<div class="tscroll">
-<table class="data method-table">
-<thead><tr><th>Symbol</th><th>Meaning</th><th class="r">Value</th><th>Eq.</th></tr></thead>
-<tbody>
-<tr><td>Δ<sub><var>c</var></sub></td><td>Station standard-time offset</td><td class="r num">−5 to −7 h</td><td>(1)</td></tr>
-<tr><td>—</td><td>Minimum hours present in window</td><td class="r num">18 of 24</td><td>(2)</td></tr>
-<tr><td>δ<sub>h</sub></td><td>Diurnal-peak correction</td><td class="r num">+0.6 °F</td><td>(3)</td></tr>
-<tr><td><var>w</var><sub><var>i</var></sub></td><td>Blend weights</td><td class="r num">Table 2</td><td>(4)</td></tr>
-<tr><td>—</td><td>Ensemble members for mean and spread</td><td class="r num">≥ 10</td><td>(4), (6)</td></tr>
-<tr><td>—</td><td>Bias window</td><td class="r num">30 days</td><td>(5)</td></tr>
-<tr><td><var>n</var><sub>0</sub></td><td>Bias shrinkage pseudo-count</td><td class="r num">10</td><td>(5)</td></tr>
-<tr><td>λ</td><td>Spread inflation</td><td class="r num">1.15</td><td>(6)</td></tr>
-<tr><td>σ<sub>floor</sub></td><td>Spread floor, lead 0 / 1</td><td class="r num">1.3 / 1.8 °F</td><td>(6)</td></tr>
-<tr><td>—</td><td>Distribution support</td><td class="r num">μ ± 7σ</td><td>(7)</td></tr>
-<tr><td>—</td><td>Observation floor margin</td><td class="r num">0.4 °F</td><td>(8)</td></tr>
-<tr><td>—</td><td>Paper-trade edge threshold</td><td class="r num">5 pts</td><td>§11</td></tr>
-<tr><td>—</td><td>Snapshot time</td><td class="r num">11:00 ET</td><td>§10</td></tr>
-</tbody>
-</table>
-</div>
 <p class="note">Dewpoint publishes weather research, not investment advice. Forecast skill over any period does not guarantee future results. See the <a href="disclaimer.html">disclaimer</a>.</p>
-</section>
 
 </article>
 </div>
