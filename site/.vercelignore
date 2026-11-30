@@ -1,0 +1,4 @@
+# Keeps the engine feed off the public site while the track record is private.
+# Delete this file when assets/config.js liveData is set to true.
+board.json
+scorecard.json

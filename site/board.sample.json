@@ -1,0 +1,17 @@
+{
+  "sample": true,
+  "forDate": "Tue Dec 1",
+  "quotedAt": "6:00 a.m. ET",
+  "cities": [
+    { "station": "KNYC", "city": "New York", "ourHigh": "45°", "note": "Full sun and southwest mixing. Guidance is anchored on the cool Monday; we sit one bracket above the market.",
+      "brackets": [ {"bracket":"≤39°","market":4,"fair":3}, {"bracket":"40–41°","market":12,"fair":9}, {"bracket":"42–43°","market":31,"fair":27}, {"bracket":"44–45°","market":28,"fair":36}, {"bracket":"46–47°","market":18,"fair":19}, {"bracket":"≥48°","market":7,"fair":6} ] },
+    { "station": "KMDW", "city": "Chicago", "ourHigh": "34°", "note": "The high is set just after midnight, before the 9 a.m. front. 34–35° is rich at 38¢.",
+      "brackets": [ {"bracket":"≤29°","market":3,"fair":4}, {"bracket":"30–31°","market":9,"fair":11}, {"bracket":"32–33°","market":20,"fair":24}, {"bracket":"34–35°","market":38,"fair":33}, {"bracket":"36–37°","market":24,"fair":21}, {"bracket":"≥38°","market":6,"fair":7} ] },
+    { "station": "KMIA", "city": "Miami", "ourHigh": "80°", "note": "Sea breeze caps the airport by 1 p.m. We lean 80 over 81.",
+      "brackets": [ {"bracket":"≤76°","market":4,"fair":3}, {"bracket":"77–78°","market":22,"fair":18}, {"bracket":"79–80°","market":41,"fair":46}, {"bracket":"81–82°","market":27,"fair":27}, {"bracket":"≥83°","market":6,"fair":6} ] },
+    { "station": "KDEN", "city": "Denver", "ourHigh": "51°", "note": "Afternoon downslope; KDEN runs a degree warm of town in this pattern.",
+      "brackets": [ {"bracket":"≤46°","market":9,"fair":6}, {"bracket":"47–48°","market":15,"fair":13}, {"bracket":"49–50°","market":26,"fair":24}, {"bracket":"51–52°","market":24,"fair":30}, {"bracket":"53–54°","market":18,"fair":19}, {"bracket":"≥55°","market":8,"fair":8} ] },
+    { "station": "KAUS", "city": "Austin", "ourHigh": "62°", "note": "Market and model agree. No edge, no position.",
+      "brackets": [ {"bracket":"≤57°","market":5,"fair":5}, {"bracket":"58–59°","market":10,"fair":12}, {"bracket":"60–61°","market":24,"fair":25}, {"bracket":"62–63°","market":30,"fair":31}, {"bracket":"64–65°","market":22,"fair":19}, {"bracket":"≥66°","market":9,"fair":8} ] }
+  ]
+}

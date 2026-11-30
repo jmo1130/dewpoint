@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dewpoint: Forecasts that settle</title>
+<meta name="description" content="Meteorologist fair values for every Kalshi daily high-temperature bracket, graded in public against the market.">
+<meta property="og:title" content="Dewpoint: Forecasts that settle">
+<meta property="og:description" content="Meteorologist fair values for every Kalshi daily high-temperature bracket, graded in public against the market.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://dewpoint.markets/">
+<meta property="og:url" content="https://dewpoint.markets/">
+<meta property="og:site_name" content="Dewpoint">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F1E24">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head dark">
+<div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Dewpoint home">
+<svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M46.8 56.5 C43.8 51 47.6 46.2 43.1 41.6 C39.4 37.9 36.9 34.6 32.6 30.5" stroke="#F0675C" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M15.2 56.5 C18.9 51.2 16.3 46.7 21.4 41.9 C25.1 38.5 28.3 34.7 32.4 30.6" stroke="#4CC38A" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M32.5 30.5 C30.9 24.2 33.8 19.3 29.2 12.4" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="32.5" cy="30.5" r="3.8" fill="#FFFFFF"/><rect x="4" y="4" width="56" height="56" rx="10" stroke="#FFFFFF" stroke-width="3" fill="none"/></svg>
+<span>Dewpoint</span>
+</a>
+<nav class="nav" aria-label="Main">
+<a href="scorecard.html">Scorecard</a>
+<a href="index.html#how">Methods</a>
+<a href="index.html#pricing">Pricing</a>
+<a href="faq.html">FAQ</a>
+<a class="btn btn-green" href="index.html#join">Get the free board</a>
+</nav>
+</div>
+<div class="tape" data-tape hidden><div class="tape-track"></div></div>
+</header>
+<main id="main">
+<section class="dark">
+<div class="wrap hero">
+<div class="hero-copy">
+<h1>Forecasts that settle.</h1>
+<p class="lede">Fair value for every bracket of every Kalshi city high, set by a meteorologist and quoted against the market before you trade. Priced off the station that settles, not the city forecast.</p>
+<div class="stat-strip" data-hero-stats>
+<div><div class="l">Track record</div><div class="v" style="font-size:17px" data-track-start>Dec 7, 2026</div></div>
+<div><div class="l">Graded against</div><div class="v" style="font-size:17px">The market</div></div>
+<div><div class="l">Every forecast</div><div class="v" style="font-size:17px">Public</div></div>
+</div>
+<div>
+<form class="signup" data-signup="free" novalidate>
+<label for="hero-email" class="sr-only">Email address</label>
+<input id="hero-email" type="email" name="email" autocomplete="email" placeholder="you@desk.com" required>
+<button class="btn btn-green btn-lg" type="submit">Get tomorrow’s board</button>
+</form>
+<p class="form-note" data-form-note aria-live="polite">Free. Tomorrow’s New York board every day, plus the Saturday desk note.</p>
+</div>
+</div>
+
+<div class="board" data-board>
+<div class="board-tabs" role="tablist" aria-label="Station"></div>
+<div class="board-head">
+<h2 data-board-title>Loading the board</h2>
+<span>Quotes <span data-board-quoted></span> &nbsp;·&nbsp; our high <strong data-board-hi></strong></span>
+</div>
+<div class="board-rows" role="table" aria-label="Brackets, market price, our fair value and edge">
+<div class="brow head" role="row"><span role="columnheader">Bracket</span><span class="r" role="columnheader">Mkt yes</span><span class="r" role="columnheader">Fair</span><span style="text-align:center" role="columnheader">Edge</span><span class="r" role="columnheader">Pts</span></div>
+<div data-board-rows></div>
+</div>
+<p class="board-note" data-board-note></p>
+<p class="board-foot" data-board-sample hidden><span class="badge">Sample</span>&nbsp; Illustrative numbers that show the format. Live boards start with the first issue.</p>
+</div>
+</div>
+</section>
+
+<section id="how" class="wrap section">
+<div class="how">
+<div>
+<span class="kicker">KNYC &nbsp;KMDW &nbsp;KMIA &nbsp;KAUS &nbsp;KDEN &nbsp;KPHL &nbsp;KLAX</span>
+<h3>Priced off the station</h3>
+<p>Each contract settles on one ASOS sensor. Our fair values model its siting and biases: Central Park’s canopy, Midway’s heat island, Miami’s sea breeze.</p>
+</div>
+<div>
+<span class="kicker">CLI &nbsp;·&nbsp; LST day &nbsp;·&nbsp; whole °F</span>
+<h3>Settlement-aware</h3>
+<p>We quote the number that pays: the NWS Daily Climate Report, on a standard-time day, rounded to whole degrees. Midnight highs included.</p>
+</div>
+<div>
+<span class="kicker">Brier &nbsp;·&nbsp; reliability &nbsp;·&nbsp; skill</span>
+<h3>Marked to market, in public</h3>
+<p>Every fair value is graded against the settled high next to the market’s own implied odds. The <a href="scorecard.html">scorecard</a> updates after each CLI.</p>
+</div>
+</div>
+</section>
+
+<section id="pricing" class="dark">
+<div class="wrap section">
+<div class="pricing-top">
+<h2>One edge a week pays for it.</h2>
+<div class="toggle" role="group" aria-label="Billing period">
+<button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+<button type="button" data-period="yearly" aria-pressed="false">Yearly, 2 months free</button>
+</div>
+</div>
+<div class="plans">
+<div class="plan">
+<div class="plan-top"><span class="name">Free</span><span class="tag">KNYC only</span></div>
+<div class="price"><span class="amt">$0</span></div>
+<ul>
+<li>New York fair values and edges every day</li>
+<li>Saturday desk note on the week’s setups</li>
+<li>Full public scorecard and grading history</li>
+</ul>
+<a class="btn btn-ghost btn-lg" href="#join">Get the free board</a>
+</div>
+<div class="plan core">
+<div class="plan-top"><span class="name">Core</span><span class="tag">All cities</span></div>
+<div class="price"><span class="amt" data-core-amt>$29</span><span class="per" data-core-per>per month</span><span class="save" data-core-save></span></div>
+<ul>
+<li>Fair value on every bracket of every Kalshi city high, the day before</li>
+<li>Edges of 5 points or more flagged, both directions</li>
+<li>Settlement watch: CLI quirks, sensor issues, climate-day timing</li>
+<li>Afternoon re-quote when a front or sea breeze moves a bracket</li>
+</ul>
+<a class="btn btn-solid btn-lg" href="#join" data-plan="core">Join the Core waitlist</a>
+<p class="fine">Opens once the public track record shows an edge. Cancel anytime.</p>
+</div>
+<div class="plan founding">
+<div class="plan-top"><span class="name">Founding</span><span class="tag">First 100</span></div>
+<div class="price"><span class="amt">$19</span><span class="per">per month, kept for life</span></div>
+<ul>
+<li>Everything in Core</li>
+<li>Your $19 rate never rises while you stay subscribed</li>
+<li>A say in which cities and markets we add next</li>
+</ul>
+<div>
+<div class="seats" aria-hidden="true"><span data-seats></span></div>
+<p class="fine" style="margin-top:6px" data-seats-left>100 of 100 left</p>
+</div>
+<a class="btn btn-green btn-lg" href="#join" data-plan="founding">Reserve a founding seat</a>
+</div>
+</div>
+<p class="disclaim">Weather research, not investment advice. Not affiliated with Kalshi or the National Weather Service. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+</div>
+</section>
+
+<section id="join" class="band">
+<div class="wrap">
+<div>
+<h2>Get tomorrow’s New York board, free.</h2>
+<p>One email a day with tomorrow’s brackets, plus a Saturday desk note. Unsubscribe in one click.</p>
+</div>
+<div>
+<form class="signup light" data-signup="free" novalidate>
+<label for="join-email" class="sr-only">Email address</label>
+<input id="join-email" type="email" name="email" autocomplete="email" placeholder="you@desk.com" required>
+<button class="btn btn-solid btn-lg" type="submit">Subscribe</button>
+</form>
+<p class="form-note light-note" data-form-note aria-live="polite"></p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-foot">
+<div class="wrap foot-bar">
+<span><strong>Dewpoint</strong>&nbsp;&nbsp;Forecasts that settle.</span>
+<nav aria-label="Footer">
+<a href="scorecard.html">Scorecard</a>
+<a href="faq.html">FAQ</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="terms.html">Terms</a>
+<a href="privacy.html">Privacy</a>
+<a href="mailto:desk@dewpoint.markets" data-contact>desk@dewpoint.markets</a>
+</nav>
+</div>
+<p class="wrap foot-legal">Dewpoint publishes weather research, not financial, investment or trading advice. Event contracts carry risk of total loss. Past forecast accuracy does not guarantee future results. Dewpoint is not affiliated with, endorsed by, or sponsored by Kalshi or the National Weather Service. &copy; <span data-year>2026</span> Dewpoint.</p>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
