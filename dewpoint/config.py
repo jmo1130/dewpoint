@@ -16,6 +16,19 @@ CITIES = {
     "AUS": dict(series="KXHIGHAUS", station="KAUS", cli="AUS", wfo="EWX", lat=30.1831, lon=-97.6799, lst=-6, name="Austin (Bergstrom)"),
     "DEN": dict(series="KXHIGHDEN", station="KDEN", cli="DEN", wfo="BOU", lat=39.8466, lon=-104.6562, lst=-7, name="Denver (DEN)"),
     "PHL": dict(series="KXHIGHPHIL", station="KPHL", cli="PHL", wfo="PHI", lat=39.8733, lon=-75.2268, lst=-5, name="Philadelphia (PHL)"),
+    # Added 2026-11-30, ordered by Kalshi volume on Nov 30 (contracts traded that day)
+    "LAX": dict(series="KXHIGHLAX", station="KLAX", cli="LAX", wfo="LOX", lat=33.9381, lon=-118.3889, lst=-8, name="Los Angeles (LAX)"),
+    "DC": dict(series="KXHIGHTDC", station="KDCA", cli="DCA", wfo="LWX", lat=38.8483, lon=-77.0342, lst=-5, name="Washington (Reagan National)"),
+    "BOS": dict(series="KXHIGHTBOS", station="KBOS", cli="BOS", wfo="BOX", lat=42.3606, lon=-71.0097, lst=-5, name="Boston (Logan)"),
+    "ATL": dict(series="KXHIGHTATL", station="KATL", cli="ATL", wfo="FFC", lat=33.6297, lon=-84.4422, lst=-5, name="Atlanta (Hartsfield)"),
+    "LAS": dict(series="KXHIGHTLV", station="KLAS", cli="LAS", wfo="VEF", lat=36.0719, lon=-115.1634, lst=-8, name="Las Vegas (Harry Reid)"),
+    "DFW": dict(series="KXHIGHTDAL", station="KDFW", cli="DFW", wfo="FWD", lat=32.8974, lon=-97.0220, lst=-6, name="Dallas (DFW)"),
+    "PHX": dict(series="KXHIGHTPHX", station="KPHX", cli="PHX", wfo="PSR", lat=33.4278, lon=-112.0036, lst=-7, name="Phoenix (Sky Harbor)"),
+    "SFO": dict(series="KXHIGHTSFO", station="KSFO", cli="SFO", wfo="MTR", lat=37.6197, lon=-122.3647, lst=-8, name="San Francisco (SFO)"),
+    "OKC": dict(series="KXHIGHTOKC", station="KOKC", cli="OKC", wfo="OUN", lat=35.3889, lon=-97.6006, lst=-6, name="Oklahoma City (Will Rogers)"),
+    "HOU": dict(series="KXHIGHTHOU", station="KHOU", cli="HOU", wfo="HGX", lat=29.6375, lon=-95.2825, lst=-6, name="Houston (Hobby)"),
+    "SAT": dict(series="KXHIGHTSATX", station="KSAT", cli="SAT", wfo="EWX", lat=29.5442, lon=-98.4839, lst=-6, name="San Antonio (SAT)"),
+    "SEA": dict(series="KXHIGHTSEA", station="KSEA", cli="SEA", wfo="SEW", lat=47.4447, lon=-122.3136, lst=-8, name="Seattle (Sea-Tac)"),
 }
 
 # Deterministic models pulled from Open-Meteo (free, no key). Failures are skipped.

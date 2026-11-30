@@ -50,25 +50,36 @@ def _max_in_window(times, values, start, end):
 # ---------- Open-Meteo ----------
 
 def openmeteo_deterministic(city, dates):
-    """Returns {model: {date: max_F}} from hourly 2 m temperature."""
-    out = {}
-    for m in DETERMINISTIC_MODELS:
-        try:
-            j = get_json("https://api.open-meteo.com/v1/forecast", dict(
-                latitude=city["lat"], longitude=city["lon"], hourly="temperature_2m",
-                models=m, temperature_unit="fahrenheit", timezone="GMT",
-                past_days=1, forecast_days=4), tries=2)
-        except RuntimeError as e:
-            print(f"  [skip] {m}: {e}")
-            continue
+    """Returns {model: {date: max_F}} from hourly 2 m temperature. One request for all
+    models; if that fails, falls back to one request per model and skips failures."""
+    base = dict(latitude=city["lat"], longitude=city["lon"], hourly="temperature_2m",
+                temperature_unit="fahrenheit", timezone="GMT", past_days=1, forecast_days=4)
+    hourly = {}
+    try:
+        j = get_json("https://api.open-meteo.com/v1/forecast",
+                     dict(base, models=",".join(DETERMINISTIC_MODELS)), tries=2)
         h = j.get("hourly", {})
-        key = next((k for k in h if k.startswith("temperature_2m")), None)
-        if not key:
-            continue
+        for m in DETERMINISTIC_MODELS:
+            if f"temperature_2m_{m}" in h:
+                hourly[m] = (h["time"], h[f"temperature_2m_{m}"])
+    except RuntimeError as e:
+        print(f"  [warn] combined model request failed, trying one by one: {e}")
+        for m in DETERMINISTIC_MODELS:
+            try:
+                j = get_json("https://api.open-meteo.com/v1/forecast", dict(base, models=m), tries=2)
+            except RuntimeError as e2:
+                print(f"  [skip] {m}: {e2}")
+                continue
+            h = j.get("hourly", {})
+            key = next((k for k in h if k.startswith("temperature_2m")), None)
+            if key:
+                hourly[m] = (h["time"], h[key])
+    out = {}
+    for m, (times, vals) in hourly.items():
         out[m] = {}
         for d in dates:
             s, e = day_window_utc(d, city["lst"])
-            v = _max_in_window(h["time"], h[key], s, e)
+            v = _max_in_window(times, vals, s, e)
             if v is not None:
                 out[m][d] = v
     return out
