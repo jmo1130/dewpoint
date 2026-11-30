@@ -1,0 +1,17 @@
+{
+ "sample": false,
+ "to": null,
+ "updated": "2026-11-30",
+ "summary": {
+  "gradedDays": 0
+ },
+ "cities": [],
+ "rolling": [],
+ "reliability": [],
+ "latestSettles": {
+  "date": null,
+  "rows": []
+ },
+ "csv": null,
+ "from": null
+}
