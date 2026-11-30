@@ -129,6 +129,19 @@
       "&utm_source=dewpoint-site&utm_medium=web&utm_campaign=" + encodeURIComponent(w.campaign || "core-waitlist") +
       "&utm_content=" + encodeURIComponent(billing);
   }
+  var waitlistFormId = (C.waitlist || {}).beehiivFormId;
+  if (waitlistFormId) {
+    $$("form[data-reserve]").forEach(function (form) {
+      var holder = document.createElement("div");
+      holder.className = "beehiiv-embed";
+      var sc = document.createElement("script");
+      sc.async = true;
+      sc.src = "https://subscribe-forms.beehiiv.com/v3/loader.js";
+      sc.setAttribute("data-beehiiv-form", waitlistFormId);
+      holder.appendChild(sc);
+      form.parentNode.replaceChild(holder, form);
+    });
+  }
   $$("form[data-reserve]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
