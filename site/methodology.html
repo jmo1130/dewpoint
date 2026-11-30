@@ -40,12 +40,12 @@
 <div class="wrap method-head">
 <span class="kicker">Technical note DP-01 &nbsp;·&nbsp; Engine v1 &nbsp;·&nbsp; Revised November 30, 2026</span>
 <h1>How a Dewpoint fair value is built</h1>
-<p class="method-abstract"><strong>Abstract.</strong> Every Kalshi daily-high contract settles on one integer: the maximum temperature at a single NWS climate station over a standard-time climate day. Dewpoint estimates the full probability distribution of that integer from a weighted consensus of global and regional numerical weather prediction (NWP) models, multi-centre ensembles and the official NWS forecast, corrects it for each station’s observed bias, sizes its uncertainty from ensemble spread and model disagreement, and integrates it over the exchange’s bracket structure. Each estimate is written to the record at a fixed daily snapshot, next to the market’s own implied odds, and is graded against the settled value with proper scoring rules. This note documents each step, the form of the model at each stage, and the method’s known limitations.</p>
+<p class="method-abstract"><strong>Abstract.</strong> Every Kalshi daily-high contract settles on one integer: the maximum temperature at a single NWS climate station over a standard-time climate day. Dewpoint forecasts that integer, not the city’s weather. Each day we combine a broad set of global and regional numerical weather prediction models, multi-centre ensembles, the official NWS forecast and live station observations into a full probability distribution for the settling station, calibrate it against that station’s own history, and price every bracket the exchange lists. Each forecast is recorded at a fixed daily snapshot beside the market’s implied odds and graded against the settled value. This note describes each stage, the standards we hold the record to, and the limits of the method.</p>
 <dl class="method-meta">
 <div><dt>Target variable</dt><dd>CLI daily maximum, whole °F</dd></div>
-<div><dt>Guidance inputs</dt><dd>NWP · ensembles · NWS · obs</dd></div>
+<div><dt>Guidance</dt><dd>NWP · ensembles · NWS · obs</dd></div>
 <div><dt>Snapshot</dt><dd>11:00 a.m. ET, daily</dd></div>
-<div><dt>Scoring</dt><dd>Brier · log loss · reliability</dd></div>
+<div><dt>Verification</dt><dd>Every bracket, every day</dd></div>
 </dl>
 </div>
 
@@ -53,126 +53,85 @@
 <nav class="method-toc" aria-label="On this page">
 <p>Contents</p>
 <ol>
-<li><a href="#s1">The settlement variable</a></li>
+<li><a href="#s1">What settles</a></li>
 <li><a href="#s2">Pipeline overview</a></li>
-<li><a href="#s3">Guidance ingestion</a></li>
-<li><a href="#s4">Diurnal-peak correction</a></li>
-<li><a href="#s5">Consensus blend</a></li>
-<li><a href="#s6">Station bias correction</a></li>
-<li><a href="#s7">Forecast uncertainty</a></li>
-<li><a href="#s8">The integer-high distribution</a></li>
-<li><a href="#s9">Bracket pricing and edge</a></li>
-<li><a href="#s10">Snapshot discipline</a></li>
-<li><a href="#s11">Settlement and verification</a></li>
-<li><a href="#s12">Known limitations</a></li>
-<li><a href="#s13">The desk</a></li>
+<li><a href="#s3">Breadth of guidance</a></li>
+<li><a href="#s4">Station-level calibration</a></li>
+<li><a href="#s5">Forecasting the uncertainty</a></li>
+<li><a href="#s6">From distribution to brackets</a></li>
+<li><a href="#s7">Snapshot discipline</a></li>
+<li><a href="#s8">Daily verification</a></li>
+<li><a href="#s9">Known limitations</a></li>
+<li><a href="#s10">The desk</a></li>
 </ol>
 </nav>
 
 <article class="method-body">
 
 <section id="s1">
-<h2><span class="sn">1</span>The settlement variable</h2>
-<p>A city forecast is not what pays. Each Kalshi daily-high market names a single National Weather Service climate station, and resolves on the maximum temperature that station records in its Daily Climate Report (CLI). Kalshi’s rules take that value as distributed by The Weather Company. Three properties of the CLI define the problem:</p>
+<h2><span class="sn">1</span>What settles</h2>
+<p>A city forecast is not what pays. Each Kalshi daily-high market names a single National Weather Service climate station and resolves on the maximum temperature in that station’s Daily Climate Report (CLI), as distributed by The Weather Company. Three properties of that number shape everything we do:</p>
 <ul>
-<li><strong>One sensor.</strong> The value comes from one ASOS station (Central Park for New York, Midway for Chicago), not a city average. Siting, surface and nearby water move that sensor away from gridded model output.</li>
-<li><strong>A standard-time day.</strong> The climate day runs midnight to midnight <em>local standard time</em> all year. During daylight saving time it runs 1:00 a.m. to 1:00 a.m. on the clock, so a late-evening reading can belong to the next day’s report.</li>
-<li><strong>Whole degrees Fahrenheit.</strong> The reported maximum is an integer. Our forecast target is therefore a discrete random variable, <var>Y</var> ∈ ℤ, not a continuous temperature.</li>
+<li><strong>One sensor.</strong> The value comes from one ASOS station, such as Central Park for New York or Midway for Chicago, not a city average. Siting, surface and nearby water can move that sensor away from what a gridded model predicts for the surrounding area.</li>
+<li><strong>A standard-time day.</strong> The climate day runs midnight to midnight <em>local standard time</em> all year. During daylight saving time that is 1:00 a.m. to 1:00 a.m. on the clock, so a late-evening reading can count toward the next day.</li>
+<li><strong>Whole degrees.</strong> The reported maximum is an integer in °F. We forecast a probability for each whole degree, because that is what each bracket pays on.</li>
 </ul>
-<p>Every downstream step is built around <var>Y</var>. For each city <var>c</var> and climate day <var>d</var>, the climate-day window in UTC is</p>
-<div class="eq" role="math" aria-label="window equals the interval from local standard midnight on d, minus the offset, to 24 hours later">
-<span>𝒲<sub><var>c</var>,<var>d</var></sub> = [ 00:00<sub>LST</sub>(<var>d</var>) − Δ<sub><var>c</var></sub> , 00:00<sub>LST</sub>(<var>d</var>) − Δ<sub><var>c</var></sub> + 24 h )</span>
-<span class="eqn">(1)</span>
-</div>
-<p>where Δ<sub><var>c</var></sub> is the station’s fixed standard-time offset from UTC (−5 h for Eastern, −6 h for Central, −7 h for Mountain). No daylight-saving adjustment is applied, by design.</p>
 </section>
 
 <section id="s2">
 <h2><span class="sn">2</span>Pipeline overview</h2>
-<p>The engine runs once a day per city and per lead time (<var>L</var> = 0 for today, <var>L</var> = 1 for tomorrow). The stages below run in order; each is described in the section noted.</p>
+<p>The engine runs every day for every covered city, for both today and tomorrow. Each stage is described in the section noted.</p>
 <figure class="fig">
 <ol class="pipe">
-<li><span class="pn">01</span><strong>Ingest</strong><span>Global and regional NWP, ensembles, NWS forecast, station obs</span><em>§3</em></li>
-<li><span class="pn">02</span><strong>Window &amp; correct</strong><span>Max over the LST climate day, diurnal-peak adjustment</span><em>§1, §4</em></li>
-<li><span class="pn">03</span><strong>Blend</strong><span>Weighted consensus μ<sub>raw</sub></span><em>§5</em></li>
-<li><span class="pn">04</span><strong>De-bias</strong><span>Shrunk rolling station error, per lead</span><em>§6</em></li>
-<li><span class="pn">05</span><strong>Spread</strong><span>Ensemble σ ⊕ model disagreement, floored</span><em>§7</em></li>
-<li><span class="pn">06</span><strong>Discretise</strong><span>P(<var>Y</var> = <var>k</var>) for every integer <var>k</var></span><em>§8</em></li>
-<li><span class="pn">07</span><strong>Price</strong><span>Sum into Kalshi brackets, compare to mid</span><em>§9</em></li>
-<li><span class="pn">08</span><strong>Record</strong><span>Snapshot written once at 11:00 a.m. ET</span><em>§10</em></li>
-<li><span class="pn">09</span><strong>Grade</strong><span>Score vs. settled high and vs. market</span><em>§11</em></li>
+<li><span class="pn">01</span><strong>Ingest</strong><span>Global and regional NWP, ensembles, NWS forecast, station observations</span><em>§3</em></li>
+<li><span class="pn">02</span><strong>Align</strong><span>Every source mapped to the station’s standard-time climate day</span><em>§1, §3</em></li>
+<li><span class="pn">03</span><strong>Blend</strong><span>Skill-weighted multi-model consensus</span><em>§3</em></li>
+<li><span class="pn">04</span><strong>Calibrate</strong><span>Station-specific correction learned from settlements</span><em>§4</em></li>
+<li><span class="pn">05</span><strong>Spread</strong><span>Day-specific uncertainty from ensembles and model disagreement</span><em>§5</em></li>
+<li><span class="pn">06</span><strong>Distribute</strong><span>Probability for every whole-degree outcome</span><em>§6</em></li>
+<li><span class="pn">07</span><strong>Price</strong><span>Fair value for every bracket, beside the market</span><em>§6</em></li>
+<li><span class="pn">08</span><strong>Record</strong><span>Snapshot written once at 11:00 a.m. ET</span><em>§7</em></li>
+<li><span class="pn">09</span><strong>Verify</strong><span>Graded against settlement and against the market</span><em>§8</em></li>
 </ol>
-<figcaption><strong>Figure 1.</strong> Daily pipeline for one city and one lead time. Stages 06 to 09 are repeated for every bracket the exchange lists.</figcaption>
+<figcaption><strong>Figure 1.</strong> Daily pipeline for one city and one forecast day.</figcaption>
 </figure>
 </section>
 
 <section id="s3">
-<h2><span class="sn">3</span>Guidance ingestion</h2>
-<p>For each city the engine requests hourly 2 m temperature at the settlement station’s coordinates from the classes of guidance in Table 1, drawn from operational model output and the National Weather Service. A source that fails or returns incomplete data is dropped for that run rather than filled.</p>
+<h2><span class="sn">3</span>Breadth of guidance</h2>
+<p>No single weather model is best every day, and the one that is wrong is rarely wrong in the same way twice. Each run draws hourly temperature guidance for the settling station’s exact location from a deliberately broad set of sources:</p>
 <div class="tscroll">
 <table class="data method-table">
-<caption><strong>Table 1.</strong> Guidance sources and their role.</caption>
-<thead><tr><th>Source</th><th>Type</th><th>Role</th></tr></thead>
+<caption><strong>Table 1.</strong> Classes of guidance and their role.</caption>
+<thead><tr><th>Source class</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td>Global deterministic NWP, several centres</td><td>Deterministic</td><td>Blend members</td></tr>
-<tr><td>Regional convection-allowing NWP</td><td>Deterministic, CONUS</td><td>Blend member</td></tr>
-<tr><td>Statistically post-processed guidance</td><td>Calibrated blend</td><td>Blend member</td></tr>
-<tr><td>Global ensembles, multiple centres</td><td>Ensemble</td><td>Spread; pooled mean is a blend member</td></tr>
-<tr><td>NWS point forecast</td><td>Official forecast high</td><td>Blend member</td></tr>
-<tr><td>Station observations</td><td>ASOS, reported temperature</td><td>Same-day lower bound (§8)</td></tr>
+<tr><td>Global deterministic NWP, several forecast centres</td><td>Consensus</td></tr>
+<tr><td>Regional high-resolution NWP</td><td>Consensus; mesoscale detail</td></tr>
+<tr><td>Statistically post-processed guidance</td><td>Consensus</td></tr>
+<tr><td>Global ensembles from multiple centres, dozens of members</td><td>Consensus and uncertainty</td></tr>
+<tr><td>Official NWS point forecast</td><td>Consensus</td></tr>
+<tr><td>Live station observations</td><td>Same-day constraint</td></tr>
 </tbody>
 </table>
 </div>
-<p>For each model <var>m</var>, the forecast high is the maximum of its hourly series inside the climate-day window (1). A model’s value is only accepted when the window is substantially covered, so a truncated run cannot report a spuriously low maximum:</p>
-<div class="eq" role="math">
-<span><var>x</var><sub><var>m</var></sub> = max { <var>T</var><sub><var>m</var></sub>(<var>t</var>) : <var>t</var> ∈ 𝒲<sub><var>c</var>,<var>d</var></sub> }, &nbsp;accepted if coverage(𝒲) ≥ <var>h</var><sub>min</sub></span>
-<span class="eqn">(2)</span>
-</div>
-<p>Ensemble members from each system are processed the same way and pooled into a single set of member maxima, {<var>e</var><sub>1</sub>, …, <var>e</var><sub><var>M</var></sub>}.</p>
+<p>Every source is re-cut to the station’s standard-time climate day before it is used, and adjusted for the gap between hourly model output and a sensor that records a continuous maximum. Incomplete or failed runs are dropped rather than patched. The surviving guidance is combined into a weighted consensus that gives more influence to sources with a stronger record for daily maximum temperature.</p>
 </section>
 
 <section id="s4">
-<h2><span class="sn">4</span>Diurnal-peak correction</h2>
-<p>Hourly model output samples the temperature curve once an hour, while the ASOS sensor that settles the contract records a continuous maximum. The true peak usually falls between samples, so an hourly maximum tends to read cold. Every hourly-derived value, including each ensemble member, receives a small, fixed additive correction before blending:</p>
-<div class="eq" role="math"><span><var>x̃</var><sub><var>m</var></sub> = <var>x</var><sub><var>m</var></sub> + δ<sub>h</sub>, &nbsp;&nbsp; δ<sub>h</sub> &gt; 0</span><span class="eqn">(3)</span></div>
-<p>The NWS forecast is already a forecast of the daily maximum and is not adjusted.</p>
+<h2><span class="sn">4</span>Station-level calibration</h2>
+<p>Gridded models describe an area; contracts settle on a sensor. A park canopy, an urban heat island or a sea breeze that arrives early can leave a station running consistently warmer or cooler than the guidance. The engine measures this from its own record. Every settled day adds to a running, station-by-station history of how the consensus compared with the official high, kept separately for same-day and next-day forecasts.</p>
+<p>That history feeds back into the next forecast as a correction. The correction is deliberately conservative: it is held near zero while the history is short and grows only as evidence accumulates, so a few unusual days cannot pull the forecast off course.</p>
 </section>
 
 <section id="s5">
-<h2><span class="sn">5</span>Consensus blend</h2>
-<p>The central estimate is a weighted mean over every component <var>i</var> available that day: the deterministic models, the NWS forecast, and the pooled ensemble mean (included when enough members are present).</p>
-<div class="eq" role="math"><span>μ<sub>raw</sub> = <span class="frac"><span>Σ<sub><var>i</var></sub> <var>w</var><sub><var>i</var></sub> <var>x̃</var><sub><var>i</var></sub></span><span>Σ<sub><var>i</var></sub> <var>w</var><sub><var>i</var></sub></span></span></span><span class="eqn">(4)</span></div>
-<p>Weights favour guidance that is already post-processed toward station observations and the highest-skill global systems, and are deliberately not equal: no single model dominates, but none is trusted as much as the calibrated guidance. Because the denominator sums only the components present, a missing model reweights the rest automatically.</p>
-<p>The weights are priors set from general model-skill experience, not yet fitted to Dewpoint’s own record. Every component value is stored with each forecast, so the weights can be re-estimated from settled data once enough has accumulated (§12).</p>
+<h2><span class="sn">5</span>Forecasting the uncertainty</h2>
+<p>A fair value needs a forecast of how uncertain the day is, as well as a central estimate. Some days every model agrees and the high is close to certain. On others a front, a cloud deck or a wind shift leaves several degrees in play. The engine sizes the uncertainty fresh each day from two independent signals: how widely the ensemble members spread, and how much the individual models disagree with each other.</p>
+<p>Raw ensembles are known to be overconfident for surface temperature at short range, so the engine widens their spread and never lets uncertainty fall below a minimum that grows with lead time. We would rather quote a slightly wider distribution than claim precision the science doesn’t support.</p>
 </section>
 
 <section id="s6">
-<h2><span class="sn">6</span>Station bias correction</h2>
-<p>Gridded guidance carries systematic errors at individual sensors: a park canopy, an urban heat island, a sea-breeze front that arrives an hour early. The engine learns these from its own record. For city <var>c</var> and lead <var>L</var>, it collects the errors of the first logged forecast for each settled day in a trailing window, <var>ε</var><sub><var>j</var></sub> = <var>y</var><sub><var>j</var></sub> − μ<sub>raw,<var>j</var></sub>, and forms a shrinkage estimate of the bias:</p>
-<div class="eq" role="math"><span><var>b</var><sub><var>c</var>,<var>L</var></sub> = <span class="frac"><span>Σ<sub><var>j</var>=1</sub><sup><var>n</var></sup> <var>ε</var><sub><var>j</var></sub></span><span><var>n</var> + <var>n</var><sub>0</sub></span></span>, &nbsp;&nbsp; μ = μ<sub>raw</sub> + <var>b</var><sub><var>c</var>,<var>L</var></sub></span><span class="eqn">(5)</span></div>
-<p>The pseudo-count <var>n</var><sub>0</sub> pulls the estimate toward zero when evidence is thin, so a handful of unusual days cannot swing the forecast; the correction approaches the full observed mean error only as the sample grows. The correction is learned separately for each lead because same-day and next-day errors differ. With no settled history the correction is zero.</p>
-</section>
-
-<section id="s7">
-<h2><span class="sn">7</span>Forecast uncertainty</h2>
-<p>Two independent signals measure how uncertain the day is: the spread of the pooled ensemble, <var>s</var><sub>ens</sub>, and the disagreement among the blend components themselves, <var>s</var><sub>dis</sub> (both population standard deviations, each used only when enough members exist). They are combined in quadrature, inflated, and bounded below:</p>
-<div class="eq" role="math"><span>σ = max ( σ<sub>floor</sub>(<var>L</var>) , &nbsp;λ · √( <var>s</var><sub>ens</sub><sup>2</sup> + α <var>s</var><sub>dis</sub><sup>2</sup> ) ), &nbsp;&nbsp; λ &gt; 1</span><span class="eqn">(6)</span></div>
-<p>Raw ensembles are known to be under-dispersive for near-surface temperature at short range: the members agree with each other more than they agree with the verifying observation. The inflation factor λ and the lead-dependent floor correct for that. The floor rises with lead time, so the engine never claims more certainty than short-range temperature forecasting supports. The weight α sets how much model disagreement counts relative to ensemble spread.</p>
-</section>
-
-<section id="s8">
-<h2><span class="sn">8</span>The integer-high distribution</h2>
-<p>The settled high is an integer, so the engine assigns probability to integers directly. Treating the underlying maximum as normal with mean μ and standard deviation σ, the probability that the CLI reports exactly <var>k</var> °F is the mass within half a degree of <var>k</var>:</p>
-<div class="eq" role="math"><span>P(<var>Y</var> = <var>k</var>) = Φ ( <span class="frac"><span><var>k</var> + ½ − μ</span><span>σ</span></span> ) − Φ ( <span class="frac"><span><var>k</var> − ½ − μ</span><span>σ</span></span> )</span><span class="eqn">(7)</span></div>
-<p>where Φ is the standard normal CDF. The support extends far into both tails and is renormalised to sum to one.</p>
-<p><strong>Same-day observation floor.</strong> For today’s forecast the engine also reads every observation the station has reported since the start of the climate day. The daily maximum cannot finish below a temperature already recorded, so all integers below the observed floor receive zero probability and the remainder is renormalised. Many stations report temperature in whole degrees Celsius, which spans almost two degrees Fahrenheit, so the floor is taken with a conservative margin <var>m</var>:</p>
-<div class="eq" role="math"><span><var>k</var><sub>min</sub> = ⌊ max<sub><var>t</var></sub> <var>T</var><sub>obs</sub>(<var>t</var>) − <var>m</var> ⌋, &nbsp;&nbsp; P(<var>Y</var> = <var>k</var>) = 0 for <var>k</var> &lt; <var>k</var><sub>min</sub></span><span class="eqn">(8)</span></div>
-</section>
-
-<section id="s9">
-<h2><span class="sn">9</span>Bracket pricing and edge</h2>
-<p>Kalshi lists each day as a set of mutually exclusive brackets: interior ranges such as 44° to 45°, plus open-ended tails. A bracket covering integers <var>a</var> through <var>b</var> is priced by summing (7):</p>
-<div class="eq" role="math"><span><var>p</var><sub>[<var>a</var>,<var>b</var>]</sub> = Σ<sub><var>k</var>=<var>a</var></sub><sup><var>b</var></sup> P(<var>Y</var> = <var>k</var>)</span><span class="eqn">(9)</span></div>
+<h2><span class="sn">6</span>From distribution to brackets</h2>
+<p>The result of stages 01 to 05 is a probability for every whole-degree outcome. On the same day, observations already recorded at the station rule out any high below what has been seen. Each bracket’s fair value is the total probability of the outcomes it covers, so the fair values for one day always add up to 100%.</p>
 <figure class="fig">
 <svg class="fig-svg" viewBox="0 0 760 300" role="img" aria-labelledby="fig2t fig2d"><title id="fig2t">Illustrative integer-high distribution</title><desc id="fig2d">Probability of each whole-degree high for a forecast centred at 44.3 F with spread 1.9 F, grouped into five Kalshi brackets. The 44 to 45 bracket gets 39.9 percent.</desc>
 <rect x="48.0" y="14" width="198.9" height="234" fill="#EEF5F7"/>
@@ -232,57 +191,53 @@
 <line x1="48" x2="744" y1="248.0" y2="248.0" stroke="#0F1E24" stroke-width="1"/>
 <text x="396.0" y="292" text-anchor="middle" class="ax">Settled daily high, whole °F</text>
 </svg>
-<figcaption><strong>Figure 2.</strong> Illustrative output of (7) and (9) for μ = 44.3 °F, σ = 1.9 °F. Bars are the probability of each whole-degree high; shaded bands are brackets, with their summed probability above. Example values computed with the production code, not a real forecast.</figcaption>
+<figcaption><strong>Figure 2.</strong> Illustrative only: how a whole-degree distribution maps onto a day’s brackets. Bars are the probability of each settled high, shaded bands are brackets, and each band’s total is shown above it. Not a real forecast.</figcaption>
 </figure>
-<p>The market’s view is read from the exchange order book at the same moment. For each bracket the mid price is taken from the best yes bid and ask, and the mids across the event are normalised to sum to one, which strips out the overround:</p>
-<div class="eq" role="math"><span><var>q</var><sub><var>j</var></sub> = <span class="frac"><span>(bid<sub><var>j</var></sub> + ask<sub><var>j</var></sub>) / 2</span><span>Σ<sub><var>i</var></sub> (bid<sub><var>i</var></sub> + ask<sub><var>i</var></sub>) / 2</span></span>, &nbsp;&nbsp; edge<sub><var>j</var></sub> = <var>p</var><sub><var>j</var></sub> − <var>q</var><sub><var>j</var></sub></span><span class="eqn">(10)</span></div>
-<p>If any bracket has an empty book, which happens before Kalshi opens the next day’s market, no market probabilities are recorded for that event. The published board shows fair value and market for every bracket and calls out the bracket with the largest gap.</p>
+<p>At the same moment, the engine reads the exchange order book. Each bracket’s mid price is converted to an implied probability, with the overround removed, and set beside our fair value. The difference between them is the edge the board reports.</p>
 </section>
 
-<section id="s10">
-<h2><span class="sn">10</span>Snapshot discipline</h2>
-<p>A track record is only as honest as its timestamps. The engine runs once a day at <strong>11:00 a.m. Eastern</strong> on a scheduled cloud job. Kalshi lists the next day’s brackets at about 10:00 a.m. ET and has settled the previous day by about 8:00 a.m. ET, so one run can settle yesterday, forecast today and tomorrow, and capture a live order book.</p>
+<section id="s7">
+<h2><span class="sn">7</span>Snapshot discipline</h2>
+<p>A track record is only as honest as its timestamps. The engine runs once a day at <strong>11:00 a.m. Eastern</strong> on a scheduled cloud job. That is after Kalshi lists the next day’s brackets and after the previous day has settled, so one run settles yesterday, forecasts today and tomorrow, and captures a live order book.</p>
 <ul>
-<li>Every forecast is written to the record with its run time, μ<sub>raw</sub>, the bias applied, μ, σ, the number of models and ensemble members used, each individual component value, the observation floor, and every bracket’s model probability, bid, ask, last price and volume.</li>
-<li>Records are appended, never edited. If the engine is re-run for the same city, day and lead, only the <em>first</em> snapshot that has live market prices is ever graded.</li>
-<li>The public board and public scorecard both use the next-day (<var>L</var> = 1) snapshot, so what is graded is exactly what was published.</li>
+<li>Every forecast is stored with its timestamp, every input that produced it, and every bracket’s fair value alongside the market’s bid, ask, last price and volume.</li>
+<li>Records are appended and never edited. If a forecast is re-run, only the first snapshot is ever graded.</li>
+<li>The public board and the public scorecard both use the next-day snapshot, so what we grade is exactly what we published.</li>
 </ul>
 </section>
 
-<section id="s11">
-<h2><span class="sn">11</span>Settlement and verification</h2>
-<p><strong>Settlement.</strong> The verifying value <var>y</var> is the high Kalshi itself resolved the market on. The NWS CLI report is fetched independently and stored alongside it as a cross-check, and any disagreement between the two is logged. If Kalshi has not finalised a market, the CLI value is used. Intraday CLI issuances (“valid as of”) are ignored; for a given date, the latest full-day issuance wins.</p>
-<p><strong>Scores.</strong> Each graded snapshot is scored twice, once for the model and once for the market’s normalised prices <var>q</var>, so the comparison is always like for like. With <var>o</var><sub><var>j</var></sub> = 1 for the bracket that settled and 0 otherwise:</p>
-<div class="eq" role="math"><span>BS = Σ<sub><var>j</var></sub> ( <var>p</var><sub><var>j</var></sub> − <var>o</var><sub><var>j</var></sub> )<sup>2</sup>, &nbsp;&nbsp; LL = − ln max( <var>p</var><sub>win</sub> , 10<sup>−4</sup> ), &nbsp;&nbsp; Skill = 1 − <span class="frac"><span>BS̄<sub>model</sub></span><span>BS̄<sub>market</sub></span></span></span><span class="eqn">(11)</span></div>
-<p>The Brier score (BS) and log loss (LL) are both proper scoring rules: a forecaster minimises them in expectation only by reporting true beliefs. A positive skill score means the model’s probabilities were closer to the outcome than the market’s over the period. Alongside these the scorecard reports:</p>
+<section id="s8">
+<h2><span class="sn">8</span>Daily verification</h2>
+<p>Every graded day is settled on the value Kalshi itself resolved on. The NWS Daily Climate Report is pulled independently as a cross-check, and any disagreement between the two is logged. Each forecast is then scored twice, once for our fair values and once for the market’s implied odds at the same snapshot, so the comparison is always like for like.</p>
 <ul>
-<li><strong>Reliability.</strong> Every bracket probability is placed in one of ten bins (0 to 10%, …, 90 to 100%) and the frequency with which those brackets settled is compared with the forecast. A calibrated forecaster’s 30% brackets win about 30% of the time.</li>
-<li><strong>Top-bracket hit rate</strong> for the model and the market, and the <strong>mean absolute error</strong> of μ against <var>y</var> in °F.</li>
-<li><strong>Paper P&amp;L.</strong> A mechanical test of whether the edges were tradeable: with prices written as probabilities, buy one yes contract at the ask when <var>p</var> − ask ≥ 0.05, or one no contract at 1 − bid when (1 − <var>p</var>) − (1 − bid) ≥ 0.05, settled at 1 or 0 and net of Kalshi’s taker fee of 0.07 · <var>P</var> · (1 − <var>P</var>) per contract.</li>
+<li><strong>Brier score and log loss</strong> across every bracket. Both are proper scoring rules, which reward honest probabilities rather than bold ones.</li>
+<li><strong>Skill against the market</strong>: whether our probabilities were closer to what happened than the market’s were.</li>
+<li><strong>Reliability</strong>: whether brackets we priced at 30% actually settled about 30% of the time.</li>
+<li><strong>Hit rate and error</strong>: how often our favourite bracket won, and how far our central estimate landed from the official high.</li>
+<li><strong>Paper P&amp;L</strong>: a mechanical test of whether flagged edges of 5 points or more were tradeable at the quoted prices, net of exchange fees.</li>
 </ul>
-<p>Results are published daily on the <a href="scorecard.html">scorecard</a>, misses included, by city and in aggregate.</p>
+<p>Results are published on the <a href="scorecard.html">scorecard</a> by city and in aggregate, misses included.</p>
 </section>
 
-<section id="s12">
-<h2><span class="sn">12</span>Known limitations</h2>
+<section id="s9">
+<h2><span class="sn">9</span>Known limitations</h2>
 <p>We publish the weaknesses of the method alongside the method.</p>
 <ul>
-<li><strong>Weights and spread parameters are priors.</strong> The blend weights, δ<sub>h</sub>, λ, α and the σ floors are starting values. They will be re-estimated from the stored component values after several weeks of settled data, and any change will be versioned in this note.</li>
-<li><strong>Bias correction needs history.</strong> Equation (5) is zero until settlements accumulate and is heavily shrunk for the first weeks of the record.</li>
-<li><strong>The distribution is unimodal.</strong> A normal shape cannot represent a genuinely two-outcome day, such as a front that either arrives before the afternoon peak or does not. On those days ensemble spread widens σ, but the shape stays single-peaked.</li>
-<li><strong>Same-day forecasts.</strong> The observation floor is the only same-day observational input. By mid-afternoon the high is largely known and the market will usually be sharper than the model.</li>
-<li><strong>Paper P&amp;L is idealised.</strong> It assumes one contract filled at the quoted price, with no slippage or queue position.</li>
+<li><strong>Weighting and calibration are still maturing.</strong> The consensus weights and uncertainty settings start from priors and will be re-estimated as the settled record grows. Material changes will be versioned in this note.</li>
+<li><strong>Station calibration needs history.</strong> The station correction is small in the early weeks of the record by design.</li>
+<li><strong>Two-outcome days are hard.</strong> When a front either arrives before the afternoon peak or does not, the distribution widens but stays single-peaked, so it can understate both outcomes.</li>
+<li><strong>Same-day forecasts.</strong> By mid-afternoon the high is largely known and the market will usually be sharper than any model.</li>
+<li><strong>Paper P&amp;L is idealised.</strong> It assumes one contract filled at the quoted price, with no slippage.</li>
 <li><strong>The record is young.</strong> Scores over a few weeks carry wide uncertainty. Read the scorecard with its sample size in view.</li>
 </ul>
 </section>
 
-<section id="s13">
-<h2><span class="sn">13</span>The desk</h2>
+<section id="s10">
+<h2><span class="sn">10</span>The desk</h2>
 <p>Dewpoint is built by a team whose background is in energy and weather-derivatives trading, where temperature forecasts are priced against load, gas and degree-day exposure every day and a degree of forecast error has a dollar value. That background shapes the approach on this page: price the exact quantity that settles, measure yourself against the market rather than against climatology, and keep a timestamped record you cannot revise.</p>
 <p class="placeholder">[Placeholder for Jeff: specific credentials, for example years of experience, markets or desks traded, and any meteorology training. Delete this line if not used.]</p>
-</section>
-
 <p class="note">Dewpoint publishes weather research, not investment advice. Forecast skill over any period does not guarantee future results. See the <a href="disclaimer.html">disclaimer</a>.</p>
+</section>
 
 </article>
 </div>
