@@ -1,0 +1,45 @@
+"""Dewpoint command line.
+
+  python -m dewpoint daily      settle yesterday, log today's and tomorrow's forecasts, rescore
+  python -m dewpoint run        log forecasts vs Kalshi for today (lead 0) and tomorrow (lead 1)
+  python -m dewpoint settle     fetch official highs from NWS CLI reports
+  python -m dewpoint score      rebuild reports/scorecard.md
+  python -m dewpoint discover   list Kalshi daily-high series and their settlement sources
+  Options: --cities NYC,CHI   --dry (don't write to the database)
+"""
+import sys
+
+from . import engine
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__); return 0
+    cmd = argv[0]
+    cities = None
+    if "--cities" in argv:
+        cities = argv[argv.index("--cities") + 1].upper().split(",")
+    dry = "--dry" in argv
+    if cmd == "run":
+        engine.run(cities, dry=dry)
+    elif cmd == "settle":
+        engine.settle()
+    elif cmd == "score":
+        engine.score()
+    elif cmd == "discover":
+        engine.discover()
+    elif cmd == "daily":
+        for step, fn in (("settle", engine.settle), ("run", lambda: engine.run(cities, dry=dry)),
+                         ("score", engine.score)):
+            print(f"\n######## {step}")
+            try:
+                fn()
+            except Exception as e:  # keep going so one outage doesn't lose the day's snapshot
+                print(f"[error] {step}: {e!r}")
+    else:
+        print(__doc__); return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,26 @@
+name: Dewpoint daily
+on:
+  schedule:
+    - cron: "0 16 * * *"   # 11:00 AM EST / 12:00 PM EDT (GitHub cron is UTC and can start a few minutes late)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: dewpoint-daily
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python tests/smoke_test.py
+      - run: ./run_daily.sh; tail -n 150 logs/$(date +%F).log
+      - name: Commit the track record
+        run: |
+          git config user.name "dewpoint-bot"
+          git config user.email "dewpoint-bot@users.noreply.github.com"
+          git add data/dewpoint.db reports logs site
+          git commit -m "Daily run $(date -u +%F)" || echo "nothing to commit"
+          git push
