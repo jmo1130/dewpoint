@@ -29,6 +29,35 @@
     if (n.provider === "beehiiv") q += "&utm_source=dewpoint-site&utm_medium=web&utm_campaign=" + encodeURIComponent(intent || "free");
     return base + "/subscribe?" + q;
   }
+  var formId = (C.newsletter || {}).beehiivFormId;
+  if (formId) {
+    $$("form[data-signup]").forEach(function (form) {
+      var note = form.parentNode.querySelector("[data-form-note]");
+      var holder = document.createElement("div");
+      if (form.closest("#join")) {
+        holder.className = "beehiiv-embed";
+        var sc = document.createElement("script");
+        sc.async = true;
+        sc.src = "https://subscribe-forms.beehiiv.com/v3/loader.js";
+        sc.setAttribute("data-beehiiv-form", formId);
+        holder.appendChild(sc);
+        if (note) note.textContent = "";
+      } else {
+        var btn = form.querySelector("button");
+        var link = document.createElement("a");
+        link.className = btn.className;
+        link.href = "#join";
+        link.textContent = btn.textContent;
+        holder.className = "signup";
+        holder.appendChild(link);
+      }
+      form.parentNode.replaceChild(holder, form);
+    });
+    var at = document.createElement("script");
+    at.async = true;
+    at.src = "https://subscribe-forms.beehiiv.com/attribution.js";
+    document.body.appendChild(at);
+  }
   $$("form[data-signup]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();

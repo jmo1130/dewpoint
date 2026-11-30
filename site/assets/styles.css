@@ -204,3 +204,5 @@ table.data .num { font-family: var(--mono); font-size: 14px; }
 .site-foot nav { display: flex; gap: 16px; flex-wrap: wrap; }
 .site-foot strong { font-family: var(--display); color: var(--ink); }
 .foot-legal { display: block; margin: 0 auto; font-size: 13px; color: var(--muted); padding-bottom: 28px; max-width: 1240px; }
+
+.beehiiv-embed { min-height: 60px; }

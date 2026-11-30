@@ -14,7 +14,11 @@ window.DEWPOINT = {
   // their email filled in. Leave it "" and the form says signup opens soon.
   newsletter: {
     provider: "beehiiv",
-    publicationUrl: ""
+    publicationUrl: "https://dewpoint.beehiiv.com",
+    // Beehiiv embedded subscribe form (Audience > Subscribe forms). When set,
+    // the signup box at #join is Beehiiv's own form and the hero button
+    // scrolls to it.
+    beehiivFormId: "283792aa-f025-4ca0-8b7e-d664dac13d3b"
   },
 
   // Live engine data. false keeps the forecast track record private: the home
