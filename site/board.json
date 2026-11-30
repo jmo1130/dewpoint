@@ -1,13 +1,13 @@
 {
  "sample": false,
  "forDate": "Tue Dec 1",
- "quotedAt": "10:19 a.m. ET",
+ "quotedAt": "11:50 a.m. ET",
  "cities": [
   {
    "station": "KAUS",
    "city": "Austin",
    "ourHigh": "73°",
-   "note": "Model 72.9° ± 1.8. Largest gap: 75–76° at 37¢ vs 16% fair.",
+   "note": "Model 72.8° ± 1.8. Largest gap: 75–76° at 41¢ vs 16% fair.",
    "brackets": [
     {
      "bracket": "≤70°",
@@ -16,22 +16,22 @@
     },
     {
      "bracket": "71–72°",
-     "market": 13,
+     "market": 12,
      "fair": 33
     },
     {
      "bracket": "73–74°",
-     "market": 40,
+     "market": 42,
      "fair": 40
     },
     {
      "bracket": "75–76°",
-     "market": 37,
+     "market": 41,
      "fair": 16
     },
     {
      "bracket": "77–78°",
-     "market": 6,
+     "market": 3,
      "fair": 2
     },
     {
@@ -45,27 +45,27 @@
    "station": "KMDW",
    "city": "Chicago",
    "ourHigh": "44°",
-   "note": "Model 44.4° ± 3.2. Largest gap: ≤43° at 4¢ vs 39% fair.",
+   "note": "Model 44.3° ± 3.1. Largest gap: ≤43° at 10¢ vs 40% fair.",
    "brackets": [
     {
      "bracket": "≤43°",
-     "market": 4,
-     "fair": 39
+     "market": 10,
+     "fair": 40
     },
     {
      "bracket": "44–45°",
-     "market": 32,
+     "market": 28,
      "fair": 25
     },
     {
      "bracket": "46–47°",
-     "market": 42,
+     "market": 44,
      "fair": 20
     },
     {
      "bracket": "48–49°",
-     "market": 18,
-     "fair": 11
+     "market": 13,
+     "fair": 10
     },
     {
      "bracket": "50–51°",
@@ -83,37 +83,37 @@
    "station": "KDEN",
    "city": "Denver",
    "ourHigh": "57°",
-   "note": "Model 57.2° ± 2.5. Largest gap: 54–55° at 4¢ vs 18% fair.",
+   "note": "Model 57.1° ± 2.3. Largest gap: 60–61° at 32¢ vs 12% fair.",
    "brackets": [
     {
      "bracket": "≤53°",
      "market": 2,
-     "fair": 7
+     "fair": 6
     },
     {
      "bracket": "54–55°",
-     "market": 4,
-     "fair": 18
+     "market": 6,
+     "fair": 19
     },
     {
      "bracket": "56–57°",
-     "market": 32,
-     "fair": 30
+     "market": 16,
+     "fair": 33
     },
     {
      "bracket": "58–59°",
-     "market": 30,
+     "market": 38,
      "fair": 28
     },
     {
      "bracket": "60–61°",
-     "market": 20,
-     "fair": 13
+     "market": 32,
+     "fair": 12
     },
     {
      "bracket": "≥62°",
-     "market": 4,
-     "fair": 4
+     "market": 6,
+     "fair": 3
     }
    ]
   },
@@ -121,12 +121,12 @@
    "station": "KMIA",
    "city": "Miami",
    "ourHigh": "82°",
-   "note": "Model 82.4° ± 1.8. Largest gap: 84–85° at 60¢ vs 23% fair.",
+   "note": "Model 82.3° ± 1.8. Largest gap: 84–85° at 58¢ vs 22% fair.",
    "brackets": [
     {
      "bracket": "≤79°",
      "market": 0,
-     "fair": 5
+     "fair": 6
     },
     {
      "bracket": "80–81°",
@@ -135,17 +135,17 @@
     },
     {
      "bracket": "82–83°",
-     "market": 16,
+     "market": 18,
      "fair": 42
     },
     {
      "bracket": "84–85°",
-     "market": 60,
-     "fair": 23
+     "market": 58,
+     "fair": 22
     },
     {
      "bracket": "86–87°",
-     "market": 18,
+     "market": 20,
      "fair": 4
     },
     {
@@ -159,7 +159,7 @@
    "station": "KNYC",
    "city": "New York",
    "ourHigh": "47°",
-   "note": "Model 46.9° ± 1.8. Largest gap: 50–51° at 44¢ vs 7% fair.",
+   "note": "Model 46.9° ± 1.8. Largest gap: 46–47° at 8¢ vs 41% fair.",
    "brackets": [
     {
      "bracket": "≤43°",
@@ -173,17 +173,17 @@
     },
     {
      "bracket": "46–47°",
-     "market": 6,
+     "market": 8,
      "fair": 41
     },
     {
      "bracket": "48–49°",
-     "market": 42,
+     "market": 48,
      "fair": 30
     },
     {
      "bracket": "50–51°",
-     "market": 44,
+     "market": 36,
      "fair": 7
     },
     {
@@ -197,7 +197,7 @@
    "station": "KPHL",
    "city": "Philadelphia",
    "ourHigh": "48°",
-   "note": "Model 47.9° ± 1.8. Largest gap: 51–52° at 50¢ vs 7% fair.",
+   "note": "Model 47.9° ± 1.8. Largest gap: 51–52° at 46¢ vs 7% fair.",
    "brackets": [
     {
      "bracket": "≤44°",
@@ -211,17 +211,17 @@
     },
     {
      "bracket": "47–48°",
-     "market": 8,
+     "market": 5,
      "fair": 41
     },
     {
      "bracket": "49–50°",
-     "market": 36,
+     "market": 44,
      "fair": 30
     },
     {
      "bracket": "51–52°",
-     "market": 50,
+     "market": 46,
      "fair": 7
     },
     {
