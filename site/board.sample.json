@@ -1,7 +1,7 @@
 {
   "sample": true,
   "forDate": "Tue Dec 1",
-  "quotedAt": "6:00 a.m. ET",
+  "quotedAt": "11:00 a.m. ET",
   "cities": [
     { "station": "KNYC", "city": "New York", "ourHigh": "45°", "note": "Full sun and southwest mixing. Guidance is anchored on the cool Monday; we sit one bracket above the market.",
       "brackets": [ {"bracket":"≤39°","market":4,"fair":3}, {"bracket":"40–41°","market":12,"fair":9}, {"bracket":"42–43°","market":31,"fair":27}, {"bracket":"44–45°","market":28,"fair":36}, {"bracket":"46–47°","market":18,"fair":19}, {"bracket":"≥48°","market":7,"fair":6} ] },
