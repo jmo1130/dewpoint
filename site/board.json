@@ -1,42 +1,118 @@
 {
  "sample": false,
- "forDate": "Tue Dec 1",
- "quotedAt": "11:50 a.m. ET",
+ "forDate": "Wed Dec 2",
+ "quotedAt": "12:16 p.m. ET",
  "cities": [
   {
-   "station": "KAUS",
-   "city": "Austin",
-   "ourHigh": "73°",
-   "note": "Model 72.8° ± 1.8. Largest gap: 75–76° at 41¢ vs 16% fair.",
+   "station": "KATL",
+   "city": "Atlanta",
+   "ourHigh": "62°",
+   "note": "Model 62.1° ± 1.8. Largest gap: 61–62° at 9¢ vs 40% fair.",
    "brackets": [
     {
-     "bracket": "≤70°",
+     "bracket": "≤58°",
      "market": 2,
-     "fair": 10
-    },
-    {
-     "bracket": "71–72°",
-     "market": 12,
-     "fair": 33
-    },
-    {
-     "bracket": "73–74°",
-     "market": 42,
-     "fair": 40
-    },
-    {
-     "bracket": "75–76°",
-     "market": 41,
-     "fair": 16
-    },
-    {
-     "bracket": "77–78°",
-     "market": 3,
      "fair": 2
     },
     {
-     "bracket": "≥79°",
+     "bracket": "59–60°",
+     "market": 2,
+     "fair": 17
+    },
+    {
+     "bracket": "61–62°",
+     "market": 9,
+     "fair": 40
+    },
+    {
+     "bracket": "63–64°",
+     "market": 60,
+     "fair": 32
+    },
+    {
+     "bracket": "65–66°",
+     "market": 24,
+     "fair": 8
+    },
+    {
+     "bracket": "≥67°",
+     "market": 2,
+     "fair": 1
+    }
+   ]
+  },
+  {
+   "station": "KAUS",
+   "city": "Austin",
+   "ourHigh": "77°",
+   "note": "Model 76.5° ± 1.8. Largest gap: 77–78° at 57¢ vs 37% fair.",
+   "brackets": [
+    {
+     "bracket": "≤74°",
+     "market": 4,
+     "fair": 13
+    },
+    {
+     "bracket": "75–76°",
+     "market": 18,
+     "fair": 36
+    },
+    {
+     "bracket": "77–78°",
+     "market": 57,
+     "fair": 37
+    },
+    {
+     "bracket": "79–80°",
+     "market": 25,
+     "fair": 13
+    },
+    {
+     "bracket": "81–82°",
+     "market": 2,
+     "fair": 1
+    },
+    {
+     "bracket": "≥83°",
      "market": 0,
+     "fair": 0
+    }
+   ]
+  },
+  {
+   "station": "KBOS",
+   "city": "Boston",
+   "ourHigh": "44°",
+   "note": "Model 44.2° ± 2.0. Largest gap: 46–47° at 49¢ vs 20% fair.",
+   "brackets": [
+    {
+     "bracket": "≤41°",
+     "market": 2,
+     "fair": 9
+    },
+    {
+     "bracket": "42–43°",
+     "market": 8,
+     "fair": 28
+    },
+    {
+     "bracket": "44–45°",
+     "market": 36,
+     "fair": 38
+    },
+    {
+     "bracket": "46–47°",
+     "market": 49,
+     "fair": 20
+    },
+    {
+     "bracket": "48–49°",
+     "market": 4,
+     "fair": 4
+    },
+    {
+     "bracket": "≥50°",
+     "market": 2,
      "fair": 0
     }
    ]
@@ -44,113 +120,303 @@
   {
    "station": "KMDW",
    "city": "Chicago",
-   "ourHigh": "44°",
-   "note": "Model 44.3° ± 3.1. Largest gap: ≤43° at 10¢ vs 40% fair.",
+   "ourHigh": "51°",
+   "note": "Model 51.4° ± 3.2. Largest gap: ≤52° at 14¢ vs 63% fair.",
    "brackets": [
     {
-     "bracket": "≤43°",
-     "market": 10,
-     "fair": 40
+     "bracket": "≤52°",
+     "market": 14,
+     "fair": 63
     },
     {
-     "bracket": "44–45°",
-     "market": 28,
-     "fair": 25
-    },
-    {
-     "bracket": "46–47°",
+     "bracket": "53–54°",
      "market": 44,
      "fair": 20
     },
     {
-     "bracket": "48–49°",
-     "market": 13,
-     "fair": 10
+     "bracket": "55–56°",
+     "market": 38,
+     "fair": 11
     },
     {
-     "bracket": "50–51°",
-     "market": 2,
+     "bracket": "57–58°",
+     "market": 4,
      "fair": 4
     },
     {
-     "bracket": "≥52°",
-     "market": 0,
+     "bracket": "59–60°",
+     "market": 2,
      "fair": 1
+    },
+    {
+     "bracket": "≥61°",
+     "market": 0,
+     "fair": 0
+    }
+   ]
+  },
+  {
+   "station": "KDCA",
+   "city": "Washington",
+   "ourHigh": "54°",
+   "note": "Model 54.0° ± 1.8. Largest gap: 52–53° at 11¢ vs 31% fair.",
+   "brackets": [
+    {
+     "bracket": "≤51°",
+     "market": 5,
+     "fair": 8
+    },
+    {
+     "bracket": "52–53°",
+     "market": 11,
+     "fair": 31
+    },
+    {
+     "bracket": "54–55°",
+     "market": 56,
+     "fair": 41
+    },
+    {
+     "bracket": "56–57°",
+     "market": 31,
+     "fair": 17
+    },
+    {
+     "bracket": "58–59°",
+     "market": 4,
+     "fair": 2
+    },
+    {
+     "bracket": "≥60°",
+     "market": 2,
+     "fair": 0
     }
    ]
   },
   {
    "station": "KDEN",
    "city": "Denver",
-   "ourHigh": "57°",
-   "note": "Model 57.1° ± 2.3. Largest gap: 60–61° at 32¢ vs 12% fair.",
+   "ourHigh": "56°",
+   "note": "Model 55.6° ± 4.1. Largest gap: 54–55° at 34¢ vs 19% fair.",
    "brackets": [
     {
-     "bracket": "≤53°",
-     "market": 2,
-     "fair": 6
+     "bracket": "≤51°",
+     "market": 8,
+     "fair": 16
+    },
+    {
+     "bracket": "52–53°",
+     "market": 20,
+     "fair": 15
     },
     {
      "bracket": "54–55°",
-     "market": 6,
+     "market": 34,
      "fair": 19
     },
     {
      "bracket": "56–57°",
-     "market": 16,
-     "fair": 33
+     "market": 26,
+     "fair": 19
     },
     {
      "bracket": "58–59°",
-     "market": 38,
+     "market": 10,
+     "fair": 15
+    },
+    {
+     "bracket": "≥60°",
+     "market": 2,
+     "fair": 17
+    }
+   ]
+  },
+  {
+   "station": "KDFW",
+   "city": "Dallas",
+   "ourHigh": "71°",
+   "note": "Model 70.9° ± 3.2. Largest gap: ≤70° at 12¢ vs 46% fair.",
+   "brackets": [
+    {
+     "bracket": "≤70°",
+     "market": 12,
+     "fair": 46
+    },
+    {
+     "bracket": "71–72°",
+     "market": 30,
+     "fair": 24
+    },
+    {
+     "bracket": "73–74°",
+     "market": 46,
+     "fair": 18
+    },
+    {
+     "bracket": "75–76°",
+     "market": 13,
+     "fair": 9
+    },
+    {
+     "bracket": "77–78°",
+     "market": 2,
+     "fair": 3
+    },
+    {
+     "bracket": "≥79°",
+     "market": 0,
+     "fair": 1
+    }
+   ]
+  },
+  {
+   "station": "KHOU",
+   "city": "Houston",
+   "ourHigh": "76°",
+   "note": "Model 75.5° ± 2.4. Largest gap: ≤74° at 6¢ vs 34% fair.",
+   "brackets": [
+    {
+     "bracket": "≤74°",
+     "market": 6,
+     "fair": 34
+    },
+    {
+     "bracket": "75–76°",
+     "market": 48,
+     "fair": 32
+    },
+    {
+     "bracket": "77–78°",
+     "market": 42,
+     "fair": 23
+    },
+    {
+     "bracket": "79–80°",
+     "market": 2,
+     "fair": 9
+    },
+    {
+     "bracket": "81–82°",
+     "market": 2,
+     "fair": 2
+    },
+    {
+     "bracket": "≥83°",
+     "market": 0,
+     "fair": 0
+    }
+   ]
+  },
+  {
+   "station": "KLAS",
+   "city": "Las Vegas",
+   "ourHigh": "58°",
+   "note": "Model 58.5° ± 2.8. Largest gap: ≤57° at 16¢ vs 36% fair.",
+   "brackets": [
+    {
+     "bracket": "≤57°",
+     "market": 16,
+     "fair": 36
+    },
+    {
+     "bracket": "58–59°",
+     "market": 39,
      "fair": 28
     },
     {
      "bracket": "60–61°",
      "market": 32,
-     "fair": 12
+     "fair": 22
     },
     {
-     "bracket": "≥62°",
-     "market": 6,
+     "bracket": "62–63°",
+     "market": 4,
+     "fair": 11
+    },
+    {
+     "bracket": "64–65°",
+     "market": 2,
      "fair": 3
+    },
+    {
+     "bracket": "≥66°",
+     "market": 0,
+     "fair": 1
+    }
+   ]
+  },
+  {
+   "station": "KLAX",
+   "city": "Los Angeles",
+   "ourHigh": "68°",
+   "note": "Model 68.1° ± 1.8. Largest gap: 69–70° at 64¢ vs 32% fair.",
+   "brackets": [
+    {
+     "bracket": "≤66°",
+     "market": 3,
+     "fair": 19
+    },
+    {
+     "bracket": "67–68°",
+     "market": 28,
+     "fair": 40
+    },
+    {
+     "bracket": "69–70°",
+     "market": 64,
+     "fair": 32
+    },
+    {
+     "bracket": "71–72°",
+     "market": 7,
+     "fair": 8
+    },
+    {
+     "bracket": "73–74°",
+     "market": 2,
+     "fair": 1
+    },
+    {
+     "bracket": "≥75°",
+     "market": 0,
+     "fair": 0
     }
    ]
   },
   {
    "station": "KMIA",
    "city": "Miami",
-   "ourHigh": "82°",
-   "note": "Model 82.3° ± 1.8. Largest gap: 84–85° at 58¢ vs 22% fair.",
+   "ourHigh": "83°",
+   "note": "Model 82.7° ± 1.8. Largest gap: 84–85° at 57¢ vs 27% fair.",
    "brackets": [
     {
      "bracket": "≤79°",
      "market": 0,
-     "fair": 6
+     "fair": 4
     },
     {
      "bracket": "80–81°",
      "market": 2,
-     "fair": 26
+     "fair": 21
     },
     {
      "bracket": "82–83°",
-     "market": 18,
+     "market": 16,
      "fair": 42
     },
     {
      "bracket": "84–85°",
-     "market": 58,
-     "fair": 22
+     "market": 57,
+     "fair": 27
     },
     {
      "bracket": "86–87°",
-     "market": 20,
-     "fair": 4
+     "market": 24,
+     "fair": 6
     },
     {
      "bracket": "≥88°",
-     "market": 0,
+     "market": 2,
      "fair": 0
     }
    ]
@@ -158,76 +424,266 @@
   {
    "station": "KNYC",
    "city": "New York",
-   "ourHigh": "47°",
-   "note": "Model 46.9° ± 1.8. Largest gap: 46–47° at 8¢ vs 41% fair.",
+   "ourHigh": "49°",
+   "note": "Model 49.0° ± 1.8. Largest gap: ≤47° at 2¢ vs 20% fair.",
    "brackets": [
     {
-     "bracket": "≤43°",
+     "bracket": "≤47°",
      "market": 2,
-     "fair": 3
-    },
-    {
-     "bracket": "44–45°",
-     "market": 2,
-     "fair": 19
-    },
-    {
-     "bracket": "46–47°",
-     "market": 8,
-     "fair": 41
+     "fair": 20
     },
     {
      "bracket": "48–49°",
-     "market": 48,
-     "fair": 30
+     "market": 50,
+     "fair": 40
     },
     {
      "bracket": "50–51°",
-     "market": 36,
-     "fair": 7
+     "market": 43,
+     "fair": 31
     },
     {
-     "bracket": "≥52°",
+     "bracket": "52–53°",
      "market": 4,
+     "fair": 8
+    },
+    {
+     "bracket": "54–55°",
+     "market": 2,
      "fair": 1
+    },
+    {
+     "bracket": "≥56°",
+     "market": 0,
+     "fair": 0
+    }
+   ]
+  },
+  {
+   "station": "KOKC",
+   "city": "Oklahoma City",
+   "ourHigh": "69°",
+   "note": "Model 69.2° ± 2.1. Largest gap: 70–71° at 52¢ vs 31% fair.",
+   "brackets": [
+    {
+     "bracket": "≤67°",
+     "market": 4,
+     "fair": 20
+    },
+    {
+     "bracket": "68–69°",
+     "market": 26,
+     "fair": 35
+    },
+    {
+     "bracket": "70–71°",
+     "market": 52,
+     "fair": 31
+    },
+    {
+     "bracket": "72–73°",
+     "market": 17,
+     "fair": 11
+    },
+    {
+     "bracket": "74–75°",
+     "market": 2,
+     "fair": 2
+    },
+    {
+     "bracket": "≥76°",
+     "market": 0,
+     "fair": 0
     }
    ]
   },
   {
    "station": "KPHL",
    "city": "Philadelphia",
-   "ourHigh": "48°",
-   "note": "Model 47.9° ± 1.8. Largest gap: 51–52° at 46¢ vs 7% fair.",
+   "ourHigh": "51°",
+   "note": "Model 50.9° ± 1.8. Largest gap: 51–52° at 62¢ vs 40% fair.",
    "brackets": [
     {
-     "bracket": "≤44°",
-     "market": 0,
-     "fair": 3
+     "bracket": "≤48°",
+     "market": 2,
+     "fair": 9
     },
     {
-     "bracket": "45–46°",
-     "market": 2,
+     "bracket": "49–50°",
+     "market": 12,
+     "fair": 33
+    },
+    {
+     "bracket": "51–52°",
+     "market": 62,
+     "fair": 40
+    },
+    {
+     "bracket": "53–54°",
+     "market": 26,
+     "fair": 16
+    },
+    {
+     "bracket": "55–56°",
+     "market": 3,
+     "fair": 2
+    },
+    {
+     "bracket": "≥57°",
+     "market": 0,
+     "fair": 0
+    }
+   ]
+  },
+  {
+   "station": "KPHX",
+   "city": "Phoenix",
+   "ourHigh": "64°",
+   "note": "Model 63.9° ± 2.6. Largest gap: ≤61° at 10¢ vs 18% fair.",
+   "brackets": [
+    {
+     "bracket": "≤61°",
+     "market": 10,
      "fair": 18
     },
     {
+     "bracket": "62–63°",
+     "market": 25,
+     "fair": 26
+    },
+    {
+     "bracket": "64–65°",
+     "market": 34,
+     "fair": 29
+    },
+    {
+     "bracket": "66–67°",
+     "market": 26,
+     "fair": 19
+    },
+    {
+     "bracket": "68–69°",
+     "market": 8,
+     "fair": 7
+    },
+    {
+     "bracket": "≥70°",
+     "market": 2,
+     "fair": 2
+    }
+   ]
+  },
+  {
+   "station": "KSAT",
+   "city": "San Antonio",
+   "ourHigh": "75°",
+   "note": "Model 75.5° ± 2.4. Largest gap: ≤74° at 12¢ vs 34% fair.",
+   "brackets": [
+    {
+     "bracket": "≤74°",
+     "market": 12,
+     "fair": 34
+    },
+    {
+     "bracket": "75–76°",
+     "market": 46,
+     "fair": 32
+    },
+    {
+     "bracket": "77–78°",
+     "market": 40,
+     "fair": 23
+    },
+    {
+     "bracket": "79–80°",
+     "market": 6,
+     "fair": 9
+    },
+    {
+     "bracket": "81–82°",
+     "market": 0,
+     "fair": 2
+    },
+    {
+     "bracket": "≥83°",
+     "market": 0,
+     "fair": 0
+    }
+   ]
+  },
+  {
+   "station": "KSEA",
+   "city": "Seattle",
+   "ourHigh": "47°",
+   "note": "Model 47.1° ± 1.8. Largest gap: 49–50° at 46¢ vs 20% fair.",
+   "brackets": [
+    {
+     "bracket": "≤44°",
+     "market": 2,
+     "fair": 7
+    },
+    {
+     "bracket": "45–46°",
+     "market": 4,
+     "fair": 29
+    },
+    {
      "bracket": "47–48°",
-     "market": 5,
+     "market": 44,
      "fair": 41
     },
     {
      "bracket": "49–50°",
-     "market": 44,
-     "fair": 30
+     "market": 46,
+     "fair": 20
     },
     {
      "bracket": "51–52°",
-     "market": 46,
-     "fair": 7
+     "market": 5,
+     "fair": 3
     },
     {
      "bracket": "≥53°",
-     "market": 6,
-     "fair": 1
+     "market": 2,
+     "fair": 0
+    }
+   ]
+  },
+  {
+   "station": "KSFO",
+   "city": "San Francisco",
+   "ourHigh": "63°",
+   "note": "Model 62.5° ± 1.8. Largest gap: 64–65° at 58¢ vs 24% fair.",
+   "brackets": [
+    {
+     "bracket": "≤59°",
+     "market": 2,
+     "fair": 5
+    },
+    {
+     "bracket": "60–61°",
+     "market": 4,
+     "fair": 24
+    },
+    {
+     "bracket": "62–63°",
+     "market": 28,
+     "fair": 42
+    },
+    {
+     "bracket": "64–65°",
+     "market": 58,
+     "fair": 24
+    },
+    {
+     "bracket": "66–67°",
+     "market": 8,
+     "fair": 5
+    },
+    {
+     "bracket": "≥68°",
+     "market": 2,
+     "fair": 0
     }
    ]
   }

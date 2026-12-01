@@ -1,10 +1,313 @@
 {
  "updated": "2026-12-01",
- "to": null,
- "all": null,
- "leads": {},
- "cities": [],
- "reliability": {},
- "log": [],
- "from": null
+ "to": "2026-11-30",
+ "all": {
+  "days": 6,
+  "brier": 0.69,
+  "marketBrier": 0.365,
+  "skill": -0.8891,
+  "logLoss": 1.185,
+  "marketLogLoss": 0.629,
+  "topHit": 0.333,
+  "marketTopHit": 0.667,
+  "mae": 1.08,
+  "paperPnl": -354,
+  "trades": 20
+ },
+ "leads": {
+  "0": {
+   "days": 6,
+   "brier": 0.69,
+   "marketBrier": 0.365,
+   "skill": -0.8891,
+   "logLoss": 1.185,
+   "marketLogLoss": 0.629,
+   "topHit": 0.333,
+   "marketTopHit": 0.667,
+   "mae": 1.08,
+   "paperPnl": -354,
+   "trades": 20
+  }
+ },
+ "cities": [
+  {
+   "key": "AUS",
+   "city": "Austin",
+   "station": "KAUS",
+   "leads": {
+    "0": {
+     "days": 1,
+     "brier": 0.583,
+     "marketBrier": 0.102,
+     "skill": -4.7231,
+     "logLoss": 1.028,
+     "marketLogLoss": 0.294,
+     "topHit": 0.0,
+     "marketTopHit": 1.0,
+     "mae": 0.56,
+     "paperPnl": -23,
+     "trades": 4
+    }
+   }
+  },
+  {
+   "key": "CHI",
+   "city": "Chicago",
+   "station": "KMDW",
+   "leads": {
+    "0": {
+     "days": 1,
+     "brier": 0.549,
+     "marketBrier": 0.521,
+     "skill": -0.0527,
+     "logLoss": 1.01,
+     "marketLogLoss": 0.755,
+     "topHit": 1.0,
+     "marketTopHit": 0.0,
+     "mae": 0.28,
+     "paperPnl": -14,
+     "trades": 4
+    }
+   }
+  },
+  {
+   "key": "DEN",
+   "city": "Denver",
+   "station": "KDEN",
+   "leads": {
+    "0": {
+     "days": 1,
+     "brier": 0.607,
+     "marketBrier": 0.383,
+     "skill": -0.5854,
+     "logLoss": 0.96,
+     "marketLogLoss": 0.714,
+     "topHit": 0.0,
+     "marketTopHit": 1.0,
+     "mae": 1.72,
+     "paperPnl": -46,
+     "trades": 4
+    }
+   }
+  },
+  {
+   "key": "MIA",
+   "city": "Miami",
+   "station": "KMIA",
+   "leads": {
+    "0": {
+     "days": 1,
+     "brier": 1.194,
+     "marketBrier": 0.447,
+     "skill": -1.6743,
+     "logLoss": 2.07,
+     "marketLogLoss": 0.723,
+     "topHit": 0.0,
+     "marketTopHit": 1.0,
+     "mae": 2.08,
+     "paperPnl": -107,
+     "trades": 3
+    }
+   }
+  },
+  {
+   "key": "NYC",
+   "city": "New York",
+   "station": "KNYC",
+   "leads": {
+    "0": {
+     "days": 1,
+     "brier": 0.919,
+     "marketBrier": 0.599,
+     "skill": -0.5352,
+     "logLoss": 1.453,
+     "marketLogLoss": 0.929,
+     "topHit": 0.0,
+     "marketTopHit": 0.0,
+     "mae": 1.41,
+     "paperPnl": -121,
+     "trades": 3
+    }
+   }
+  },
+  {
+   "key": "PHL",
+   "city": "Philadelphia",
+   "station": "KPHL",
+   "leads": {
+    "0": {
+     "days": 1,
+     "brier": 0.288,
+     "marketBrier": 0.14,
+     "skill": -1.0541,
+     "logLoss": 0.589,
+     "marketLogLoss": 0.36,
+     "topHit": 1.0,
+     "marketTopHit": 1.0,
+     "mae": 0.44,
+     "paperPnl": -43,
+     "trades": 2
+    }
+   }
+  }
+ ],
+ "reliability": {
+  "0": [
+   {
+    "p": 0.05,
+    "ours": 0.0,
+    "oursN": 17,
+    "market": 0.0,
+    "marketN": 23
+   },
+   {
+    "p": 0.15,
+    "ours": 0.143,
+    "oursN": 7,
+    "market": 0.0,
+    "marketN": 2
+   },
+   {
+    "p": 0.25,
+    "ours": 0.333,
+    "oursN": 3,
+    "market": 0.0,
+    "marketN": 1
+   },
+   {
+    "p": 0.35,
+    "ours": 0.6,
+    "oursN": 5,
+    "market": 0.5,
+    "marketN": 2
+   },
+   {
+    "p": 0.45,
+    "ours": 0.0,
+    "oursN": 1,
+    "market": 0.5,
+    "marketN": 6
+   },
+   {
+    "p": 0.55,
+    "ours": 0.333,
+    "oursN": 3,
+    "market": null,
+    "marketN": 0
+   },
+   {
+    "p": 0.65,
+    "ours": null,
+    "oursN": 0,
+    "market": 1.0,
+    "marketN": 1
+   },
+   {
+    "p": 0.75,
+    "ours": null,
+    "oursN": 0,
+    "market": 1.0,
+    "marketN": 1
+   }
+  ]
+ },
+ "log": [
+  {
+   "date": "2026-11-30",
+   "city": "Philadelphia",
+   "key": "PHL",
+   "station": "KPHL",
+   "lead": 0,
+   "mu": 60.4,
+   "sigma": 1.3,
+   "high": 60,
+   "bracket": "60–61°",
+   "pModel": 0.555,
+   "pMarket": 0.698,
+   "brier": 0.288,
+   "marketBrier": 0.14,
+   "paperPnl": -43.2
+  },
+  {
+   "date": "2026-11-30",
+   "city": "New York",
+   "key": "NYC",
+   "station": "KNYC",
+   "lead": 0,
+   "mu": 59.4,
+   "sigma": 1.3,
+   "high": 58,
+   "bracket": "57–58°",
+   "pModel": 0.234,
+   "pMarket": 0.395,
+   "brier": 0.919,
+   "marketBrier": 0.599,
+   "paperPnl": -120.9
+  },
+  {
+   "date": "2026-11-30",
+   "city": "Miami",
+   "key": "MIA",
+   "station": "KMIA",
+   "lead": 0,
+   "mu": 82.9,
+   "sigma": 1.3,
+   "high": 85,
+   "bracket": "85–86°",
+   "pModel": 0.126,
+   "pMarket": 0.485,
+   "brier": 1.194,
+   "marketBrier": 0.447,
+   "paperPnl": -106.8
+  },
+  {
+   "date": "2026-11-30",
+   "city": "Denver",
+   "key": "DEN",
+   "station": "KDEN",
+   "lead": 0,
+   "mu": 58.3,
+   "sigma": 1.4,
+   "high": 60,
+   "bracket": "59–60°",
+   "pModel": 0.383,
+   "pMarket": 0.49,
+   "brier": 0.607,
+   "marketBrier": 0.383,
+   "paperPnl": -46.2
+  },
+  {
+   "date": "2026-11-30",
+   "city": "Chicago",
+   "key": "CHI",
+   "station": "KMDW",
+   "lead": 0,
+   "mu": 42.3,
+   "sigma": 2.0,
+   "high": 42,
+   "bracket": "41–42°",
+   "pModel": 0.364,
+   "pMarket": 0.47,
+   "brier": 0.549,
+   "marketBrier": 0.521,
+   "paperPnl": -13.8
+  },
+  {
+   "date": "2026-11-30",
+   "city": "Austin",
+   "key": "AUS",
+   "station": "KAUS",
+   "lead": 0,
+   "mu": 63.4,
+   "sigma": 1.8,
+   "high": 64,
+   "bracket": "64–65°",
+   "pModel": 0.358,
+   "pMarket": 0.745,
+   "brier": 0.583,
+   "marketBrier": 0.102,
+   "paperPnl": -23.0
+  }
+ ],
+ "from": "2026-11-30"
 }
