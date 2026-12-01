@@ -31,3 +31,13 @@ per, calib, log = engine.score()
 assert per["ALL"]["n"] == 2, per
 print("ALL:", dict(per["ALL"]))
 print("smoke test passed")
+
+# members feed (site/_members/) is written alongside the public feed
+import json
+mdir = os.path.join(os.environ["DEWPOINT_SITE"], "_members")
+desk = json.load(open(os.path.join(mdir, "desk.json"), encoding="utf-8"))
+scores = json.load(open(os.path.join(mdir, "scores.json"), encoding="utf-8"))
+index = json.load(open(os.path.join(mdir, "archive", "index.json"), encoding="utf-8"))
+assert scores["leads"] and scores["log"], scores
+assert index["days"] and os.path.exists(os.path.join(mdir, "archive", index["days"][0]["date"] + ".json")), index
+print("members feed ok:", len(desk["boards"]), "boards,", len(index["days"]), "archived days")

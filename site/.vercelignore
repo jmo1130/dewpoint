@@ -1,4 +1,6 @@
 # Keeps the engine feed off the public site while the track record is private.
-# Delete this file when assets/config.js liveData is set to true.
-board.json
-scorecard.json
+# Delete the two lines below when assets/config.js liveData is set to true.
+# The leading slash matters: it only matches the top-level files, not _members/,
+# which the members API needs (vercel.json keeps _members/ from being served).
+/board.json
+/scorecard.json

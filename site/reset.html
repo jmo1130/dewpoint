@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a new password · Dewpoint</title>
+<meta name="description" content="Sign in to Dewpoint.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E24">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/members.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head dark">
+<div class="wrap bar">
+<a class="brand" href="/" aria-label="Dewpoint home">
+<svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M46.8 56.5 C43.8 51 47.6 46.2 43.1 41.6 C39.4 37.9 36.9 34.6 32.6 30.5" stroke="#F0675C" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M15.2 56.5 C18.9 51.2 16.3 46.7 21.4 41.9 C25.1 38.5 28.3 34.7 32.4 30.6" stroke="#4CC38A" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M32.5 30.5 C30.9 24.2 33.8 19.3 29.2 12.4" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="32.5" cy="30.5" r="3.8" fill="#FFFFFF"/><rect x="4" y="4" width="56" height="56" rx="10" stroke="#FFFFFF" stroke-width="3" fill="none"/></svg>
+<span>Dewpoint</span>
+</a>
+<nav class="nav" aria-label="Main">
+<a href="/scorecard">Scorecard</a>
+<a href="/methodology">Methodology</a>
+<a href="/#pricing">Pricing</a>
+<a href="/faq">FAQ</a>
+<a href="/login">Sign in</a>
+</nav>
+</div>
+</header>
+<main id="main" class="auth">
+<div class="auth-card" data-auth="reset">
+<h1>Choose a new password</h1>
+<p>This signs out every other device on your account.</p>
+<div class="msg" data-msg role="status" aria-live="polite" hidden></div>
+<form data-form="reset" novalidate>
+<div class="field">
+<label for="password">New password</label>
+<div class="pw-wrap"><input id="password" name="password" type="password" autocomplete="new-password" required maxlength="200"><button type="button" data-show="password" aria-label="Show password">Show</button></div>
+<div class="meter" aria-hidden="true"><span data-meter></span></div>
+<p class="hint" data-pw-hint>At least 12 characters. A short phrase of unrelated words works well.</p>
+</div>
+<div class="field">
+<label for="confirm">Confirm new password</label>
+<div class="pw-wrap"><input id="confirm" name="confirm" type="password" autocomplete="new-password" required maxlength="200"><button type="button" data-show="confirm" aria-label="Show password">Show</button></div>
+</div>
+<button class="btn btn-solid btn-lg" type="submit">Save password and sign in</button>
+</form>
+<div class="auth-links"><a href="/forgot">Need a new link?</a><a href="/login">Sign in</a></div>
+</div>
+</main>
+<footer class="site-foot">
+<div class="wrap foot-bar">
+<span><strong>Dewpoint</strong>&nbsp;&nbsp;Forecasts that settle.</span>
+<nav aria-label="Footer">
+<a href="/scorecard">Public scorecard</a>
+<a href="/methodology">Methodology</a>
+<a href="/faq">FAQ</a>
+<a href="/disclaimer">Disclaimer</a>
+<a href="/terms">Terms</a>
+<a href="/privacy">Privacy</a>
+<a href="mailto:desk@dewpoint.markets" data-contact>desk@dewpoint.markets</a>
+</nav>
+</div>
+<p class="wrap foot-legal">Dewpoint publishes weather research, not financial, investment or trading advice. Event contracts carry risk of total loss. Past forecast accuracy does not guarantee future results. Dewpoint is not affiliated with, endorsed by, or sponsored by Kalshi or the National Weather Service. &copy; <span data-year>2026</span> Dewpoint.</p>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/auth.js"></script>
+</body>
+</html>
