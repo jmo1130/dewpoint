@@ -369,8 +369,11 @@ def export_site(outdir=None):
         json.dump(board, fh, ensure_ascii=False, indent=1)
 
     # scorecard: lead-1 snapshots only, i.e. exactly what the board published
-    _per, _cal, log = score(write=False)
-    log = [r for r in log if r["lead"] == SITE_LEAD and r["kind"] == "high"]
+    per, _cal, log_all = score(write=False)
+    # The site and the members area show daily highs only (lows build a private record first).
+    per = {k[len("high "):]: v for k, v in per.items() if k.startswith("high ")}
+    log_all = [dict(r, high=r["actual"]) for r in log_all if r["kind"] == "high"]
+    log = [r for r in log_all if r["lead"] == SITE_LEAD]
     sc = dict(sample=False, from_=None, to=None, updated=dt.date.today().isoformat(),
               summary=dict(gradedDays=0), cities=[], rolling=[], reliability=[],
               latestSettles=dict(date=None, rows=[]), csv=None)
@@ -413,3 +416,6 @@ def export_site(outdir=None):
     with open(os.path.join(outdir, "scorecard.json"), "w", encoding="utf-8") as fh:
         json.dump(sc, fh, ensure_ascii=False, indent=1)
     print(f"Wrote site feed to {outdir}")
+    # members-only feed (site/_members/), served only through the signed-in API
+    from .members import export_members
+    export_members(per, log_all, os.path.join(outdir, "_members"))

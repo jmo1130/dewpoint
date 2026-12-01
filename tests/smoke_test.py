@@ -65,4 +65,14 @@ db.DB_PATH = old
 c = db.connect()
 assert [tuple(r) for r in c.execute("SELECT city, kind, value, kalshi_value FROM settlements")] == [("NYC", "high", 58, 58)]
 assert c.execute("SELECT kind FROM forecasts").fetchone()[0] == "high"
+
+# members feed (site/_members/) is written alongside the public feed
+import json
+mdir = os.path.join(os.environ["DEWPOINT_SITE"], "_members")
+desk = json.load(open(os.path.join(mdir, "desk.json"), encoding="utf-8"))
+scores = json.load(open(os.path.join(mdir, "scores.json"), encoding="utf-8"))
+index = json.load(open(os.path.join(mdir, "archive", "index.json"), encoding="utf-8"))
+assert scores["leads"] and scores["log"], scores
+assert index["days"] and os.path.exists(os.path.join(mdir, "archive", index["days"][0]["date"] + ".json")), index
+print("members feed ok:", len(desk["boards"]), "boards,", len(index["days"]), "archived days")
 print("smoke test passed")

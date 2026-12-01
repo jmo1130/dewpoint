@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /members
+Disallow: /api/
 Sitemap: https://dewpoint.markets/sitemap.xml
