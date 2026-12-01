@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members scorecard · Dewpoint</title>
+<meta name="description" content="Dewpoint members area.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E24">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/members.css">
+</head>
+<body data-members="scorecard">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head dark m-head">
+<div class="wrap bar">
+<a class="brand" href="/members" aria-label="Dewpoint members home">
+<svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M46.8 56.5 C43.8 51 47.6 46.2 43.1 41.6 C39.4 37.9 36.9 34.6 32.6 30.5" stroke="#F0675C" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M15.2 56.5 C18.9 51.2 16.3 46.7 21.4 41.9 C25.1 38.5 28.3 34.7 32.4 30.6" stroke="#4CC38A" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M32.5 30.5 C30.9 24.2 33.8 19.3 29.2 12.4" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="32.5" cy="30.5" r="3.8" fill="#FFFFFF"/><rect x="4" y="4" width="56" height="56" rx="10" stroke="#FFFFFF" stroke-width="3" fill="none"/></svg>
+<span>Dewpoint</span> <span class="m-tag">Members</span>
+</a>
+<nav class="m-nav" aria-label="Members">
+<a href="/members">Today’s desk</a>
+<a href="/members/scorecard" aria-current="page">Scorecard</a>
+<a href="/members/archive">Archive</a>
+<a href="/members/account">Account</a>
+<span class="m-who" data-who></span>
+<button class="link" type="button" data-signout>Sign out</button>
+</nav>
+</div>
+</header>
+<main id="main" class="m-main">
+<div class="wrap">
+<div data-gate="nomember" hidden>
+<div class="gate">
+<span class="badge">No active membership</span>
+<h2>Your account is set up, but Core isn’t active on it.</h2>
+<p>Core opens to paying members once the public track record is published. Until then, members-area access is by invitation. If you subscribed with a different email, sign in with that one, or write to <a href="mailto:desk@dewpoint.markets" data-contact>desk@dewpoint.markets</a>.</p>
+<p><a class="btn btn-solid" href="/#reserve">Reserve a founding seat</a> &nbsp; <a href="/members/account">Account settings</a></p>
+</div>
+</div>
+<div data-gate="off" hidden>
+<div class="gate">
+<span class="badge">Coming soon</span>
+<h2>The members area isn’t switched on yet.</h2>
+<p>Accounts open with Core. In the meantime, get the free New York board by email.</p>
+<p><a class="btn btn-solid" href="/#join">Get the free board</a></p>
+</div>
+</div>
+<div data-gate="error" hidden>
+<div class="gate">
+<h2>We couldn’t load this page.</h2>
+<p data-gate-msg>Check your connection and refresh. If it keeps happening, write to desk@dewpoint.markets.</p>
+</div>
+</div>
+<p class="m-loading" data-loading>Loading…</p>
+<div data-content hidden>
+<div class="m-title">
+<div><h1>Scorecard</h1><p data-sc-range>Every graded forecast, both leads, every city.</p></div>
+<div class="seg" role="group" aria-label="Lead time" data-lead-seg>
+<button type="button" aria-pressed="true" data-v="1">Day ahead</button>
+<button type="button" aria-pressed="false" data-v="0">Same day</button>
+</div>
+</div>
+<div data-sc-none hidden><div class="empty"><span class="badge">First grades pending</span><h2>Nothing has settled yet.</h2><p>Each forecast is graded the morning after its climate day ends, once the NWS Daily Climate Report and Kalshi’s settlement are in. This page fills in from the first settled day.</p></div></div>
+<div data-sc-body>
+<div class="kpis" data-kpis style="margin-bottom:28px"></div>
+<div class="grid2" style="margin-bottom:28px">
+<div class="tblock"><h2>By city</h2><div class="tscroll"><table class="data"><thead><tr><th>City</th><th class="r">Days</th><th class="r">Brier</th><th class="r">Market</th><th class="r">Skill</th><th class="r">Top-bracket hit</th><th class="r">Paper P&amp;L</th></tr></thead><tbody data-sc-cities></tbody></table></div></div>
+<div class="panel"><h2>Calibration</h2><div class="legend"><span><span style="color:#127A55">●</span> Dewpoint</span><span><span style="color:#C8372D">◆</span> Market</span><span>Diagonal = perfect</span></div><svg viewBox="0 0 540 400" style="width:100%;height:auto" role="img" aria-label="Reliability diagram" data-sc-rel></svg></div>
+</div>
+<div class="tblock" style="margin-bottom:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><h2>Daily log</h2>
+<div class="toolbar" style="padding:0"><label class="sr-only" for="sc-city">City</label><select id="sc-city" data-sc-city><option value="">All cities</option></select><a class="btn btn-line" href="/api/members?f=csv" data-csv>Download CSV</a></div></div>
+<div class="tscroll"><table class="data"><thead><tr><th>Date</th><th>City</th><th class="r">Forecast</th><th class="r">Settled</th><th>Bracket</th><th class="r">Dewpoint</th><th class="r">Market</th><th class="r">Brier</th><th class="r">Mkt Brier</th><th class="r">Paper P&amp;L</th></tr></thead><tbody data-sc-log></tbody></table></div>
+</div>
+</div>
+<div class="rules">
+<div><h3>What gets graded</h3><p>The first snapshot we stored for each city and day, at the 11:00 a.m. ET run. Nothing is edited after the fact, and misses stay up.</p></div>
+<div><h3>Settlement</h3><p>The high Kalshi settled on, from the NWS Daily Climate Report for the contract’s station. We cross-check it against the report itself.</p></div>
+<div><h3>Brier and skill</h3><p>Brier sums squared errors over every bracket (lower is better). Skill = 1 − ours ÷ market’s; above zero means sharper than the market.</p></div>
+<div><h3>Paper P&amp;L</h3><p>One contract wherever our fair value beat the quoted ask (or bid, for No) by 5 points or more, net of Kalshi’s fee, in cents. Not a record of real trades.</p></div>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+<div class="wrap foot-bar">
+<span><strong>Dewpoint</strong>&nbsp;&nbsp;Forecasts that settle.</span>
+<nav aria-label="Footer">
+<a href="/scorecard">Public scorecard</a>
+<a href="/methodology">Methodology</a>
+<a href="/faq">FAQ</a>
+<a href="/disclaimer">Disclaimer</a>
+<a href="/terms">Terms</a>
+<a href="/privacy">Privacy</a>
+<a href="mailto:desk@dewpoint.markets" data-contact>desk@dewpoint.markets</a>
+</nav>
+</div>
+<p class="wrap foot-legal">Dewpoint publishes weather research, not financial, investment or trading advice. Event contracts carry risk of total loss. Past forecast accuracy does not guarantee future results. Dewpoint is not affiliated with, endorsed by, or sponsored by Kalshi or the National Weather Service. &copy; <span data-year>2026</span> Dewpoint.</p>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/members.js"></script>
+</body>
+</html>

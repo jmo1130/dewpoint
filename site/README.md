@@ -12,6 +12,10 @@ A plain static site: HTML, one stylesheet, one script, two JSON data files. No b
 | `disclaimer.html` | Research, not financial advice |
 | `terms.html`, `privacy.html` | Starter drafts. Have them reviewed before taking payment |
 | `404.html` | Not-found page |
+| `login.html`, `signup.html`, `forgot.html`, `reset.html` | Member accounts: sign in, create an account, forgot password, choose a new password |
+| `members/` | Members area: `index.html` (today's desk, every city), `scorecard.html` (detailed scorecard + CSV), `archive.html` (every published board), `account.html` (plan, billing, password, delete) |
+| `api/` | Vercel serverless functions behind the members area: `auth.js` (accounts) and `members.js` (members-only data). `api/_lib/` is shared code, not an endpoint |
+| `_members/` | Members-only data written by the engine. Never served directly: only `api/members.js` reads it, after checking the sign-in |
 
 ## Go live
 
@@ -51,3 +55,38 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000. (Opening the files directly with file:// won't load the JSON data.)
+
+## Members area
+
+Members create an account with their email and a password, confirm the email, then sign in. Access to the members pages needs an **active Core subscription in Stripe on the same email**, or the email being on the comp list (`MEMBER_COMP_EMAILS`). Anyone can create an account; without a membership they only see their account page.
+
+How it's built:
+
+- **Passwords** are stored only as salted scrypt hashes. Sign-in is rate-limited (10 tries per email and 30 per IP every 15 minutes), and the wrong-password message never says whether an account exists.
+- **Email verification** is required before the first sign-in (24-hour link). **Password reset** links work once, for 30 minutes, and signing in with the new password signs out every other device. Changing a password while signed in does the same.
+- **Sessions** are a signed, HttpOnly, Secure cookie that lasts 30 days. Membership is re-checked with Stripe at least every 6 hours, so a cancelled subscription loses access within a few hours of ending.
+- **Member data** (`_members/`) is bundled into the `api/members.js` function (`vercel.json` → `functions.includeFiles`), and `vercel.json` redirects any direct request for `/_members/...`. `.vercelignore` only hides the top-level public feed files, so `_members/` is still deployed to the function.
+- **Billing** (card, invoices, cancel) is Stripe's hosted customer portal, opened from Account → Manage billing.
+
+### Turning it on (Vercel → dewpoint-site → Settings → Environment Variables)
+
+| Variable | What it is | Needed |
+|---|---|---|
+| `SESSION_SECRET` | 64 random hex characters, e.g. from `openssl rand -hex 32`. Changing it signs everyone out | Yes |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) | Where accounts are stored. Added automatically when you connect **Upstash for Redis** from Vercel → Storage (free plan) | Yes |
+| `RESEND_API_KEY` | Sends verification and reset emails. Create a free Resend account, add the domain `dewpoint.markets`, add the DNS records Resend lists in Vercel → Domains, then create an API key | Yes |
+| `MAIL_FROM` | Optional. Defaults to `Dewpoint <desk@dewpoint.markets>` | No |
+| `MEMBER_COMP_EMAILS` | Comma-separated emails with free access (you, testers, early members) | Optional |
+| `STRIPE_SECRET_KEY` | A **restricted** Stripe key with Customers: Read, Subscriptions: Read, Customer portal: Write. Also switch on the customer portal in Stripe (Settings → Billing → Customer portal) and allow cancellation | When Core opens |
+
+Until `SESSION_SECRET`, the account store and `RESEND_API_KEY` are set, the sign-in pages say accounts open with Core, and the API answers 503. Nothing in this charges anyone: paid signups still go through `paidOpen` and the Stripe Payment Links in `assets/config.js`, and the customer must pay with the same email they sign in with.
+
+Vercel's Hobby plan is for non-commercial use, so move the project to Pro before taking payment.
+
+### Local preview with accounts
+
+```
+DEWPOINT_DEV=1 SESSION_SECRET=$(openssl rand -hex 32) MEMBER_COMP_EMAILS=you@example.com SITE_URL=http://localhost:8787 node tools/members-dev.js
+```
+
+Accounts are kept in memory and emails are written to a log file in your temp folder (the path is in `tools/members-dev.js`), so you can click the verification and reset links. `DEWPOINT_DEV` must never be set on Vercel.

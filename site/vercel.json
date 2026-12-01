@@ -11,6 +11,19 @@
       ]
     },
     {
+      "source": "/(members|login|signup|forgot|reset)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -22,6 +35,23 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    }
+  ],
+  "functions": {
+    "api/members.js": {
+      "includeFiles": "_members/**"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/_members/:path*",
+      "destination": "/members",
+      "permanent": false
+    },
+    {
+      "source": "/api/_lib/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
