@@ -72,13 +72,13 @@ def _city_block(con, f, settled=None):
 
 
 def _desk(con):
-    last = con.execute("SELECT MAX(run_ts) r FROM forecasts").fetchone()["r"]
+    last = con.execute("SELECT MAX(run_ts) r FROM forecasts WHERE kind='high'").fetchone()["r"]
     boards = []
     if last:
         for lead in (1, 0):
             cities, for_date = [], None
-            for f in con.execute("SELECT * FROM forecasts WHERE run_ts=? AND lead=? ORDER BY city",
-                                 (last, lead)):
+            for f in con.execute("SELECT * FROM forecasts WHERE run_ts=? AND lead=? AND kind='high' "
+                                 "ORDER BY city", (last, lead)):
                 blk = _city_block(con, f)
                 if blk:
                     for_date = f["target_date"]
@@ -139,10 +139,11 @@ def _scores(per, log):
 def _archive(con, outdir):
     adir = os.path.join(outdir, "archive")
     os.makedirs(adir, exist_ok=True)
-    settles = {(r["city"], r["date"]): r["high"] for r in con.execute("SELECT city, date, high FROM settlements")}
+    settles = {(r["city"], r["date"]): r["value"] for r in con.execute(
+        "SELECT city, date, value FROM settlements WHERE kind='high'")}
     first = con.execute(
         """SELECT f.* FROM forecasts f WHERE f.lead=1 AND f.id IN (
-             SELECT MIN(id) FROM forecasts x WHERE x.lead=1 AND EXISTS (
+             SELECT MIN(id) FROM forecasts x WHERE x.lead=1 AND x.kind='high' AND EXISTS (
                SELECT 1 FROM brackets b WHERE b.forecast_id=x.id AND b.market_p IS NOT NULL)
              GROUP BY city, target_date)
            ORDER BY target_date, city""").fetchall()

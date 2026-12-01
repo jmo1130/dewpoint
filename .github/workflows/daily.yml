@@ -1,7 +1,11 @@
 name: Dewpoint daily
 on:
   schedule:
-    - cron: "0 16 * * *"   # 11:00 AM EST / 12:00 PM EDT (GitHub cron is UTC and can start a few minutes late)
+    # GitHub's scheduler can start late or skip a run, so fire three times around
+    # 11 AM EST. The first one takes the day's snapshot; the others only re-settle and re-score.
+    - cron: "50 15 * * *"
+    - cron: "20 16 * * *"
+    - cron: "50 16 * * *"
   workflow_dispatch:
     inputs:
       dry:

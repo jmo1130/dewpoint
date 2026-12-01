@@ -35,7 +35,8 @@ def day_window_utc(date, lst_offset):
     return start, start + dt.timedelta(hours=24)
 
 
-def _max_in_window(times, values, start, end):
+def _extremes_in_window(times, values, start, end):
+    """(max, min) of the values inside [start, end), or None if under 18 hours are covered."""
     vals = []
     for t, v in zip(times, values):
         if v is None:
@@ -44,13 +45,14 @@ def _max_in_window(times, values, start, end):
         if start <= ts < end:
             vals.append(v)
     # require most of the day to be covered
-    return max(vals) if len(vals) >= 18 else None
+    return (max(vals), min(vals)) if len(vals) >= 18 else None
 
 
 # ---------- Open-Meteo ----------
 
 def openmeteo_deterministic(city, dates):
-    """Returns {model: {date: max_F}} from hourly 2 m temperature. One request for all
+    """Returns {"high": {model: {date: max_F}}, "low": {model: {date: min_F}}} from hourly
+    2 m temperature. One request for all
     models; if that fails, falls back to one request per model and skips failures."""
     base = dict(latitude=city["lat"], longitude=city["lon"], hourly="temperature_2m",
                 temperature_unit="fahrenheit", timezone="GMT", past_days=1, forecast_days=4)
@@ -74,20 +76,21 @@ def openmeteo_deterministic(city, dates):
             key = next((k for k in h if k.startswith("temperature_2m")), None)
             if key:
                 hourly[m] = (h["time"], h[key])
-    out = {}
+    out = {"high": {}, "low": {}}
     for m, (times, vals) in hourly.items():
-        out[m] = {}
+        out["high"][m], out["low"][m] = {}, {}
         for d in dates:
             s, e = day_window_utc(d, city["lst"])
-            v = _max_in_window(times, vals, s, e)
+            v = _extremes_in_window(times, vals, s, e)
             if v is not None:
-                out[m][d] = v
+                out["high"][m][d], out["low"][m][d] = v
     return out
 
 
 def openmeteo_ensemble(city, dates):
-    """Returns {date: [member_max_F, ...]} pooled across ensemble models."""
-    out = {d: [] for d in dates}
+    """Returns {"high": {date: [member_max_F, ...]}, "low": {date: [member_min_F, ...]}},
+    pooled across ensemble models."""
+    out = {"high": {d: [] for d in dates}, "low": {d: [] for d in dates}}
     for m in ENSEMBLE_MODELS:
         try:
             j = get_json("https://ensemble-api.open-meteo.com/v1/ensemble", dict(
@@ -103,9 +106,10 @@ def openmeteo_ensemble(city, dates):
                 continue
             for d in dates:
                 s, e = day_window_utc(d, city["lst"])
-                v = _max_in_window(h["time"], series, s, e)
+                v = _extremes_in_window(h["time"], series, s, e)
                 if v is not None:
-                    out[d].append(v)
+                    out["high"][d].append(v[0])
+                    out["low"][d].append(v[1])
     return out
 
 
@@ -114,31 +118,37 @@ def openmeteo_ensemble(city, dates):
 _points_cache = {}
 
 
-def nws_forecast_highs(city):
-    """Official NWS point forecast: {date: high_F} from daytime periods."""
+def nws_forecast(city):
+    """Official NWS point forecast: {"high": {date: F}, "low": {date: F}}.
+    Highs come from daytime periods. The low for date d is the overnight period that
+    starts on the evening of d-1 (the morning low). The climate-day low can also fall late
+    on d itself, which this misses; the models cover the whole day."""
     key = (city["lat"], city["lon"])
     if key not in _points_cache:
         p = get_json(f"https://api.weather.gov/points/{city['lat']},{city['lon']}")
         _points_cache[key] = p["properties"]["forecast"]
     f = get_json(_points_cache[key])
-    out = {}
+    out = {"high": {}, "low": {}}
     for per in f["properties"]["periods"]:
-        if not per.get("isDaytime"):
-            continue
         d = dt.date.fromisoformat(per["startTime"][:10])
         t = per["temperature"]
         if per.get("temperatureUnit") == "C":
             t = t * 9 / 5 + 32
-        out.setdefault(d, t)
+        if per.get("isDaytime"):
+            out["high"].setdefault(d, t)
+        elif int(per["startTime"][11:13]) >= 12:   # evening start: tonight's low is d+1's
+            out["low"].setdefault(d + dt.timedelta(days=1), t)
     return out
 
 
-def nws_obs_max_so_far(city, date):
-    """Max observed temp (F) at the station since LST midnight of `date`, or None."""
+def nws_obs_so_far(city, date):
+    """Observed extremes at the station since LST midnight of `date`.
+    Returns (max_floor, min_ceiling, n_obs): the high can't finish below max_floor and the
+    low can't finish above min_ceiling. (None, None, 0) if nothing observed yet."""
     s, e = day_window_utc(date, city["lst"])
     now = dt.datetime.utcnow()
     if now <= s:
-        return None, 0
+        return None, None, 0
     j = get_json(f"https://api.weather.gov/stations/{city['station']}/observations",
                  params={"start": s.strftime("%Y-%m-%dT%H:%M:%SZ")})
     vals = []
@@ -151,10 +161,10 @@ def nws_obs_max_so_far(city, date):
         if c is not None:
             vals.append(c * 9 / 5 + 32)
     if not vals:
-        return None, 0
-    # Many stations report whole-degree C (e.g. 15C covers 58.1-59.9F), so keep the floor
-    # conservative: the true max is at least about max_F - 0.9.
-    return int(math.floor(max(vals) - 0.4)), len(vals)
+        return None, None, 0
+    # Many stations report whole-degree C (e.g. 15C covers 58.1-59.9F), so keep the bounds
+    # conservative: the true max is at least about max_F - 0.9, the true min at most min_F + 0.9.
+    return int(math.floor(max(vals) - 0.4)), int(math.ceil(min(vals) + 0.4)), len(vals)
 
 
 MONTHS = {m: i for i, m in enumerate(
@@ -163,21 +173,24 @@ MONTHS = {m: i for i, m in enumerate(
 
 
 def parse_cli(text):
-    """Parse an NWS CLI product. Returns (date, max_F) or None."""
+    """Parse an NWS CLI product. Returns (date, {"high": max_F, "low": min_F}) or None.
+    Either value may be missing (MM) and is then left out."""
     m = re.search(r"CLIMATE SUMMARY FOR\s+([A-Z]+)\s+(\d{1,2})\s+(\d{4})", text)
     if not m or m.group(1) not in MONTHS:
         return None
     d = dt.date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2)))
     if re.search(r"VALID\s+(TODAY\s+)?AS\s+OF", text[:m.end() + 400]):
         return None  # intraday report (e.g. "VALID AS OF 0700 AM"): not a full-day high
-    mx = re.search(r"^\s*MAXIMUM\s+(-?\d+|MM)", text, re.M)
-    if not mx or mx.group(1) == "MM":
-        return None
-    return d, int(mx.group(1))
+    vals = {}
+    for kind, word in (("high", "MAXIMUM"), ("low", "MINIMUM")):
+        mx = re.search(r"^\s*%s\s+(-?\d+|MM)" % word, text, re.M)
+        if mx and mx.group(1) != "MM":
+            vals[kind] = int(mx.group(1))
+    return (d, vals) if vals else None
 
 
 def nws_cli_reports(city, limit=25):
-    """Recent CLI products from api.weather.gov. Returns {date: (max_F, issued)}.
+    """Recent CLI products from api.weather.gov. Returns {date: ({"high":..,"low":..}, issued)}.
     The latest product for a date wins (later issuances correct earlier ones)."""
     j = get_json(f"https://api.weather.gov/products/types/CLI/locations/{city['cli']}")
     out = {}
@@ -188,10 +201,10 @@ def nws_cli_reports(city, limit=25):
             continue
         r = parse_cli(p.get("productText", ""))
         if r:
-            d, mx = r
+            d, vals = r
             issued = p.get("issuanceTime", "")
             if d not in out or issued > out[d][1]:
-                out[d] = (mx, issued)
+                out[d] = (vals, issued)
     return out
 
 
