@@ -6,6 +6,7 @@
   python -m dewpoint score      rebuild reports/scorecard.md
   python -m dewpoint discover   list Kalshi daily-high series and their settlement sources
   Options: --cities NYC,CHI   --dry (don't write to the database)
+           --force (daily: run even if today's snapshot was already taken)
 """
 import sys
 
@@ -29,8 +30,14 @@ def main(argv):
     elif cmd == "discover":
         engine.discover()
     elif cmd == "daily":
-        for step, fn in (("settle", engine.settle), ("run", lambda: engine.run(cities, dry=dry)),
-                         ("score", engine.score)):
+        # The workflow fires several times around 11 AM ET because GitHub's scheduler can skip
+        # or delay a run. Only the first one takes the day's snapshot; later ones just re-settle
+        # and re-score.
+        taken = engine.snapshot_taken_today()
+        run_step = (lambda: print(f"Today's snapshot was already taken at {taken}; skipping."))
+        if not taken or "--force" in argv:
+            run_step = lambda: engine.run(cities, dry=dry)
+        for step, fn in (("settle", engine.settle), ("run", run_step), ("score", engine.score)):
             print(f"\n######## {step}")
             try:
                 fn()

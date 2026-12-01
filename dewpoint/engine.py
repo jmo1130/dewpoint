@@ -32,6 +32,18 @@ def learned_bias(con, city_key, kind, lead, before_date):
     return sum(errs) / (len(errs) + BIAS_PRIOR_N) if errs else 0.0
 
 
+def snapshot_taken_today(after_utc_hour=14):
+    """run_ts of today's daily snapshot if one was already logged (UTC day, after 14:00 UTC,
+    i.e. after Kalshi opens tomorrow's books at 10 AM ET), else None."""
+    now = dt.datetime.utcnow()
+    since = now.replace(hour=after_utc_hour, minute=0, second=0, microsecond=0)
+    if now < since:
+        return None
+    r = connect().execute("SELECT MIN(run_ts) t FROM forecasts WHERE run_ts >= ?",
+                          (since.isoformat() + "Z",)).fetchone()
+    return r["t"]
+
+
 def market_mid(b):
     """Mid price as a probability, or None when the book is empty (e.g. not yet open)."""
     bid, ask = b["yes_bid"] or 0, b["yes_ask"] or 0
