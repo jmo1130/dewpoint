@@ -5,7 +5,7 @@ import os
 from collections import defaultdict
 
 from . import sources as src
-from .config import CITIES, BIAS_WINDOW_DAYS, BIAS_PRIOR_N
+from .config import CITIES, KINDS, BIAS_WINDOW_DAYS, BIAS_PRIOR_N
 from .db import connect, insert_forecast, ROOT
 
 REPORTS = os.environ.get("DEWPOINT_REPORTS") or os.path.join(ROOT, "reports")
@@ -17,15 +17,18 @@ def local_today(city, now=None):
     return (now + dt.timedelta(hours=city["lst"])).date()
 
 
-def learned_bias(con, city_key, lead, before_date):
+SERIES_KEY = {"high": "series", "low": "low_series"}
+
+
+def learned_bias(con, city_key, kind, lead, before_date):
     start = (before_date - dt.timedelta(days=BIAS_WINDOW_DAYS)).isoformat()
     rows = con.execute(
-        """SELECT f.mu_raw, s.high FROM forecasts f
-           JOIN settlements s ON s.city = f.city AND s.date = f.target_date
-           WHERE f.city=? AND f.lead=? AND f.target_date>=? AND f.target_date<?
-             AND f.id IN (SELECT MIN(id) FROM forecasts GROUP BY city, target_date, lead)""",
-        (city_key, lead, start, before_date.isoformat())).fetchall()
-    errs = [r["high"] - r["mu_raw"] for r in rows if r["mu_raw"] is not None]
+        """SELECT f.mu_raw, s.value FROM forecasts f
+           JOIN settlements s ON s.city = f.city AND s.date = f.target_date AND s.kind = f.kind
+           WHERE f.city=? AND f.kind=? AND f.lead=? AND f.target_date>=? AND f.target_date<?
+             AND f.id IN (SELECT MIN(id) FROM forecasts GROUP BY city, kind, target_date, lead)""",
+        (city_key, kind, lead, start, before_date.isoformat())).fetchall()
+    errs = [r["value"] - r["mu_raw"] for r in rows if r["mu_raw"] is not None]
     return sum(errs) / (len(errs) + BIAS_PRIOR_N) if errs else 0.0
 
 
@@ -39,7 +42,7 @@ def market_mid(b):
     return None
 
 
-def run(cities=None, leads=(0, 1), dry=False):
+def run(cities=None, leads=(0, 1), dry=False, kinds=KINDS):
     con = connect()
     now = dt.datetime.utcnow().replace(microsecond=0)
     run_ts = now.isoformat() + "Z"
@@ -52,103 +55,124 @@ def run(cities=None, leads=(0, 1), dry=False):
         det = src.openmeteo_deterministic(c, dates)
         ens = src.openmeteo_ensemble(c, dates)
         try:
-            nws = src.nws_forecast_highs(c)
+            nws = src.nws_forecast(c)
         except RuntimeError as e:
             print(f"  [skip] NWS forecast: {e}")
-            nws = {}
-        for lead, d in zip(leads, dates):
-            det_d = {m: v[d] for m, v in det.items() if d in v}
-            mu_raw, comps = blend(det_d, nws.get(d), ens.get(d, []))
-            if mu_raw is None:
-                print(f"  {d}: no guidance, skipped")
-                continue
-            obs_max, n_obs = (None, 0)
-            if lead == 0:
-                try:
-                    obs_max, n_obs = src.nws_obs_max_so_far(c, d)
-                except RuntimeError as e:
-                    print(f"  [skip] obs: {e}")
-            bias = learned_bias(con, key, lead, d)
-            mu = mu_raw + bias
-            sigma = spread(comps, ens.get(d, []), lead)
-            pmf = integer_pmf(mu, sigma, obs_floor=obs_max)
+            nws = {"high": {}, "low": {}}
+        obs = {}
+        if 0 in leads:
             try:
-                ev, brs = src.kalshi_brackets(c["series"], d)
+                obs = dict(zip(("high", "low", "n"), src.nws_obs_so_far(c, today)))
             except RuntimeError as e:
-                print(f"  [skip] Kalshi {d}: {e}")
-                ev, brs = src.kalshi_event_ticker(c["series"], d), []
-            mids = [market_mid(b) for b in brs]
-            live = brs and all(m is not None for m in mids) and sum(mids) > 0
-            tot = sum(mids) if live else 1.0
-            for b, m in zip(brs, mids):
-                b["model_p"] = bracket_prob(pmf, b["lo"], b["hi"])
-                b["market_p"] = m / tot if live else None
-            row = dict(run_ts=run_ts, city=key, target_date=d.isoformat(), lead=lead,
-                       event_ticker=ev, mu_raw=mu_raw, bias=bias, mu=mu, sigma=sigma,
-                       obs_max_so_far=obs_max, n_obs=n_obs, n_models=len(comps),
-                       n_ens=len(ens.get(d, [])), components={k: round(v, 2) for k, v in comps.items()})
-            if not dry:
-                insert_forecast(con, row, brs)
-            print(f"  {d} lead {lead}: mu {mu:.1f}F (raw {mu_raw:.1f}, bias {bias:+.1f}) "
-                  f"sd {sigma:.1f}  models {len(comps)}  ens {len(ens.get(d, []))}"
-                  + (f"  obs max so far {obs_max}" if obs_max is not None else ""))
-            for b in brs:
-                rng = f"{b['lo'] if b['lo'] is not None else '':>4}-{b['hi'] if b['hi'] is not None else '':<4}"
-                mk = f"{b['market_p']:5.1%}" if b["market_p"] is not None else "  n/a"
-                edge = f"{b['model_p'] - b['market_p']:+.1%}" if b["market_p"] is not None else ""
-                print(f"     {rng} model {b['model_p']:5.1%}  mkt {mk}  "
-                      f"bid/ask {b['yes_bid'] or 0:.0f}/{b['yes_ask'] or 0:.0f}  edge {edge}")
-            if brs and not live:
-                print("     (Kalshi book not open yet; market prices not logged for this date)")
-            if not brs:
-                print("     (no Kalshi brackets found for this date)")
-            summary.append(row)
+                print(f"  [skip] obs: {e}")
+        for kind in kinds:
+            series = c.get(SERIES_KEY[kind])
+            if not series:
+                continue
+            for lead, d in zip(leads, dates):
+                row = _forecast_one(con, key, c, kind, series, lead, d, run_ts,
+                                    det[kind], ens[kind], nws[kind], obs if lead == 0 else {}, dry)
+                if row:
+                    summary.append(row)
     return summary
 
 
-def settle(days_back=10):
-    """Stores the official high for each completed day. Primary source is the value Kalshi
-    itself settled on (market expiration_value); the NWS CLI report is stored alongside as a
-    cross-check and used when Kalshi hasn't finalised yet."""
+def _forecast_one(con, key, c, kind, series, lead, d, run_ts, det, ens, nws, obs, dry):
+    det_d = {m: v[d] for m, v in det.items() if d in v}
+    members = ens.get(d, [])
+    mu_raw, comps = blend(det_d, nws.get(d), members, kind)
+    if mu_raw is None:
+        print(f"  {kind} {d}: no guidance, skipped")
+        return None
+    bound = obs.get(kind)
+    bias = learned_bias(con, key, kind, lead, d)
+    mu = mu_raw + bias
+    sigma = spread(comps, members, lead)
+    pmf = integer_pmf(mu, sigma, obs_floor=bound if kind == "high" else None,
+                      obs_ceiling=bound if kind == "low" else None)
+    try:
+        ev, brs = src.kalshi_brackets(series, d)
+    except RuntimeError as e:
+        print(f"  [skip] Kalshi {series} {d}: {e}")
+        ev, brs = src.kalshi_event_ticker(series, d), []
+    mids = [market_mid(b) for b in brs]
+    live = brs and all(m is not None for m in mids) and sum(mids) > 0
+    tot = sum(mids) if live else 1.0
+    for b, m in zip(brs, mids):
+        b["model_p"] = bracket_prob(pmf, b["lo"], b["hi"])
+        b["market_p"] = m / tot if live else None
+    row = dict(run_ts=run_ts, city=key, kind=kind, target_date=d.isoformat(), lead=lead,
+               event_ticker=ev, mu_raw=mu_raw, bias=bias, mu=mu, sigma=sigma,
+               obs_bound=bound, n_obs=obs.get("n", 0), n_models=len(comps),
+               n_ens=len(members), components={k: round(v, 2) for k, v in comps.items()})
+    if not dry:
+        insert_forecast(con, row, brs)
+    word = "max" if kind == "high" else "min"
+    print(f"  {kind:<4} {d} lead {lead}: mu {mu:.1f}F (raw {mu_raw:.1f}, bias {bias:+.1f}) "
+          f"sd {sigma:.1f}  models {len(comps)}  ens {len(members)}"
+          + (f"  obs {word} so far {bound}" if bound is not None else ""))
+    for b in brs:
+        rng = f"{b['lo'] if b['lo'] is not None else '':>4}-{b['hi'] if b['hi'] is not None else '':<4}"
+        mk = f"{b['market_p']:5.1%}" if b["market_p"] is not None else "  n/a"
+        edge = f"{b['model_p'] - b['market_p']:+.1%}" if b["market_p"] is not None else ""
+        print(f"     {rng} model {b['model_p']:5.1%}  mkt {mk}  "
+              f"bid/ask {b['yes_bid'] or 0:.0f}/{b['yes_ask'] or 0:.0f}  edge {edge}")
+    if brs and not live:
+        print("     (Kalshi book not open yet; market prices not logged for this date)")
+    if not brs:
+        print("     (no Kalshi brackets found for this date)")
+    return row
+
+
+def settle(days_back=10, kinds=KINDS):
+    """Stores the official high and low for each completed day. Primary source is the value
+    Kalshi itself settled on (market expiration_value); the NWS CLI report is stored alongside
+    as a cross-check and used when Kalshi hasn't finalised yet."""
     con = connect()
     now = dt.datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
     for key, c in CITIES.items():
         today = local_today(c)
         days = [today - dt.timedelta(days=i) for i in range(1, days_back + 1)]
-        have = {r["date"] for r in con.execute(
-            "SELECT date FROM settlements WHERE city=? AND kalshi_high IS NOT NULL", (key,))}
         cli = {}
         try:
-            cli = {d: mx for d, (mx, _i) in src.nws_cli_reports(c).items()}
+            cli = {d: vals for d, (vals, _i) in src.nws_cli_reports(c).items()}
         except RuntimeError as e:
             print(f"  [warn] {key} NWS CLI: {e}")
-        n = 0
-        for d in days:
-            if d.isoformat() in have:
+        for kind in kinds:
+            series = c.get(SERIES_KEY[kind])
+            if not series:
                 continue
-            kv = None
-            try:
-                _ev, brs = src.kalshi_brackets(c["series"], d)
-                vals = {b["expiration_value"] for b in brs if b["status"] in ("finalized", "settled")
-                        and b["expiration_value"] not in (None, "")}
-                if len(vals) == 1:
-                    kv = int(round(float(vals.pop())))
-            except RuntimeError as e:
-                print(f"  [warn] {key} Kalshi {d}: {e}")
-            cv = cli.get(d)
-            if kv is None and cv is None:
-                continue
-            high = kv if kv is not None else cv
-            if kv is not None and cv is not None and kv != cv:
-                print(f"  [note] {key} {d}: Kalshi settled {kv}, NWS CLI says {cv}")
-            con.execute("""INSERT INTO settlements (city, date, high, kalshi_high, cli_high, source, fetched_ts)
-                           VALUES (?,?,?,?,?,?,?) ON CONFLICT(city, date) DO UPDATE SET
-                           high=excluded.high, kalshi_high=excluded.kalshi_high, cli_high=excluded.cli_high,
-                           source=excluded.source, fetched_ts=excluded.fetched_ts""",
-                        (key, d.isoformat(), high, kv, cv, "Kalshi" if kv is not None else "NWS CLI", now))
-            n += 1
-        con.commit()
-        print(f"{key}: {n} days settled or updated")
+            have = {r["date"] for r in con.execute(
+                "SELECT date FROM settlements WHERE city=? AND kind=? AND kalshi_value IS NOT NULL",
+                (key, kind))}
+            n = 0
+            for d in days:
+                if d.isoformat() in have:
+                    continue
+                kv = None
+                try:
+                    _ev, brs = src.kalshi_brackets(series, d)
+                    vals = {b["expiration_value"] for b in brs if b["status"] in ("finalized", "settled")
+                            and b["expiration_value"] not in (None, "")}
+                    if len(vals) == 1:
+                        kv = int(round(float(vals.pop())))
+                except RuntimeError as e:
+                    print(f"  [warn] {key} Kalshi {series} {d}: {e}")
+                cv = cli.get(d, {}).get(kind)
+                if kv is None and cv is None:
+                    continue
+                value = kv if kv is not None else cv
+                if kv is not None and cv is not None and kv != cv:
+                    print(f"  [note] {key} {kind} {d}: Kalshi settled {kv}, NWS CLI says {cv}")
+                con.execute(
+                    """INSERT INTO settlements (city, date, kind, value, kalshi_value, cli_value, source, fetched_ts)
+                       VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(city, date, kind) DO UPDATE SET
+                       value=excluded.value, kalshi_value=excluded.kalshi_value, cli_value=excluded.cli_value,
+                       source=excluded.source, fetched_ts=excluded.fetched_ts""",
+                    (key, d.isoformat(), kind, value, kv, cv, "Kalshi" if kv is not None else "NWS CLI", now))
+                n += 1
+            con.commit()
+            print(f"{key} {kind}: {n} days settled or updated")
 
 
 def kalshi_fee_cents(price_cents):
@@ -157,25 +181,26 @@ def kalshi_fee_cents(price_cents):
 
 
 def score(write=True, edge_min=0.05):
-    """Scores the first logged snapshot of each (city, date, lead) against settlement."""
+    """Scores the first priced snapshot of each (city, kind, date, lead) against settlement."""
     con = connect()
     rows = con.execute(
-        """SELECT f.*, s.high FROM forecasts f
-           JOIN settlements s ON s.city=f.city AND s.date=f.target_date
+        """SELECT f.*, s.value AS actual FROM forecasts f
+           JOIN settlements s ON s.city=f.city AND s.date=f.target_date AND s.kind=f.kind
            WHERE f.id IN (SELECT MIN(id) FROM forecasts x
                           WHERE EXISTS (SELECT 1 FROM brackets b WHERE b.forecast_id = x.id
                                         AND b.market_p IS NOT NULL)
-                          GROUP BY city, target_date, lead)
-           ORDER BY f.target_date, f.city, f.lead""").fetchall()
+                          GROUP BY city, kind, target_date, lead)
+           ORDER BY f.kind, f.target_date, f.city, f.lead""").fetchall()
     per = defaultdict(lambda: dict(n=0, bm=0.0, bk=0.0, llm=0.0, llk=0.0, mae=0.0,
                                    hit_m=0, hit_k=0, pnl=0.0, trades=0))
-    calib = {"model": defaultdict(lambda: [0, 0.0, 0]), "market": defaultdict(lambda: [0, 0.0, 0])}
+    calib = defaultdict(lambda: {"model": defaultdict(lambda: [0, 0.0, 0]),
+                                 "market": defaultdict(lambda: [0, 0.0, 0])})
     log = []
     for f in rows:
         brs = con.execute("SELECT * FROM brackets WHERE forecast_id=?", (f["id"],)).fetchall()
         if not brs or any(b["market_p"] is None for b in brs):
             continue  # no live market to compare against
-        hi = f["high"]
+        hi = f["actual"]
         outcome = [1 if in_bracket(hi, b["lo"], b["hi"]) else 0 for b in brs]
         if sum(outcome) != 1:
             continue  # brackets didn't cover the outcome cleanly; skip
@@ -191,15 +216,15 @@ def score(write=True, edge_min=0.05):
             for k in ("model", "market"):
                 p = b["model_p"] if k == "model" else b["market_p"]
                 bin_ = min(int(p * 10), 9)
-                calib[k][bin_][0] += 1
-                calib[k][bin_][1] += p
-                calib[k][bin_][2] += o
+                cal = calib[f["kind"]][k][bin_]
+                cal[0] += 1; cal[1] += p; cal[2] += o
             ask, bid = b["yes_ask"], b["yes_bid"]
             if ask and 0 < ask < 100 and b["model_p"] - ask / 100 >= edge_min:
                 pnl += o * 100 - ask - kalshi_fee_cents(ask); trades += 1
             elif bid and 0 < bid < 100 and (1 - b["model_p"]) - (100 - bid) / 100 >= edge_min:
                 pnl += (1 - o) * 100 - (100 - bid) - kalshi_fee_cents(100 - bid); trades += 1
-        for k in ("ALL", f"lead {f['lead']}", f"{f['city']} lead {f['lead']}"):
+        kd = f["kind"]
+        for k in (f"{kd} ALL", f"{kd} lead {f['lead']}", f"{kd} {f['city']} lead {f['lead']}"):
             a = per[k]
             a["n"] += 1; a["bm"] += bm; a["bk"] += bk
             a["llm"] += -math.log(pm); a["llk"] += -math.log(pk)
@@ -209,8 +234,8 @@ def score(write=True, edge_min=0.05):
         log.append(dict(win_label=bracket_label(brs[win]["lo"], brs[win]["hi"]),
                         win_bin_m=[(b["model_p"], o) for b, o in zip(brs, outcome)],
                         win_bin_k=[(b["market_p"], o) for b, o in zip(brs, outcome)],
-                        date=f["target_date"], city=f["city"], lead=f["lead"], mu=f["mu"],
-                        sigma=f["sigma"], high=hi, p_model=brs[win]["model_p"],
+                        date=f["target_date"], city=f["city"], kind=f["kind"], lead=f["lead"],
+                        mu=f["mu"], sigma=f["sigma"], actual=hi, p_model=brs[win]["model_p"],
                         p_market=brs[win]["market_p"], brier_model=bm, brier_market=bk, pnl=pnl))
     if write:
         write_report(per, calib, log)
@@ -221,33 +246,43 @@ def score(write=True, edge_min=0.05):
 def write_report(per, calib, log):
     os.makedirs(REPORTS, exist_ok=True)
     L = [f"# Dewpoint scorecard", "",
-         f"Generated {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC. First logged snapshot per city, day and lead, "
-         "settled on the value Kalshi resolved on (NWS Daily Climate Report via The Weather Company). "
+         f"Generated {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC. First priced snapshot per city, market, day and "
+         "lead, settled on the value Kalshi resolved on (NWS Daily Climate Report via The Weather Company). "
          "Market = Kalshi mid price at the time of the snapshot, normalised per event.", ""]
     if not log:
         L += ["No settled forecasts yet. The first scores appear the morning after the first run."]
-    else:
-        L += ["| Slice | Days | Brier model | Brier market | Log loss model | Log loss market | "
+    for kind in KINDS:
+        klog = [r for r in log if r["kind"] == kind]
+        if not klog:
+            continue
+        L += [f"## Daily {kind}s", "",
+              "| Slice | Days | Brier model | Brier market | Log loss model | Log loss market | "
               "Top bracket hit model | Top bracket hit market | Mean abs err (F) | Paper P&L (c) | Trades |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
-        for k in sorted(per, key=lambda s: (s != "ALL", not s.startswith("lead"), s)):
+        keys = [k for k in per if k.startswith(kind + " ")]
+        for k in sorted(keys, key=lambda s: (not s.endswith("ALL"), s.count(" ") > 2, s)):
             a = per[k]; n = a["n"]
-            L.append(f"| {k} | {n} | {a['bm']/n:.3f} | {a['bk']/n:.3f} | {a['llm']/n:.2f} | {a['llk']/n:.2f} | "
-                     f"{a['hit_m']/n:.0%} | {a['hit_k']/n:.0%} | {a['mae']/n:.1f} | {a['pnl']:+.0f} | {a['trades']} |")
-        L += ["", "Lower Brier and log loss are better. Paper P&L buys YES (or NO) at the quoted ask when the "
-              "model's edge is at least 5 points, one contract each, net of Kalshi's taker fee.", "",
-              "## Calibration (bracket level)", "",
+            L.append(f"| {k[len(kind) + 1:]} | {n} | {a['bm']/n:.3f} | {a['bk']/n:.3f} | {a['llm']/n:.2f} | "
+                     f"{a['llk']/n:.2f} | {a['hit_m']/n:.0%} | {a['hit_k']/n:.0%} | {a['mae']/n:.1f} | "
+                     f"{a['pnl']:+.0f} | {a['trades']} |")
+        L += ["", f"### Calibration, daily {kind}s (bracket level)", "",
               "| Forecast bin | Model n | Model said | Happened | Market n | Market said | Happened |",
               "|---|---|---|---|---|---|---|"]
+        cal = calib[kind]
+        fm = lambda c: (f"{c[1]/c[0]:.0%}", f"{c[2]/c[0]:.0%}") if c[0] else ("", "")
         for i in range(10):
-            m = calib["model"].get(i, [0, 0, 0]); k = calib["market"].get(i, [0, 0, 0])
-            fm = lambda c: (f"{c[1]/c[0]:.0%}", f"{c[2]/c[0]:.0%}") if c[0] else ("", "")
+            m = cal["model"].get(i, [0, 0, 0]); k = cal["market"].get(i, [0, 0, 0])
             L.append(f"| {i*10}-{i*10+10}% | {m[0]} | {fm(m)[0]} | {fm(m)[1]} | {k[0]} | {fm(k)[0]} | {fm(k)[1]} |")
-        L += ["", "## Daily log", "", "| Date | City | Lead | Forecast | Actual | P(model) on winner | P(market) on winner | Paper P&L |",
-              "|---|---|---|---|---|---|---|---|"]
-        for r in reversed(log[-200:]):
-            L.append(f"| {r['date']} | {r['city']} | {r['lead']} | {r['mu']:.1f} ± {r['sigma']:.1f} | {r['high']} | "
-                     f"{r['p_model']:.0%} | {r['p_market']:.0%} | {r['pnl']:+.0f} |")
+        L.append("")
+    if log:
+        L += ["Lower Brier and log loss are better. Paper P&L buys YES (or NO) at the quoted ask when the "
+              "model's edge is at least 5 points, one contract each, net of Kalshi's taker fee.", "",
+              "## Daily log", "",
+              "| Date | City | Market | Lead | Forecast | Actual | P(model) on winner | P(market) on winner | Paper P&L |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for r in reversed(log[-400:]):
+            L.append(f"| {r['date']} | {r['city']} | {r['kind']} | {r['lead']} | {r['mu']:.1f} ± {r['sigma']:.1f} | "
+                     f"{r['actual']} | {r['p_model']:.0%} | {r['p_market']:.0%} | {r['pnl']:+.0f} |")
     path = os.path.join(REPORTS, "scorecard.md")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
@@ -261,7 +296,7 @@ def discover():
     """Lists Kalshi's weather series so the city list can be checked against what trades."""
     for s in src.kalshi_series_list():
         t = s.get("ticker", "")
-        if "HIGH" not in t:
+        if "HIGH" not in t and "LOW" not in t:
             continue
         srcs = "; ".join(x.get("url", "") for x in s.get("settlement_sources") or [])
         print(f"{t:<16} {s.get('title','')[:50]:<50} {srcs}")
@@ -290,11 +325,13 @@ def export_site(outdir=None):
     os.makedirs(outdir, exist_ok=True)
     con = connect()
     # board: latest run's lead-1 forecasts that have live market prices
-    last = con.execute("SELECT MAX(run_ts) r FROM forecasts WHERE lead=?", (SITE_LEAD,)).fetchone()["r"]
+    # The public site shows daily highs only; lows build a private track record first.
+    last = con.execute("SELECT MAX(run_ts) r FROM forecasts WHERE lead=? AND kind='high'",
+                       (SITE_LEAD,)).fetchone()["r"]
     cities, for_date, quoted = [], None, None
     if last:
-        for f in con.execute("SELECT * FROM forecasts WHERE run_ts=? AND lead=? ORDER BY city",
-                             (last, SITE_LEAD)):
+        for f in con.execute("SELECT * FROM forecasts WHERE run_ts=? AND lead=? AND kind='high' "
+                             "ORDER BY city", (last, SITE_LEAD)):
             brs = con.execute("SELECT * FROM brackets WHERE forecast_id=? ORDER BY COALESCE(lo,-999)",
                               (f["id"],)).fetchall()
             if not brs or any(b["market_p"] is None for b in brs):
@@ -321,7 +358,7 @@ def export_site(outdir=None):
 
     # scorecard: lead-1 snapshots only, i.e. exactly what the board published
     _per, _cal, log = score(write=False)
-    log = [r for r in log if r["lead"] == SITE_LEAD]
+    log = [r for r in log if r["lead"] == SITE_LEAD and r["kind"] == "high"]
     sc = dict(sample=False, from_=None, to=None, updated=dt.date.today().isoformat(),
               summary=dict(gradedDays=0), cities=[], rolling=[], reliability=[],
               latestSettles=dict(date=None, rows=[]), csv=None)
@@ -357,7 +394,7 @@ def export_site(outdir=None):
                              for i, v in sorted(bins.items())]
         latest = [r for r in log if r["date"] == dates[-1]]
         sc["latestSettles"] = dict(date=dates[-1], rows=[
-            dict(city=_short_city(r["city"]), cliHigh=r["high"], bracket=r["win_label"],
+            dict(city=_short_city(r["city"]), cliHigh=r["actual"], bracket=r["win_label"],
                  ours=int(round(r["p_model"] * 100)), market=int(round(r["p_market"] * 100)))
             for r in latest])
     sc["from"] = sc.pop("from_")

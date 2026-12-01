@@ -10,25 +10,25 @@ USER_AGENT = "dewpoint-research/0.1 (personal research; contact via repo owner)"
 
 CITIES = {
     # key: (kalshi series, ICAO station, CLI issuing code, WFO, lat, lon, LST offset hours, display name)
-    "NYC": dict(series="KXHIGHNY", station="KNYC", cli="NYC", wfo="OKX", lat=40.7789, lon=-73.9692, lst=-5, name="New York (Central Park)"),
-    "CHI": dict(series="KXHIGHCHI", station="KMDW", cli="MDW", wfo="LOT", lat=41.7842, lon=-87.7553, lst=-6, name="Chicago (Midway)"),
-    "MIA": dict(series="KXHIGHMIA", station="KMIA", cli="MIA", wfo="MFL", lat=25.7881, lon=-80.3169, lst=-5, name="Miami (MIA)"),
-    "AUS": dict(series="KXHIGHAUS", station="KAUS", cli="AUS", wfo="EWX", lat=30.1831, lon=-97.6799, lst=-6, name="Austin (Bergstrom)"),
-    "DEN": dict(series="KXHIGHDEN", station="KDEN", cli="DEN", wfo="BOU", lat=39.8466, lon=-104.6562, lst=-7, name="Denver (DEN)"),
-    "PHL": dict(series="KXHIGHPHIL", station="KPHL", cli="PHL", wfo="PHI", lat=39.8733, lon=-75.2268, lst=-5, name="Philadelphia (PHL)"),
+    "NYC": dict(series="KXHIGHNY", low_series="KXLOWTNYC", station="KNYC", cli="NYC", wfo="OKX", lat=40.7789, lon=-73.9692, lst=-5, name="New York (Central Park)"),
+    "CHI": dict(series="KXHIGHCHI", low_series="KXLOWTCHI", station="KMDW", cli="MDW", wfo="LOT", lat=41.7842, lon=-87.7553, lst=-6, name="Chicago (Midway)"),
+    "MIA": dict(series="KXHIGHMIA", low_series="KXLOWTMIA", station="KMIA", cli="MIA", wfo="MFL", lat=25.7881, lon=-80.3169, lst=-5, name="Miami (MIA)"),
+    "AUS": dict(series="KXHIGHAUS", low_series="KXLOWTAUS", station="KAUS", cli="AUS", wfo="EWX", lat=30.1831, lon=-97.6799, lst=-6, name="Austin (Bergstrom)"),
+    "DEN": dict(series="KXHIGHDEN", low_series="KXLOWTDEN", station="KDEN", cli="DEN", wfo="BOU", lat=39.8466, lon=-104.6562, lst=-7, name="Denver (DEN)"),
+    "PHL": dict(series="KXHIGHPHIL", low_series="KXLOWTPHIL", station="KPHL", cli="PHL", wfo="PHI", lat=39.8733, lon=-75.2268, lst=-5, name="Philadelphia (PHL)"),
     # Added 2026-11-30, ordered by Kalshi volume on Nov 30 (contracts traded that day)
-    "LAX": dict(series="KXHIGHLAX", station="KLAX", cli="LAX", wfo="LOX", lat=33.9381, lon=-118.3889, lst=-8, name="Los Angeles (LAX)"),
-    "DC": dict(series="KXHIGHTDC", station="KDCA", cli="DCA", wfo="LWX", lat=38.8483, lon=-77.0342, lst=-5, name="Washington (Reagan National)"),
-    "BOS": dict(series="KXHIGHTBOS", station="KBOS", cli="BOS", wfo="BOX", lat=42.3606, lon=-71.0097, lst=-5, name="Boston (Logan)"),
-    "ATL": dict(series="KXHIGHTATL", station="KATL", cli="ATL", wfo="FFC", lat=33.6297, lon=-84.4422, lst=-5, name="Atlanta (Hartsfield)"),
-    "LAS": dict(series="KXHIGHTLV", station="KLAS", cli="LAS", wfo="VEF", lat=36.0719, lon=-115.1634, lst=-8, name="Las Vegas (Harry Reid)"),
-    "DFW": dict(series="KXHIGHTDAL", station="KDFW", cli="DFW", wfo="FWD", lat=32.8974, lon=-97.0220, lst=-6, name="Dallas (DFW)"),
-    "PHX": dict(series="KXHIGHTPHX", station="KPHX", cli="PHX", wfo="PSR", lat=33.4278, lon=-112.0036, lst=-7, name="Phoenix (Sky Harbor)"),
-    "SFO": dict(series="KXHIGHTSFO", station="KSFO", cli="SFO", wfo="MTR", lat=37.6197, lon=-122.3647, lst=-8, name="San Francisco (SFO)"),
-    "OKC": dict(series="KXHIGHTOKC", station="KOKC", cli="OKC", wfo="OUN", lat=35.3889, lon=-97.6006, lst=-6, name="Oklahoma City (Will Rogers)"),
-    "HOU": dict(series="KXHIGHTHOU", station="KHOU", cli="HOU", wfo="HGX", lat=29.6375, lon=-95.2825, lst=-6, name="Houston (Hobby)"),
-    "SAT": dict(series="KXHIGHTSATX", station="KSAT", cli="SAT", wfo="EWX", lat=29.5442, lon=-98.4839, lst=-6, name="San Antonio (SAT)"),
-    "SEA": dict(series="KXHIGHTSEA", station="KSEA", cli="SEA", wfo="SEW", lat=47.4447, lon=-122.3136, lst=-8, name="Seattle (Sea-Tac)"),
+    "LAX": dict(series="KXHIGHLAX", low_series="KXLOWTLAX", station="KLAX", cli="LAX", wfo="LOX", lat=33.9381, lon=-118.3889, lst=-8, name="Los Angeles (LAX)"),
+    "DC": dict(series="KXHIGHTDC", low_series="KXLOWTDC", station="KDCA", cli="DCA", wfo="LWX", lat=38.8483, lon=-77.0342, lst=-5, name="Washington (Reagan National)"),
+    "BOS": dict(series="KXHIGHTBOS", low_series="KXLOWTBOS", station="KBOS", cli="BOS", wfo="BOX", lat=42.3606, lon=-71.0097, lst=-5, name="Boston (Logan)"),
+    "ATL": dict(series="KXHIGHTATL", low_series="KXLOWTATL", station="KATL", cli="ATL", wfo="FFC", lat=33.6297, lon=-84.4422, lst=-5, name="Atlanta (Hartsfield)"),
+    "LAS": dict(series="KXHIGHTLV", low_series="KXLOWTLV", station="KLAS", cli="LAS", wfo="VEF", lat=36.0719, lon=-115.1634, lst=-8, name="Las Vegas (Harry Reid)"),
+    "DFW": dict(series="KXHIGHTDAL", low_series="KXLOWTDAL", station="KDFW", cli="DFW", wfo="FWD", lat=32.8974, lon=-97.0220, lst=-6, name="Dallas (DFW)"),
+    "PHX": dict(series="KXHIGHTPHX", low_series="KXLOWTPHX", station="KPHX", cli="PHX", wfo="PSR", lat=33.4278, lon=-112.0036, lst=-7, name="Phoenix (Sky Harbor)"),
+    "SFO": dict(series="KXHIGHTSFO", low_series="KXLOWTSFO", station="KSFO", cli="SFO", wfo="MTR", lat=37.6197, lon=-122.3647, lst=-8, name="San Francisco (SFO)"),
+    "OKC": dict(series="KXHIGHTOKC", low_series="KXLOWTOKC", station="KOKC", cli="OKC", wfo="OUN", lat=35.3889, lon=-97.6006, lst=-6, name="Oklahoma City (Will Rogers)"),
+    "HOU": dict(series="KXHIGHTHOU", low_series="KXLOWTHOU", station="KHOU", cli="HOU", wfo="HGX", lat=29.6375, lon=-95.2825, lst=-6, name="Houston (Hobby)"),
+    "SAT": dict(series="KXHIGHTSATX", low_series="KXLOWTSATX", station="KSAT", cli="SAT", wfo="EWX", lat=29.5442, lon=-98.4839, lst=-6, name="San Antonio (SAT)"),
+    "SEA": dict(series="KXHIGHTSEA", low_series="KXLOWTSEA", station="KSEA", cli="SEA", wfo="SEW", lat=47.4447, lon=-122.3136, lst=-8, name="Seattle (Sea-Tac)"),
 }
 
 # Deterministic models pulled from Open-Meteo (free, no key). Failures are skipped.
@@ -46,7 +46,7 @@ ENSEMBLE_MODELS = ["gfs025", "ecmwf_ifs025"]
 
 # Starting blend weights (re-weighted later from the track record).
 WEIGHTS = {
-    "nws": 2.0,
+    "nws": 2.0,          # NWS point forecast (daytime high / overnight low)
     "ncep_nbm_conus": 2.0,
     "gfs_hrrr": 1.0,
     "ecmwf_ifs025": 1.5,
@@ -56,8 +56,13 @@ WEIGHTS = {
     "ens_mean": 1.0,
 }
 
-# Hourly model output misses the peak between hours; ASOS max runs warmer.
-HOURLY_MAX_ADJ_F = 0.6
+# Market kinds: daily high (series) and daily low (low_series). Both settle on the same
+# NWS climate station and report.
+KINDS = ("high", "low")
+
+# Hourly model output misses the extreme between hours: the ASOS max runs warmer and the
+# ASOS min runs colder than the hourly values.
+HOURLY_ADJ_F = {"high": 0.6, "low": -0.6}
 
 # Spread floor by lead (days). Ensemble spread is under-dispersive at short range.
 SIGMA_FLOOR = {0: 1.3, 1: 1.8, 2: 2.3}

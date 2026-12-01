@@ -1,30 +1,31 @@
 # Dewpoint forecast engine
 
-Daily bracket probabilities for Kalshi's highest-temperature markets, logged against
+Daily bracket probabilities for Kalshi's daily high and daily low temperature markets, logged against
 the market price, settled on the official value, and scored. This is the private
 track record that runs for 4 to 6 weeks before launch.
 
 ## What it does each day
 
-1. **Settle.** For each completed day it stores the high Kalshi resolved on (the
-   market's `expiration_value`) and the NWS Daily Climate Report (CLI) high as a
+1. **Settle.** For each completed day it stores the high and low Kalshi resolved on (the
+   market's `expiration_value`) and the NWS Daily Climate Report (CLI) values as a
    cross-check. Any disagreement is printed.
 2. **Forecast.** For today (lead 0) and tomorrow (lead 1), per city:
    - Open-Meteo deterministic models: NBM, GFS, HRRR, ECMWF IFS, ICON, GEM
    - Open-Meteo ensembles: GFS (31 members) and ECMWF (51 members)
-   - The official NWS point forecast high
-   - Station observations so far today (the high can't finish below what's already been seen)
+   - The official NWS point forecast (daytime high; overnight low for the morning low)
+   - Station observations so far today (the high can't finish below, and the low can't
+     finish above, what's already been seen)
 
    Each model's max is taken over the climate day, which is midnight to midnight
    **local standard time** (as the CLI uses), not the clock day. The models are blended
    with fixed starting weights, a rolling 30-day bias per city and lead is learned
    once settlements exist, and the spread comes from ensemble spread plus model
-   disagreement with a floor. That gives a probability for every integer high, which
+   disagreement with a floor. That gives a probability for every integer high (or low), which
    is summed into Kalshi's brackets.
 3. **Log vs market.** Kalshi's public API supplies each bracket's bid and ask. The
    mid prices, normalised to sum to 1, are stored next to the model's probabilities.
 4. **Score.** The first snapshot of each city, day and lead is scored against the
-   settled high: multi-bracket Brier score, log loss, top-bracket hit rate, mean
+   settled value: multi-bracket Brier score, log loss, top-bracket hit rate, mean
    absolute error, calibration table (model and market), and a paper P&L that buys
    one contract whenever the model's edge is 5 points or more, net of the taker fee.
    Output goes to `reports/scorecard.md` and `reports/scorecard.json`.
@@ -32,6 +33,10 @@ track record that runs for 4 to 6 weeks before launch.
 All sources are free and need no API keys.
 
 ## Cities
+
+Each city runs both its daily-high series (below) and its daily-low series (`low_series` in
+`dewpoint/config.py`, e.g. KXLOWTNYC). Lows settle on the same station and report. The public
+site shows highs only; lows build a private track record first.
 
 | Key | Kalshi series | Settles on |
 |---|---|---|
@@ -89,9 +94,9 @@ but for a public track record a cloud runner (GitHub Actions, free) is sturdier.
 ```
 python -m dewpoint daily      settle, forecast, score (what the scheduler runs)
 python -m dewpoint run        forecasts vs Kalshi for today and tomorrow
-python -m dewpoint settle     store official highs for the last 10 days
+python -m dewpoint settle     store official highs and lows for the last 10 days
 python -m dewpoint score      rebuild reports/scorecard.md
-python -m dewpoint discover   list Kalshi daily-high series
+python -m dewpoint discover   list Kalshi daily high and low series
   --cities NYC,CHI            limit to some cities
   --dry                       print only, don't save
 python tests/smoke_test.py    offline test of the whole pipeline
