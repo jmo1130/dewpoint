@@ -1,0 +1,27 @@
+name: Gas research fetch
+# Research only: pulls Kalshi AAA gas market history and free wholesale data into gas/data.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["gas/fetch_history.py", "gas/FETCH"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: gas-research
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python gas/fetch_history.py
+      - name: Commit the data
+        run: |
+          git config user.name "dewpoint-bot"
+          git config user.email "dewpoint-bot@users.noreply.github.com"
+          git add gas/data
+          git commit -m "Gas research data $(date -u +%F)" || echo "nothing to commit"
+          git push
