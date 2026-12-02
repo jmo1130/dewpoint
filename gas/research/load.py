@@ -15,15 +15,25 @@ def _j(name):
         return json.load(f)
 
 
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def kalshi_markets(series="KXAAAGASD"):
     ms = {m["ticker"]: m for m in _j("kalshi_gas_markets")[series]}.values()
     rows = []
     for m in ms:
-        d = dt.datetime.strptime(m["event_ticker"].split("-")[1], "%y%b%d").date()
+        try:
+            d = dt.datetime.strptime(m["event_ticker"].split("-")[1][:7], "%y%b%d").date()
+        except ValueError:
+            continue
         rows.append(dict(date=pd.Timestamp(d), ticker=m["ticker"], event=m["event_ticker"],
                          strike=m.get("floor_strike"), strike_type=m.get("strike_type"),
                          result=m.get("result"),
-                         value=float(m["expiration_value"]) if m.get("expiration_value") else None,
+                         value=_num(m.get("expiration_value")),
                          open_time=pd.Timestamp(m["open_time"]), close_time=pd.Timestamp(m["close_time"]),
                          volume=float(m.get("volume_fp") or 0)))
     return pd.DataFrame(rows)
