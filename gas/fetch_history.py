@@ -79,7 +79,7 @@ def kalshi():
         if t in seen:
             continue
         seen.add(t)
-        if "GAS" in t.upper() or "AAA" in t.upper():
+        if t.startswith("KXAAAGAS") or t in ("KXAAAEVM",):
             gas.append(s)
     log(f"{len(gas)} gas-like series:", sorted(s['ticker'] for s in gas))
     save("kalshi_gas_series", gas)
@@ -192,12 +192,11 @@ if __name__ == "__main__":
     try:
         if "kalshi" in what:
             mk = kalshi()
-            nat = [s for s in mk if s.startswith("KXAAAGASD")]
-            # national daily first, then the five busiest state/other series by market count
-            others = sorted((s for s in mk if s not in nat), key=lambda s: -len(mk[s]))
-            save("kalshi_gas_candles", candles(mk, nat + others[:6]))
         if "external" in what:
             external()
+        if "kalshi" in what:
+            # national daily only for now (state series can follow)
+            save("kalshi_gas_candles", candles(mk, ["KXAAAGASD"]))
     finally:
         with open(os.path.join(os.path.dirname(__file__), "data", "fetch_log.txt"), "w") as f:
             f.write("\n".join(LOG) + "\n")
