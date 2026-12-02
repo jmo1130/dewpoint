@@ -1,17 +1,139 @@
 {
  "sample": false,
- "to": null,
- "updated": "2026-12-01",
+ "to": "2026-12-01",
+ "updated": "2026-12-02",
  "summary": {
-  "gradedDays": 0
+  "windowDays": 1,
+  "gradedDays": 1,
+  "brier": 0.859,
+  "marketBrier": 0.655,
+  "skill": -0.3101,
+  "bracketsGraded": 36
  },
- "cities": [],
- "rolling": [],
- "reliability": [],
+ "cities": [
+  {
+   "city": "Austin",
+   "station": "KAUS",
+   "brier": 0.983,
+   "marketBrier": 0.581
+  },
+  {
+   "city": "Chicago",
+   "station": "KMDW",
+   "brier": 0.869,
+   "marketBrier": 0.455
+  },
+  {
+   "city": "Denver",
+   "station": "KDEN",
+   "brier": 0.674,
+   "marketBrier": 0.631
+  },
+  {
+   "city": "Miami",
+   "station": "KMIA",
+   "brier": 1.218,
+   "marketBrier": 1.068
+  },
+  {
+   "city": "New York",
+   "station": "KNYC",
+   "brier": 0.708,
+   "marketBrier": 0.533
+  },
+  {
+   "city": "Philadelphia",
+   "station": "KPHL",
+   "brier": 0.7,
+   "marketBrier": 0.664
+  }
+ ],
+ "rolling": [
+  {
+   "date": "2026-12-01",
+   "brier": 0.859,
+   "marketBrier": 0.655
+  }
+ ],
+ "reliability": [
+  {
+   "p": 0.05,
+   "ours": 0.062,
+   "market": 0.0
+  },
+  {
+   "p": 0.15,
+   "ours": 0.286,
+   "market": 0.25
+  },
+  {
+   "p": 0.25,
+   "ours": 0.5,
+   "market": 0.0
+  },
+  {
+   "p": 0.35,
+   "ours": 0.0,
+   "market": 0.6
+  },
+  {
+   "p": 0.45,
+   "ours": 0.0,
+   "market": 0.4
+  },
+  {
+   "p": 0.65,
+   "ours": null,
+   "market": 0.0
+  }
+ ],
  "latestSettles": {
-  "date": null,
-  "rows": []
+  "date": "2026-12-01",
+  "rows": [
+   {
+    "city": "Austin",
+    "cliHigh": 76,
+    "bracket": "75–76°",
+    "ours": 16,
+    "market": 37
+   },
+   {
+    "city": "Chicago",
+    "cliHigh": 46,
+    "bracket": "46–47°",
+    "ours": 20,
+    "market": 44
+   },
+   {
+    "city": "Denver",
+    "cliHigh": 59,
+    "bracket": "58–59°",
+    "ours": 28,
+    "market": 32
+   },
+   {
+    "city": "Miami",
+    "cliHigh": 86,
+    "bracket": "86–87°",
+    "ours": 4,
+    "market": 19
+   },
+   {
+    "city": "New York",
+    "cliHigh": 49,
+    "bracket": "48–49°",
+    "ours": 30,
+    "market": 43
+   },
+   {
+    "city": "Philadelphia",
+    "cliHigh": 50,
+    "bracket": "49–50°",
+    "ours": 30,
+    "market": 35
+   }
+  ]
  },
  "csv": null,
- "from": null
+ "from": "2026-12-01"
 }
