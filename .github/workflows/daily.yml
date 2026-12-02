@@ -25,12 +25,18 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: python tests/smoke_test.py
+      - run: python tests/grid_test.py
+        continue-on-error: true
       - name: Dry run (test only)
         if: ${{ inputs.dry }}
-        run: python -m dewpoint run --dry
+        run: python -m dewpoint run --dry; python -m dewpoint grid --dry || true
       - name: Daily run
         if: ${{ !inputs.dry }}
         run: ./run_daily.sh; tail -n 300 logs/$(date +%F).log
+      - name: Grid desk (research, ERCOT peak)
+        if: ${{ !inputs.dry }}
+        continue-on-error: true
+        run: python -m dewpoint grid >> logs/$(date +%F).log 2>&1; tail -n 60 logs/$(date +%F).log
       - name: Commit the track record
         if: ${{ !inputs.dry }}
         run: |
