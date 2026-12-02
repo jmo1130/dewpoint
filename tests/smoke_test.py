@@ -40,6 +40,22 @@ assert per["low ALL"]["n"] == 2, per
 print("high:", dict(per["high ALL"]))
 print("low:", dict(per["low ALL"]))
 
+# Learned bias: a shared lean pooled across cities, plus a slower per-city part
+from dewpoint.db import connect
+con = connect()
+day = dt.date(2026, 1, 10)
+for i, (city, err) in enumerate([("NYC", 2.0), ("CHI", 3.0), ("MIA", 2.0), ("AUS", 3.0)]):
+    con.execute("INSERT INTO forecasts (run_ts, city, kind, target_date, lead, mu_raw) VALUES (?,?,?,?,?,?)",
+                ("t", city, "high", (day - dt.timedelta(days=1)).isoformat(), 1, 50.0))
+    con.execute("INSERT INTO settlements (city, date, kind, value) VALUES (?,?,?,?)",
+                (city, (day - dt.timedelta(days=1)).isoformat(), "high", 50 + err))
+con.commit()
+b_nyc, b_chi = engine.learned_bias(con, "NYC", "high", 1, day), engine.learned_bias(con, "CHI", "high", 1, day)
+assert 1.0 < b_nyc < b_chi < 2.0, (b_nyc, b_chi)               # pooled 10/8 = 1.25, CHI a bit warmer
+assert engine.learned_bias(con, "SEA", "high", 1, day) == 1.25  # a city with no history gets the shared lean
+assert engine.learned_bias(con, "NYC", "low", 1, day) == 0.0    # lows learn separately
+print(f"bias ok: NYC {b_nyc:+.2f}, CHI {b_chi:+.2f}")
+
 # CLI parsing picks up both the maximum and the minimum
 from dewpoint.sources import parse_cli
 txt = ("...THE CENTRAL PARK NY CLIMATE SUMMARY FOR NOVEMBER 29 2026...\n"
