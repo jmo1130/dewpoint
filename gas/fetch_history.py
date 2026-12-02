@@ -187,11 +187,25 @@ def external():
             log(name, "fail", e)
 
 
+def candles2():
+    """Second pass: weekly + monthly national, and the busiest state dailies."""
+    with gzip.open(os.path.join(OUT, "kalshi_gas_markets.json.gz"), "rt") as f:
+        mk = json.load(f)
+    out = candles(mk, ["KXAAAGASW", "KXAAAGASM"], max_per_series=3000)
+    save("kalshi_gas_candles_wm", out)
+    out = {}
+    for st in ["KXAAAGASDCA", "KXAAAGASDFL", "KXAAAGASDTX", "KXAAAGASDNY"]:
+        out.update(candles(mk, [st], max_per_series=700))
+    save("kalshi_gas_candles_states", out)
+
+
 if __name__ == "__main__":
-    what = sys.argv[1:] or ["kalshi", "external"]
+    what = sys.argv[1:] or ["candles2"]
     try:
         if "kalshi" in what:
             mk = kalshi()
+        if "candles2" in what:
+            candles2()
         if "external" in what:
             external()
         if "kalshi" in what:
