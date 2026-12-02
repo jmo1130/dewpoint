@@ -2,7 +2,7 @@ name: Grid desk history pull
 on:
   push:
     branches: ["claude/project-thread-45tgfr"]
-    paths: ["tools/grid_pull.py", ".github/workflows/grid-pull.yml"]
+    paths: ["tools/grid_pull*", ".github/workflows/grid-pull.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - run: python tools/grid_pull.py
+      - run: python tools/grid_pull.py $(cat tools/grid_pull_targets.txt 2>/dev/null)
       - name: Commit the pulled history
         run: |
           git config user.name "dewpoint-bot"

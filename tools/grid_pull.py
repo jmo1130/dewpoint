@@ -159,10 +159,42 @@ def weather():
             f.write(",".join("" if v is None else str(v) for v in r) + "\n")
 
 
+def ercot_probe():
+    """Can a cloud runner read ERCOT's public MIS reports without a key? Saves the listing for
+    the 7-day load forecast (NP3-561-CD) and actual load by forecast zone (NP6-346-CD)."""
+    import re
+    for rid, name in ((12311, "NP3-561-CD"), (14836, "NP6-346-CD"), (13101, "NP6-345-CD")):
+        try:
+            r = S.get("https://www.ercot.com/misapp/GetReports.do", params={"reportTypeId": rid}, timeout=60,
+                      headers={"Accept": "text/html"})
+            ids = re.findall(r"doclookupId=(\d+)", r.text)
+            print(f"  ERCOT {name}: HTTP {r.status_code}, {len(r.text)} bytes, {len(ids)} docs")
+            if ids:
+                z = S.get("https://www.ercot.com/misdownload/servlets/mirDownload", params={"doclookupId": ids[0]}, timeout=60)
+                print(f"    first doc: HTTP {z.status_code}, {len(z.content)} bytes, {z.headers.get('content-type')}")
+                with open(os.path.join(OUT, f"ercot_{name}_sample.zip"), "wb") as f:
+                    f.write(z.content)
+        except Exception as e:
+            print(f"  ERCOT {name}: {e}")
+    for url in ("https://api.ercot.com/api/public-reports/np6-346-cd/act_sys_load_by_fzn",
+                "https://www.ercot.com/api/1/services/read/dashboards/loadForecastVsActual.json",
+                "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json"):
+        try:
+            r = S.get(url, timeout=60)
+            print(f"  {url}: HTTP {r.status_code} {r.text[:200]!r}")
+            if r.status_code == 200 and "dashboards" in url:
+                with open(os.path.join(OUT, "ercot_" + url.rsplit("/", 1)[1]), "w") as f:
+                    f.write(r.text)
+        except Exception as e:
+            print(f"  {url}: {e}")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    what = sys.argv[1:] or ["kalshi", "weather"]
+    what = sys.argv[1:] or os.environ.get("GRID_WHAT", "kalshi weather ercot").split()
     if "kalshi" in what:
         kalshi()
     if "weather" in what:
         weather()
+    if "ercot" in what:
+        ercot_probe()
