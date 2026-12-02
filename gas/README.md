@@ -16,7 +16,7 @@ Research only. Nothing here runs in the daily Dewpoint job or touches the public
 * **Weekly (KXAAAGASW):** the AAA value on a Monday; opens the Monday before; strikes 2 cents apart;
   1 to 3M contracts a week.
 * **Monthly (KXAAAGASM):** the AAA value on the last day of the month; strikes 5 cents apart.
-* Also listed: county-level (KXAAAGASCD*), yearly max/min, a NJ weekly, diesel-free.
+* Also listed: county-level (KXAAAGASCD*), yearly max/min and a NJ weekly.
 
 ## Data (`fetch_history.py`, run by `.github/workflows/gas-research.yml` on push)
 
