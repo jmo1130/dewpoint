@@ -1,0 +1,269 @@
+121 gas-like series: ['KXAAAEVM', 'KXAAAGASCDAK', 'KXAAAGASCDAL', 'KXAAAGASCDAR', 'KXAAAGASCDAZ', 'KXAAAGASCDCA', 'KXAAAGASCDCO', 'KXAAAGASCDCT', 'KXAAAGASCDDE', 'KXAAAGASCDFL', 'KXAAAGASCDGA', 'KXAAAGASCDHI', 'KXAAAGASCDIA', 'KXAAAGASCDID', 'KXAAAGASCDIL', 'KXAAAGASCDIN', 'KXAAAGASCDKS', 'KXAAAGASCDKY', 'KXAAAGASCDLA', 'KXAAAGASCDMA', 'KXAAAGASCDMD', 'KXAAAGASCDME', 'KXAAAGASCDMI', 'KXAAAGASCDMN', 'KXAAAGASCDMO', 'KXAAAGASCDMS', 'KXAAAGASCDMT', 'KXAAAGASCDNC', 'KXAAAGASCDND', 'KXAAAGASCDNE', 'KXAAAGASCDNH', 'KXAAAGASCDNJ', 'KXAAAGASCDNM', 'KXAAAGASCDNV', 'KXAAAGASCDNY', 'KXAAAGASCDOH', 'KXAAAGASCDOK', 'KXAAAGASCDOR', 'KXAAAGASCDPA', 'KXAAAGASCDRI', 'KXAAAGASCDSC', 'KXAAAGASCDSD', 'KXAAAGASCDTN', 'KXAAAGASCDTX', 'KXAAAGASCDUT', 'KXAAAGASCDVA', 'KXAAAGASCDVT', 'KXAAAGASCDWA', 'KXAAAGASCDWI', 'KXAAAGASCDWV', 'KXAAAGASCDWY', 'KXAAAGASD', 'KXAAAGASDAK', 'KXAAAGASDAL', 'KXAAAGASDAR', 'KXAAAGASDAZ', 'KXAAAGASDCA', 'KXAAAGASDCO', 'KXAAAGASDCT', 'KXAAAGASDDE', 'KXAAAGASDFL', 'KXAAAGASDGA', 'KXAAAGASDHI', 'KXAAAGASDIA', 'KXAAAGASDID', 'KXAAAGASDIL', 'KXAAAGASDIN', 'KXAAAGASDKS', 'KXAAAGASDKY', 'KXAAAGASDLA', 'KXAAAGASDMA', 'KXAAAGASDMD', 'KXAAAGASDME', 'KXAAAGASDMI', 'KXAAAGASDMN', 'KXAAAGASDMO', 'KXAAAGASDMS', 'KXAAAGASDMT', 'KXAAAGASDNC', 'KXAAAGASDND', 'KXAAAGASDNE', 'KXAAAGASDNH', 'KXAAAGASDNJ', 'KXAAAGASDNM', 'KXAAAGASDNV', 'KXAAAGASDNY', 'KXAAAGASDOH', 'KXAAAGASDOK', 'KXAAAGASDOR', 'KXAAAGASDPA', 'KXAAAGASDRI', 'KXAAAGASDSC', 'KXAAAGASDSD', 'KXAAAGASDTN', 'KXAAAGASDTX', 'KXAAAGASDUT', 'KXAAAGASDVA', 'KXAAAGASDVT', 'KXAAAGASDWA', 'KXAAAGASDWI', 'KXAAAGASDWV', 'KXAAAGASDWY', 'KXAAAGASED', 'KXAAAGASEOYNJ', 'KXAAAGASM', 'KXAAAGASMAX', 'KXAAAGASMAXCA', 'KXAAAGASMAXFL', 'KXAAAGASMAXM', 'KXAAAGASMAXNY', 'KXAAAGASMAXTX', 'KXAAAGASMIN', 'KXAAAGASMINCA', 'KXAAAGASMINFL', 'KXAAAGASMINM', 'KXAAAGASMINNY', 'KXAAAGASMINTX', 'KXAAAGASMTX', 'KXAAAGASW', 'KXAAAGASWNJ', 'KXAAAGASY']
+saved kalshi_gas_series
+historical cutoff {'market_positions_last_updated_ts': '2026-10-03T00:00:00Z', 'market_settled_ts': '2026-10-03T00:00:00Z', 'orders_updated_ts': '2026-11-18T00:00:00Z', 'trades_created_ts': '2026-10-03T00:00:00Z'}
+KXAAAGASMTX /markets: 65
+KXAAAGASMTX /historical/markets: 9
+KXAAAGASCDNV /markets: 95
+KXAAAGASCDNV /historical/markets: 0
+KXAAAGASCDFL /markets: 115
+KXAAAGASCDFL /historical/markets: 0
+KXAAAGASMINCA /markets: 4
+KXAAAGASMINCA /historical/markets: 8
+KXAAAGASCDIL /markets: 115
+KXAAAGASCDIL /historical/markets: 0
+KXAAAGASMAXCA /markets: 10
+KXAAAGASMAXCA /historical/markets: 25
+KXAAAGASCDWA /markets: 95
+KXAAAGASCDWA /historical/markets: 0
+KXAAAGASD /markets: 1211
+KXAAAGASD /historical/markets: 3442
+KXAAAGASDWA /markets: 860
+KXAAAGASDWA /historical/markets: 531
+KXAAAGASCDOR /markets: 95
+KXAAAGASCDOR /historical/markets: 0
+KXAAAGASMINTX /markets: 6
+KXAAAGASMINTX /historical/markets: 7
+KXAAAGASCDAZ /markets: 100
+KXAAAGASCDAZ /historical/markets: 0
+KXAAAGASMAXM /markets: 47
+KXAAAGASMAXM /historical/markets: 17
+KXAAAGASMINFL /markets: 4
+KXAAAGASMINFL /historical/markets: 3
+KXAAAGASDAL /markets: 639
+KXAAAGASDAL /historical/markets: 0
+KXAAAGASCDAL /markets: 100
+KXAAAGASCDAL /historical/markets: 0
+KXAAAGASDAZ /markets: 853
+KXAAAGASDAZ /historical/markets: 411
+KXAAAGASDNJ /markets: 792
+KXAAAGASDNJ /historical/markets: 683
+KXAAAGASDKS /markets: 788
+KXAAAGASDKS /historical/markets: 34
+KXAAAGASDMN /markets: 843
+KXAAAGASDMN /historical/markets: 302
+KXAAAGASCDLA /markets: 100
+KXAAAGASCDLA /historical/markets: 0
+KXAAAGASCDGA /markets: 100
+KXAAAGASCDGA /historical/markets: 0
+KXAAAGASCDTX /markets: 95
+KXAAAGASCDTX /historical/markets: 0
+KXAAAEVM /markets: 0
+KXAAAEVM /historical/markets: 11
+KXAAAGASCDWI /markets: 95
+KXAAAGASCDWI /historical/markets: 0
+KXAAAGASDSC /markets: 900
+KXAAAGASDSC /historical/markets: 302
+KXAAAGASCDHI /markets: 100
+KXAAAGASCDHI /historical/markets: 0
+KXAAAGASCDIA /markets: 100
+KXAAAGASCDIA /historical/markets: 0
+KXAAAGASDMD /markets: 893
+KXAAAGASDMD /historical/markets: 292
+KXAAAGASDLA /markets: 622
+KXAAAGASDLA /historical/markets: 0
+KXAAAGASCDVT /markets: 95
+KXAAAGASCDVT /historical/markets: 0
+KXAAAGASDNY /markets: 850
+KXAAAGASDNY /historical/markets: 646
+KXAAAGASDCA /markets: 792
+KXAAAGASDCA /historical/markets: 716
+KXAAAGASMAXTX /markets: 10
+KXAAAGASMAXTX /historical/markets: 17
+KXAAAGASMAX /markets: 13
+KXAAAGASMAX /historical/markets: 7
+KXAAAGASDWV /markets: 612
+KXAAAGASDWV /historical/markets: 0
+KXAAAGASCDNM /markets: 95
+KXAAAGASCDNM /historical/markets: 0
+KXAAAGASDNH /markets: 646
+KXAAAGASDNH /historical/markets: 0
+KXAAAGASDNC /markets: 950
+KXAAAGASDNC /historical/markets: 597
+KXAAAGASCDDE /markets: 100
+KXAAAGASCDDE /historical/markets: 0
+KXAAAGASCDSD /markets: 95
+KXAAAGASCDSD /historical/markets: 0
+KXAAAGASMAXFL /markets: 7
+KXAAAGASMAXFL /historical/markets: 12
+KXAAAGASDPA /markets: 860
+KXAAAGASDPA /historical/markets: 577
+KXAAAGASWNJ /markets: 229
+KXAAAGASWNJ /historical/markets: 116
+KXAAAGASCDOK /markets: 95
+KXAAAGASCDOK /historical/markets: 0
+KXAAAGASDMS /markets: 629
+KXAAAGASDMS /historical/markets: 0
+KXAAAGASDID /markets: 652
+KXAAAGASDID /historical/markets: 0
+KXAAAGASDOH /markets: 1182
+KXAAAGASDOH /historical/markets: 757
+KXAAAGASMAXNY /markets: 8
+KXAAAGASMAXNY /historical/markets: 14
+KXAAAGASDIA /markets: 679
+KXAAAGASDIA /historical/markets: 0
+KXAAAGASCDTN /markets: 95
+KXAAAGASCDTN /historical/markets: 0
+KXAAAGASCDMO /markets: 95
+KXAAAGASCDMO /historical/markets: 0
+KXAAAGASCDNY /markets: 95
+KXAAAGASCDNY /historical/markets: 0
+KXAAAGASCDMI /markets: 100
+KXAAAGASCDMI /historical/markets: 0
+KXAAAGASCDMN /markets: 100
+KXAAAGASCDMN /historical/markets: 0
+KXAAAGASCDOH /markets: 115
+KXAAAGASCDOH /historical/markets: 0
+KXAAAGASCDNE /markets: 95
+KXAAAGASCDNE /historical/markets: 0
+KXAAAGASCDND /markets: 95
+KXAAAGASCDND /historical/markets: 0
+KXAAAGASY /markets: 0
+KXAAAGASY /historical/markets: 0
+KXAAAGASCDMT /markets: 95
+KXAAAGASCDMT /historical/markets: 0
+KXAAAGASDMI /markets: 1093
+KXAAAGASDMI /historical/markets: 601
+KXAAAGASCDMS /markets: 95
+KXAAAGASCDMS /historical/markets: 0
+KXAAAGASCDKY /markets: 100
+KXAAAGASCDKY /historical/markets: 0
+KXAAAGASCDCA /markets: 115
+KXAAAGASCDCA /historical/markets: 0
+KXAAAGASEOYNJ /markets: 19
+KXAAAGASEOYNJ /historical/markets: 0
+KXAAAGASCDWY /markets: 95
+KXAAAGASCDWY /historical/markets: 0
+KXAAAGASDWY /markets: 686
+KXAAAGASDWY /historical/markets: 0
+KXAAAGASDNV /markets: 880
+KXAAAGASDNV /historical/markets: 173
+KXAAAGASCDID /markets: 100
+KXAAAGASCDID /historical/markets: 0
+KXAAAGASDAK /markets: 768
+KXAAAGASDAK /historical/markets: 34
+KXAAAGASCDCO /markets: 100
+KXAAAGASCDCO /historical/markets: 0
+KXAAAGASDTX /markets: 870
+KXAAAGASDTX /historical/markets: 770
+KXAAAGASDKY /markets: 632
+KXAAAGASDKY /historical/markets: 0
+KXAAAGASW /markets: 296
+KXAAAGASW /historical/markets: 988
+KXAAAGASDSD /markets: 642
+KXAAAGASDSD /historical/markets: 0
+KXAAAGASDVA /markets: 860
+KXAAAGASDVA /historical/markets: 401
+KXAAAGASDVT /markets: 622
+KXAAAGASDVT /historical/markets: 0
+KXAAAGASDMO /markets: 880
+KXAAAGASDMO /historical/markets: 163
+KXAAAGASDNE /markets: 652
+KXAAAGASDNE /historical/markets: 0
+KXAAAGASDMA /markets: 833
+KXAAAGASDMA /historical/markets: 411
+KXAAAGASCDWV /markets: 95
+KXAAAGASCDWV /historical/markets: 0
+KXAAAGASDUT /markets: 825
+KXAAAGASDUT /historical/markets: 34
+KXAAAGASMINM /markets: 56
+KXAAAGASMINM /historical/markets: 10
+KXAAAGASCDIN /markets: 100
+KXAAAGASCDIN /historical/markets: 0
+KXAAAGASCDRI /markets: 95
+KXAAAGASCDRI /historical/markets: 0
+KXAAAGASDDE /markets: 682
+KXAAAGASDDE /historical/markets: 0
+KXAAAGASDIL /markets: 882
+KXAAAGASDIL /historical/markets: 746
+KXAAAGASDCO /markets: 1013
+KXAAAGASDCO /historical/markets: 322
+KXAAAGASM /markets: 112
+KXAAAGASM /historical/markets: 461
+KXAAAGASCDNC /markets: 95
+KXAAAGASCDNC /historical/markets: 0
+KXAAAGASDGA /markets: 943
+KXAAAGASDGA /historical/markets: 629
+KXAAAGASCDSC /markets: 95
+KXAAAGASCDSC /historical/markets: 0
+KXAAAGASDRI /markets: 622
+KXAAAGASDRI /historical/markets: 0
+KXAAAGASDHI /markets: 622
+KXAAAGASDHI /historical/markets: 0
+KXAAAGASCDUT /markets: 95
+KXAAAGASCDUT /historical/markets: 0
+KXAAAGASDCT /markets: 833
+KXAAAGASDCT /historical/markets: 153
+KXAAAGASMINNY /markets: 5
+KXAAAGASMINNY /historical/markets: 2
+KXAAAGASCDPA /markets: 95
+KXAAAGASCDPA /historical/markets: 0
+KXAAAGASDMT /markets: 656
+KXAAAGASDMT /historical/markets: 0
+KXAAAGASCDAR /markets: 100
+KXAAAGASCDAR /historical/markets: 0
+KXAAAGASDND /markets: 622
+KXAAAGASDND /historical/markets: 0
+KXAAAGASCDMA /markets: 100
+KXAAAGASCDMA /historical/markets: 0
+KXAAAGASCDCT /markets: 100
+KXAAAGASCDCT /historical/markets: 0
+KXAAAGASDOR /markets: 850
+KXAAAGASDOR /historical/markets: 272
+KXAAAGASDNM /markets: 855
+KXAAAGASDNM /historical/markets: 34
+KXAAAGASCDVA /markets: 95
+KXAAAGASCDVA /historical/markets: 0
+KXAAAGASCDNH /markets: 95
+KXAAAGASCDNH /historical/markets: 0
+KXAAAGASCDAK /markets: 100
+KXAAAGASCDAK /historical/markets: 0
+KXAAAGASDAR /markets: 632
+KXAAAGASDAR /historical/markets: 0
+KXAAAGASDIN /markets: 983
+KXAAAGASDIN /historical/markets: 153
+KXAAAGASDOK /markets: 652
+KXAAAGASDOK /historical/markets: 0
+KXAAAGASDME /markets: 748
+KXAAAGASDME /historical/markets: 34
+KXAAAGASDFL /markets: 1023
+KXAAAGASDFL /historical/markets: 883
+KXAAAGASMIN /markets: 9
+KXAAAGASMIN /historical/markets: 6
+KXAAAGASCDKS /markets: 100
+KXAAAGASCDKS /historical/markets: 0
+KXAAAGASDWI /markets: 1093
+KXAAAGASDWI /historical/markets: 163
+KXAAAGASED /markets: 17
+KXAAAGASED /historical/markets: 0
+KXAAAGASCDME /markets: 100
+KXAAAGASCDME /historical/markets: 0
+KXAAAGASCDMD /markets: 100
+KXAAAGASCDMD /historical/markets: 0
+KXAAAGASDTN /markets: 870
+KXAAAGASDTN /historical/markets: 431
+KXAAAGASCDNJ /markets: 115
+KXAAAGASCDNJ /historical/markets: 0
+saved kalshi_gas_markets
+fred_GASREGW fail https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASREGW None -> ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"))
+fred_GASREGCOVW fail https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASREGCOVW None -> ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"))
+fred_DGASNYH fail https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGASNYH None -> ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"))
+fred_DGASUSGULF fail https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGASUSGULF None -> ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"))
+fred_DCOILWTICO fail https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO None -> ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"))
+fred_DCOILBRENTEU fail https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU None -> ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"))
+saved yahoo_RBF_1d
+saved yahoo_RBF_60m
+saved yahoo_CLF_1d
+saved yahoo_CLF_60m
+saved yahoo_HOF_1d
+saved yahoo_HOF_60m
+saved yahoo_BZF_1d
+saved yahoo_BZF_60m
+eia_rbob_nyh_spot_daily fail https://www.eia.gov/dnav/pet/hist_xls/EER_EPMRR_PF4_Y35NY_DPGd.xls None -> HTTP 404 
+eia_rbob_la_spot_daily fail https://www.eia.gov/dnav/pet/hist_xls/EER_EPMRR_PF4_RGC_DPGd.xls None -> HTTP 404 
+saved eia_conv_gulf_spot_daily
+saved eia_retail_weekly_us
+saved aaa_national_html
+saved aaa_states_html
+candles KXAAAGASD: 4000 markets
+candles KXAAAGASD: ok 4000 fail 0
+saved kalshi_gas_candles
