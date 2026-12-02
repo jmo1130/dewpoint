@@ -5,7 +5,7 @@ import os
 from collections import defaultdict
 
 from . import sources as src
-from .config import CITIES, KINDS, BIAS_WINDOW_DAYS, BIAS_PRIOR_N
+from .config import CITIES, KINDS, BIAS_WINDOW_DAYS, BIAS_PRIOR_N, BIAS_POOL_PRIOR_N, BIAS_CAP_F
 from .db import connect, insert_forecast, ROOT
 
 REPORTS = os.environ.get("DEWPOINT_REPORTS") or os.path.join(ROOT, "reports")
@@ -21,15 +21,25 @@ SERIES_KEY = {"high": "series", "low": "low_series"}
 
 
 def learned_bias(con, city_key, kind, lead, before_date):
+    """Correction (F) to add to the raw blend, learned from settled days in the window.
+
+    Two parts: a lean shared by every city for this market kind and lead (models tend to run
+    warm or cold together in a given pattern, so this learns from many cities a day), plus
+    each city's own steadier deviation from it. Both shrink toward zero when data is thin."""
     start = (before_date - dt.timedelta(days=BIAS_WINDOW_DAYS)).isoformat()
     rows = con.execute(
-        """SELECT f.mu_raw, s.value FROM forecasts f
+        """SELECT f.city, f.mu_raw, s.value FROM forecasts f
            JOIN settlements s ON s.city = f.city AND s.date = f.target_date AND s.kind = f.kind
-           WHERE f.city=? AND f.kind=? AND f.lead=? AND f.target_date>=? AND f.target_date<?
+           WHERE f.kind=? AND f.lead=? AND f.target_date>=? AND f.target_date<?
              AND f.id IN (SELECT MIN(id) FROM forecasts GROUP BY city, kind, target_date, lead)""",
-        (city_key, kind, lead, start, before_date.isoformat())).fetchall()
-    errs = [r["value"] - r["mu_raw"] for r in rows if r["mu_raw"] is not None]
-    return sum(errs) / (len(errs) + BIAS_PRIOR_N) if errs else 0.0
+        (kind, lead, start, before_date.isoformat())).fetchall()
+    errs = [(r["city"], r["value"] - r["mu_raw"]) for r in rows if r["mu_raw"] is not None]
+    if not errs:
+        return 0.0
+    pooled = sum(e for _c, e in errs) / (len(errs) + BIAS_POOL_PRIOR_N)
+    own = [e - pooled for c, e in errs if c == city_key]
+    city = sum(own) / (len(own) + BIAS_PRIOR_N) if own else 0.0
+    return max(-BIAS_CAP_F, min(BIAS_CAP_F, pooled + city))
 
 
 def snapshot_taken_today(after_utc_hour=14):

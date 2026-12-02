@@ -70,6 +70,8 @@ SIGMA_INFLATE = 1.15
 
 # Bias learning: shrink rolling mean error toward 0 with this pseudo-count.
 BIAS_WINDOW_DAYS = 30
-BIAS_PRIOR_N = 10
+BIAS_POOL_PRIOR_N = 4    # shared lean across all cities (same market kind and lead): learns fast
+BIAS_PRIOR_N = 10        # each city's own deviation from that shared lean: learns slowly
+BIAS_CAP_F = 4.0
 
 KALSHI_BASE = "https://api.elections.kalshi.com/trade-api/v2"
