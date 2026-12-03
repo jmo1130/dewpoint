@@ -1,0 +1,598 @@
+
+######## settle
+NYC high: 1 days settled or updated
+NYC low: 1 days settled or updated
+CHI high: 1 days settled or updated
+CHI low: 1 days settled or updated
+MIA high: 1 days settled or updated
+MIA low: 1 days settled or updated
+AUS high: 1 days settled or updated
+AUS low: 1 days settled or updated
+DEN high: 1 days settled or updated
+DEN low: 1 days settled or updated
+PHL high: 1 days settled or updated
+PHL low: 1 days settled or updated
+LAX high: 1 days settled or updated
+LAX low: 1 days settled or updated
+DC high: 1 days settled or updated
+DC low: 1 days settled or updated
+BOS high: 1 days settled or updated
+BOS low: 1 days settled or updated
+ATL high: 1 days settled or updated
+ATL low: 1 days settled or updated
+LAS high: 1 days settled or updated
+LAS low: 1 days settled or updated
+DFW high: 1 days settled or updated
+DFW low: 1 days settled or updated
+PHX high: 1 days settled or updated
+PHX low: 1 days settled or updated
+SFO high: 1 days settled or updated
+SFO low: 1 days settled or updated
+OKC high: 1 days settled or updated
+OKC low: 1 days settled or updated
+HOU high: 1 days settled or updated
+HOU low: 1 days settled or updated
+SAT high: 1 days settled or updated
+SAT low: 1 days settled or updated
+SEA high: 1 days settled or updated
+SEA low: 1 days settled or updated
+
+######## run
+
+== NYC New York (Central Park)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 54.9F (raw 54.0, bias +0.9) sd 1.9  models 8  ens 82  obs max so far 50
+         -53   model 22.8%  mkt  0.5%  bid/ask 0/1  edge +22.3%
+       54-55   model 39.7%  mkt  3.9%  bid/ask 3/5  edge +35.8%
+       56-57   model 29.1%  mkt 85.7%  bid/ask 85/89  edge -56.6%
+       58-59   model  7.6%  mkt  8.9%  bid/ask 8/10  edge -1.2%
+       60-61   model  0.7%  mkt  0.5%  bid/ask 0/1  edge +0.2%
+       62-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  high 2026-12-04 lead 1: mu 57.9F (raw 56.4, bias +1.5) sd 2.0  models 8  ens 82
+         -55   model 11.3%  mkt  6.5%  bid/ask 6/7  edge +4.8%
+       56-57   model 31.1%  mkt 20.6%  bid/ask 20/21  edge +10.5%
+       58-59   model 37.1%  mkt 52.8%  bid/ask 52/53  edge -15.6%
+       60-61   model 17.2%  mkt 18.1%  bid/ask 17/19  edge -0.9%
+       62-63   model  3.1%  mkt  1.5%  bid/ask 1/2  edge +1.6%
+       64-     model  0.2%  mkt  0.5%  bid/ask 0/1  edge -0.3%
+  low  2026-12-03 lead 0: mu 37.8F (raw 36.7, bias +1.1) sd 4.9  models 7  ens 82  obs min so far 46
+         -33   model 19.8%  mkt  0.5%  bid/ask 0/1  edge +19.3%
+       34-35   model 13.5%  mkt  0.5%  bid/ask 0/1  edge +13.0%
+       36-37   model 16.2%  mkt  0.5%  bid/ask 0/1  edge +15.7%
+       38-39   model 16.6%  mkt  0.5%  bid/ask 0/1  edge +16.1%
+       40-41   model 14.5%  mkt  3.0%  bid/ask 1/5  edge +11.5%
+       42-     model 19.4%  mkt 95.0%  bid/ask 94/97  edge -75.6%
+  low  2026-12-04 lead 1: mu 43.6F (raw 43.6, bias +0.0) sd 3.3  models 8  ens 82
+         -38   model  6.3%  mkt  0.5%  bid/ask 0/1  edge +5.8%
+       39-40   model 11.5%  mkt  1.5%  bid/ask 1/2  edge +10.0%
+       41-42   model 19.7%  mkt  3.0%  bid/ask 2/4  edge +16.7%
+       43-44   model 23.8%  mkt  7.5%  bid/ask 4/11  edge +16.3%
+       45-46   model 20.1%  mkt 16.1%  bid/ask 13/19  edge +4.0%
+       47-     model 18.6%  mkt 71.4%  bid/ask 67/75  edge -52.7%
+
+== CHI Chicago (Midway)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 59.6F (raw 58.3, bias +1.3) sd 1.9  models 8  ens 82  obs max so far 55
+         -56   model  4.9%  mkt  6.4%  bid/ask 5/8  edge -1.5%
+       57-58   model 23.4%  mkt 60.4%  bid/ask 60/62  edge -37.0%
+       59-60   model 40.2%  mkt 29.7%  bid/ask 29/31  edge +10.5%
+       61-62   model 25.2%  mkt  2.5%  bid/ask 2/3  edge +22.8%
+       63-64   model  5.8%  mkt  0.5%  bid/ask 0/1  edge +5.3%
+       65-     model  0.5%  mkt  0.5%  bid/ask 0/1  edge -0.0%
+  high 2026-12-04 lead 1: mu 60.0F (raw 58.1, bias +1.8) sd 3.2  models 8  ens 82
+         -57   model 21.5%  mkt 28.6%  bid/ask 27/29  edge -7.0%
+       58-59   model 22.4%  mkt 53.1%  bid/ask 50/54  edge -30.7%
+       60-61   model 24.6%  mkt 14.8%  bid/ask 13/16  edge +9.8%
+       62-63   model 18.3%  mkt  2.6%  bid/ask 2/3  edge +15.7%
+       64-65   model  9.2%  mkt  0.5%  bid/ask 0/1  edge +8.7%
+       66-     model  4.0%  mkt  0.5%  bid/ask 0/1  edge +3.5%
+  low  2026-12-03 lead 0: mu 48.3F (raw 47.4, bias +0.9) sd 1.3  models 7  ens 82  obs min so far 49
+         -39   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       40-41   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       42-43   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       44-45   model  1.8%  mkt  1.9%  bid/ask 1/3  edge -0.1%
+       46-47   model 30.6%  mkt  6.3%  bid/ask 4/9  edge +24.3%
+       48-     model 67.5%  mkt 90.3%  bid/ask 92/95  edge -22.8%
+  low  2026-12-04 lead 1: mu 48.1F (raw 48.1, bias +0.0) sd 1.8  models 8  ens 82
+         -43   model  0.5%  mkt  1.4%  bid/ask 1/2  edge -0.9%
+       44-45   model  6.8%  mkt  6.1%  bid/ask 2/11  edge +0.7%
+       46-47   model 29.3%  mkt 15.9%  bid/ask 11/23  edge +13.4%
+       48-49   model 41.3%  mkt 41.1%  bid/ask 36/52  edge +0.2%
+       50-51   model 19.1%  mkt 34.1%  bid/ask 27/46  edge -15.0%
+       52-     model  3.0%  mkt  1.4%  bid/ask 1/2  edge +1.6%
+
+== MIA Miami (MIA)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 85.2F (raw 83.7, bias +1.5) sd 1.3  models 8  ens 82  obs max so far 83
+         -80   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       81-82   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       83-84   model 27.9%  mkt 53.9%  bid/ask 55/56  edge -26.0%
+       85-86   model 55.7%  mkt 42.2%  bid/ask 43/44  edge +13.5%
+       87-88   model 15.8%  mkt  2.4%  bid/ask 2/3  edge +13.4%
+       89-     model  0.6%  mkt  0.5%  bid/ask 0/1  edge +0.1%
+  high 2026-12-04 lead 1: mu 85.6F (raw 83.8, bias +1.8) sd 1.8  models 8  ens 82
+         -81   model  1.1%  mkt  1.0%  bid/ask 0/2  edge +0.1%
+       82-83   model 10.8%  mkt  2.5%  bid/ask 2/3  edge +8.4%
+       84-85   model 35.4%  mkt 66.2%  bid/ask 66/69  edge -30.8%
+       86-87   model 37.8%  mkt 28.4%  bid/ask 26/32  edge +9.4%
+       88-89   model 13.2%  mkt  1.5%  bid/ask 1/2  edge +11.8%
+       90-     model  1.6%  mkt  0.5%  bid/ask 0/1  edge +1.1%
+  low  2026-12-03 lead 0: mu 76.6F (raw 75.6, bias +1.0) sd 1.3  models 7  ens 82  obs min so far 76
+         -69   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       70-71   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       72-73   model  1.8%  mkt  0.5%  bid/ask 0/1  edge +1.3%
+       74-75   model 40.3%  mkt 97.5%  bid/ask 99/100  edge -57.3%
+       76-77   model 58.0%  mkt  0.5%  bid/ask 0/1  edge +57.5%
+       78-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  low  2026-12-04 lead 1: mu 76.8F (raw 76.8, bias +0.0) sd 1.8  models 8  ens 82
+         -70   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       71-72   model  0.8%  mkt  0.5%  bid/ask 0/1  edge +0.4%
+       73-74   model  9.4%  mkt  3.8%  bid/ask 2/6  edge +5.6%
+       75-76   model 33.6%  mkt 13.5%  bid/ask 8/20  edge +20.1%
+       77-78   model 39.2%  mkt 52.9%  bid/ask 47/63  edge -13.7%
+       79-     model 16.9%  mkt 28.8%  bid/ask 26/34  edge -11.9%
+
+== AUS Austin (Bergstrom)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 79.7F (raw 78.5, bias +1.3) sd 2.5  models 8  ens 82  obs max so far 76
+         -76   model  5.6%  mkt  0.5%  bid/ask 0/1  edge +5.1%
+       77-78   model 22.2%  mkt  3.6%  bid/ask 3/4  edge +18.5%
+       79-80   model 32.0%  mkt 32.3%  bid/ask 28/34  edge -0.3%
+       81-82   model 25.6%  mkt 59.4%  bid/ask 54/60  edge -33.8%
+       83-84   model 11.4%  mkt  3.6%  bid/ask 3/4  edge +7.7%
+       85-     model  3.2%  mkt  0.5%  bid/ask 0/1  edge +2.7%
+  high 2026-12-04 lead 1: mu 82.9F (raw 81.2, bias +1.7) sd 2.2  models 8  ens 82
+         -79   model  6.4%  mkt  1.5%  bid/ask 1/2  edge +4.9%
+       80-81   model 20.3%  mkt  7.6%  bid/ask 6/9  edge +12.7%
+       82-83   model 34.3%  mkt 56.6%  bid/ask 55/57  edge -22.3%
+       84-85   model 27.1%  mkt 31.3%  bid/ask 29/33  edge -4.2%
+       86-87   model 10.0%  mkt  2.5%  bid/ask 2/3  edge +7.5%
+       88-     model  1.9%  mkt  0.5%  bid/ask 0/1  edge +1.4%
+  low  2026-12-03 lead 0: mu 62.9F (raw 62.1, bias +0.7) sd 2.6  models 7  ens 82  obs min so far 67
+         -55   model  0.3%  mkt  3.2%  bid/ask 2/4  edge -3.0%
+       56-57   model  1.8%  mkt 11.8%  bid/ask 8/14  edge -9.9%
+       58-59   model  8.2%  mkt 36.4%  bid/ask 31/37  edge -28.2%
+       60-61   model 20.8%  mkt 34.8%  bid/ask 29/36  edge -14.0%
+       62-63   model 30.5%  mkt  7.5%  bid/ask 5/9  edge +23.1%
+       64-     model 38.4%  mkt  6.4%  bid/ask 2/10  edge +32.0%
+  low  2026-12-04 lead 1: mu 55.3F (raw 55.3, bias +0.0) sd 5.3  models 8  ens 82
+         -48   model  9.7%  mkt  6.4%  bid/ask 2/11  edge +3.3%
+       49-50   model  8.2%  mkt 19.2%  bid/ask 12/27  edge -11.0%
+       51-52   model 11.6%  mkt 35.0%  bid/ask 29/42  edge -23.4%
+       53-54   model 14.2%  mkt 26.6%  bid/ask 18/36  edge -12.4%
+       55-56   model 15.1%  mkt 10.3%  bid/ask 5/16  edge +4.7%
+       57-     model 41.3%  mkt  2.5%  bid/ask 2/3  edge +38.8%
+
+== DEN Denver (DEN)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 43.1F (raw 41.8, bias +1.2) sd 2.1  models 8  ens 82  obs max so far 40
+         -40   model  7.0%  mkt  0.5%  bid/ask 0/1  edge +6.5%
+       41-42   model 29.7%  mkt 86.3%  bid/ask 85/92  edge -56.6%
+       43-44   model 37.4%  mkt 10.7%  bid/ask 9/13  edge +26.7%
+       45-46   model 20.4%  mkt  1.5%  bid/ask 1/2  edge +19.0%
+       47-48   model  4.8%  mkt  0.5%  bid/ask 0/1  edge +4.3%
+       49-     model  0.5%  mkt  0.5%  bid/ask 0/1  edge +0.0%
+  high 2026-12-04 lead 1: mu 50.1F (raw 48.7, bias +1.4) sd 3.2  models 8  ens 82
+         -43   model  2.1%  mkt  1.4%  bid/ask 1/2  edge +0.6%
+       44-45   model  5.7%  mkt  3.4%  bid/ask 3/4  edge +2.3%
+       46-47   model 13.3%  mkt  9.6%  bid/ask 9/11  edge +3.7%
+       48-49   model 21.5%  mkt 13.5%  bid/ask 11/17  edge +8.1%
+       50-51   model 24.1%  mkt 24.0%  bid/ask 23/27  edge +0.0%
+       52-     model 33.3%  mkt 48.1%  bid/ask 48/52  edge -14.8%
+  low  2026-12-03 lead 0: mu 33.2F (raw 32.7, bias +0.5) sd 2.9  models 7  ens 82  obs min so far 33
+         -25   model  0.7%  mkt  0.5%  bid/ask 0/1  edge +0.2%
+       26-27   model  3.7%  mkt  2.8%  bid/ask 1/5  edge +0.9%
+       28-29   model 14.0%  mkt  5.7%  bid/ask 4/8  edge +8.4%
+       30-31   model 33.0%  mkt 23.6%  bid/ask 22/28  edge +9.4%
+       32-33   model 48.6%  mkt 67.0%  bid/ask 64/78  edge -18.4%
+       34-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  low  2026-12-04 lead 1: mu 29.1F (raw 29.1, bias +0.0) sd 4.3  models 8  ens 82
+         -22   model  6.2%  mkt  2.3%  bid/ask 2/3  edge +3.8%
+       23-24   model  8.0%  mkt 11.2%  bid/ask 7/17  edge -3.2%
+       25-26   model 13.1%  mkt 20.1%  bid/ask 15/28  edge -7.0%
+       27-28   model 17.3%  mkt 23.8%  bid/ask 17/34  edge -6.5%
+       29-30   model 18.4%  mkt 23.4%  bid/ask 16/34  edge -4.9%
+       31-     model 36.9%  mkt 19.2%  bid/ask 13/28  edge +17.8%
+
+== PHL Philadelphia (PHL)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 56.9F (raw 55.8, bias +1.0) sd 1.6  models 8  ens 82  obs max so far 53
+         -54   model  6.4%  mkt  0.5%  bid/ask 0/1  edge +5.9%
+       55-56   model 33.9%  mkt  8.3%  bid/ask 8/9  edge +25.7%
+       57-58   model 44.3%  mkt 72.8%  bid/ask 73/77  edge -28.5%
+       59-60   model 14.3%  mkt 17.5%  bid/ask 15/21  edge -3.2%
+       61-62   model  1.1%  mkt  0.5%  bid/ask 0/1  edge +0.6%
+       63-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  high 2026-12-04 lead 1: mu 60.8F (raw 59.2, bias +1.5) sd 2.3  models 8  ens 82
+         -57   model  7.6%  mkt  1.4%  bid/ask 1/2  edge +6.1%
+       58-59   model 21.4%  mkt 11.1%  bid/ask 8/15  edge +10.4%
+       60-61   model 33.8%  mkt 41.8%  bid/ask 41/46  edge -8.0%
+       62-63   model 25.8%  mkt 36.1%  bid/ask 37/38  edge -10.2%
+       64-65   model  9.5%  mkt  9.1%  bid/ask 6/13  edge +0.4%
+       66-     model  1.8%  mkt  0.5%  bid/ask 0/1  edge +1.3%
+  low  2026-12-03 lead 0: mu 35.8F (raw 34.7, bias +1.1) sd 3.1  models 7  ens 82  obs min so far 38
+         -25   model  0.1%  mkt  0.5%  bid/ask 0/1  edge -0.4%
+       26-27   model  0.4%  mkt  0.5%  bid/ask 0/1  edge -0.1%
+       28-29   model  2.2%  mkt  0.5%  bid/ask 0/1  edge +1.7%
+       30-31   model  7.7%  mkt  0.5%  bid/ask 0/1  edge +7.2%
+       32-33   model 18.1%  mkt  0.5%  bid/ask 0/1  edge +17.6%
+       34-     model 71.4%  mkt 97.5%  bid/ask 99/100  edge -26.1%
+  low  2026-12-04 lead 1: mu 39.5F (raw 39.5, bias +0.0) sd 3.3  models 8  ens 82
+         -34   model  6.6%  mkt  1.0%  bid/ask 0/2  edge +5.7%
+       35-36   model 11.8%  mkt  1.9%  bid/ask 1/3  edge +9.8%
+       37-38   model 20.0%  mkt  3.4%  bid/ask 2/5  edge +16.6%
+       39-40   model 23.7%  mkt 22.2%  bid/ask 18/28  edge +1.5%
+       41-42   model 19.8%  mkt 48.8%  bid/ask 45/56  edge -29.0%
+       43-     model 18.1%  mkt 22.7%  bid/ask 14/33  edge -4.6%
+
+== LAX Los Angeles (LAX)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 67.7F (raw 66.3, bias +1.3) sd 1.5  models 8  ens 82  obs max so far 64
+         -64   model  1.4%  mkt  1.5%  bid/ask 1/2  edge -0.1%
+       65-66   model 19.9%  mkt 40.7%  bid/ask 40/43  edge -20.8%
+       67-68   model 50.0%  mkt 48.5%  bid/ask 48/51  edge +1.5%
+       69-70   model 26.0%  mkt  8.3%  bid/ask 8/9  edge +17.7%
+       71-72   model  2.7%  mkt  0.5%  bid/ask 0/1  edge +2.2%
+       73-     model  0.1%  mkt  0.5%  bid/ask 0/1  edge -0.4%
+  high 2026-12-04 lead 1: mu 64.8F (raw 63.2, bias +1.5) sd 1.9  models 8  ens 82
+         -62   model 11.5%  mkt  1.5%  bid/ask 1/2  edge +10.0%
+       63-64   model 32.8%  mkt 18.6%  bid/ask 16/20  edge +14.3%
+       65-66   model 37.6%  mkt 63.4%  bid/ask 58/65  edge -25.8%
+       67-68   model 15.6%  mkt 14.4%  bid/ask 13/15  edge +1.2%
+       69-70   model  2.3%  mkt  1.5%  bid/ask 1/2  edge +0.8%
+       71-     model  0.1%  mkt  0.5%  bid/ask 0/1  edge -0.4%
+  low  2026-12-03 lead 0: mu 56.6F (raw 55.5, bias +1.1) sd 3.5  models 7  ens 82  obs min so far 56
+         -49   model  4.6%  mkt  0.5%  bid/ask 0/1  edge +4.1%
+       50-51   model 10.7%  mkt  0.5%  bid/ask 0/1  edge +10.3%
+       52-53   model 23.7%  mkt  0.5%  bid/ask 0/1  edge +23.2%
+       54-55   model 38.3%  mkt 29.1%  bid/ask 26/33  edge +9.2%
+       56-57   model 22.6%  mkt 69.0%  bid/ask 62/78  edge -46.3%
+       58-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  low  2026-12-04 lead 1: mu 50.8F (raw 50.8, bias +0.0) sd 3.1  models 8  ens 82
+         -46   model  8.1%  mkt  3.9%  bid/ask 1/8  edge +4.2%
+       47-48   model 14.6%  mkt  1.7%  bid/ask 1/3  edge +12.8%
+       49-50   model 23.3%  mkt  6.1%  bid/ask 2/12  edge +17.2%
+       51-52   model 24.9%  mkt 17.8%  bid/ask 11/30  edge +7.0%
+       53-54   model 17.6%  mkt 32.2%  bid/ask 27/47  edge -14.5%
+       55-     model 11.6%  mkt 38.3%  bid/ask 29/59  edge -26.7%
+
+== DC Washington (Reagan National)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 59.3F (raw 58.2, bias +1.2) sd 2.0  models 8  ens 82  obs max so far 55
+         -56   model  6.7%  mkt  0.5%  bid/ask 0/1  edge +6.2%
+       57-58   model 26.1%  mkt 12.9%  bid/ask 6/20  edge +13.2%
+       59-60   model 39.1%  mkt 67.2%  bid/ask 64/71  edge -28.0%
+       61-62   model 22.6%  mkt 18.4%  bid/ask 15/22  edge +4.2%
+       63-64   model  5.0%  mkt  0.5%  bid/ask 0/1  edge +4.5%
+       65-     model  0.4%  mkt  0.5%  bid/ask 0/1  edge -0.1%
+  high 2026-12-04 lead 1: mu 61.6F (raw 60.2, bias +1.5) sd 2.3  models 8  ens 82
+         -57   model  3.5%  mkt  1.5%  bid/ask 1/2  edge +1.9%
+       58-59   model 14.0%  mkt 11.3%  bid/ask 7/15  edge +2.7%
+       60-61   model 30.3%  mkt 33.5%  bid/ask 28/37  edge -3.2%
+       62-63   model 31.7%  mkt 38.7%  bid/ask 36/39  edge -7.0%
+       64-65   model 16.1%  mkt 13.4%  bid/ask 9/17  edge +2.7%
+       66-     model  4.4%  mkt  1.5%  bid/ask 1/2  edge +2.9%
+  low  2026-12-03 lead 0: mu 38.2F (raw 37.1, bias +1.2) sd 3.5  models 7  ens 82  obs min so far 40
+         -29   model  0.8%  mkt  0.5%  bid/ask 0/1  edge +0.3%
+       30-31   model  2.7%  mkt  0.5%  bid/ask 0/1  edge +2.3%
+       32-33   model  8.1%  mkt  0.5%  bid/ask 0/1  edge +7.6%
+       34-35   model 17.4%  mkt  1.5%  bid/ask 0/3  edge +15.9%
+       36-37   model 27.0%  mkt  1.0%  bid/ask 0/2  edge +26.0%
+       38-     model 44.0%  mkt 96.1%  bid/ask 98/99  edge -52.1%
+  low  2026-12-04 lead 1: mu 40.2F (raw 40.2, bias +0.0) sd 3.9  models 8  ens 82
+         -34   model  7.1%  mkt  0.9%  bid/ask 0/2  edge +6.2%
+       35-36   model  9.9%  mkt  3.6%  bid/ask 2/6  edge +6.3%
+       37-38   model 16.1%  mkt 10.3%  bid/ask 5/18  edge +5.7%
+       39-40   model 20.0%  mkt 39.0%  bid/ask 35/52  edge -19.0%
+       41-42   model 19.3%  mkt 33.2%  bid/ask 29/45  edge -13.9%
+       43-     model 27.6%  mkt 13.0%  bid/ask 7/22  edge +14.6%
+
+== BOS Boston (Logan)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 54.8F (raw 53.5, bias +1.3) sd 1.4  models 8  ens 82  obs max so far 55
+         -51   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       52-53   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       54-55   model 46.9%  mkt  6.4%  bid/ask 4/9  edge +40.5%
+       56-57   model 48.3%  mkt 89.7%  bid/ask 89/94  edge -41.4%
+       58-59   model  4.7%  mkt  2.5%  bid/ask 2/3  edge +2.3%
+       60-     model  0.1%  mkt  0.5%  bid/ask 0/1  edge -0.4%
+  high 2026-12-04 lead 1: mu 51.8F (raw 50.2, bias +1.6) sd 2.2  models 8  ens 82
+         -49   model 13.8%  mkt  2.5%  bid/ask 2/3  edge +11.3%
+       50-51   model 29.8%  mkt  8.5%  bid/ask 8/9  edge +21.3%
+       52-53   model 34.2%  mkt 42.0%  bid/ask 41/43  edge -7.8%
+       54-55   model 17.6%  mkt 43.5%  bid/ask 43/44  edge -25.9%
+       56-57   model  4.1%  mkt  3.0%  bid/ask 2/4  edge +1.1%
+       58-     model  0.4%  mkt  0.5%  bid/ask 0/1  edge -0.1%
+  low  2026-12-03 lead 0: mu 33.2F (raw 32.2, bias +1.1) sd 4.5  models 7  ens 82  obs min so far 36
+         -32   model 56.9%  mkt  0.5%  bid/ask 0/1  edge +56.4%
+       33-34   model 22.9%  mkt  0.5%  bid/ask 0/1  edge +22.4%
+       35-36   model 20.2%  mkt 97.5%  bid/ask 99/100  edge -77.3%
+       37-38   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       39-40   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       41-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  low  2026-12-04 lead 1: mu 42.7F (raw 42.7, bias +0.0) sd 2.4  models 8  ens 82
+         -39   model  9.8%  mkt  1.5%  bid/ask 1/2  edge +8.3%
+       40-41   model 21.9%  mkt  5.9%  bid/ask 2/10  edge +16.0%
+       42-43   model 31.7%  mkt 23.6%  bid/ask 20/28  edge +8.0%
+       44-45   model 24.3%  mkt 48.8%  bid/ask 46/53  edge -24.4%
+       46-47   model  9.9%  mkt 18.7%  bid/ask 13/25  edge -8.8%
+       48-     model  2.4%  mkt  1.5%  bid/ask 1/2  edge +0.9%
+
+== ATL Atlanta (Hartsfield)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 65.8F (raw 64.5, bias +1.3) sd 1.8  models 8  ens 82  obs max so far 62
+         -61   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       62-63   model  8.8%  mkt 11.1%  bid/ask 9/13  edge -2.3%
+       64-65   model 33.2%  mkt 82.4%  bid/ask 80/84  edge -49.3%
+       66-67   model 40.2%  mkt  5.0%  bid/ask 4/6  edge +35.2%
+       68-69   model 15.8%  mkt  0.5%  bid/ask 0/1  edge +15.3%
+       70-     model  2.0%  mkt  0.5%  bid/ask 0/1  edge +1.5%
+  high 2026-12-04 lead 1: mu 71.4F (raw 69.8, bias +1.6) sd 3.0  models 8  ens 82
+         -67   model  9.9%  mkt 53.3%  bid/ask 49/57  edge -43.4%
+       68-69   model 16.6%  mkt 25.6%  bid/ask 23/28  edge -9.0%
+       70-71   model 24.8%  mkt 15.6%  bid/ask 14/17  edge +9.2%
+       72-73   model 24.3%  mkt  3.5%  bid/ask 3/4  edge +20.8%
+       74-75   model 15.6%  mkt  1.5%  bid/ask 1/2  edge +14.1%
+       76-     model  8.8%  mkt  0.5%  bid/ask 0/1  edge +8.3%
+  low  2026-12-03 lead 0: mu 43.1F (raw 41.8, bias +1.3) sd 3.5  models 7  ens 82  obs min so far 45
+         -36   model  3.8%  mkt  0.5%  bid/ask 0/1  edge +3.3%
+       37-38   model  8.5%  mkt  0.5%  bid/ask 0/1  edge +8.0%
+       39-40   model 17.8%  mkt  0.5%  bid/ask 0/1  edge +17.3%
+       41-42   model 27.0%  mkt  0.5%  bid/ask 0/1  edge +26.5%
+       43-44   model 29.8%  mkt  0.5%  bid/ask 0/1  edge +29.3%
+       45-     model 13.1%  mkt 97.5%  bid/ask 99/100  edge -84.5%
+  low  2026-12-04 lead 1: mu 55.9F (raw 55.9, bias +0.0) sd 2.0  models 8  ens 82
+         -51   model  1.3%  mkt  0.5%  bid/ask 0/1  edge +0.8%
+       52-53   model  9.8%  mkt  5.0%  bid/ask 2/8  edge +4.8%
+       54-55   model 30.2%  mkt 12.0%  bid/ask 6/18  edge +18.2%
+       56-57   model 36.9%  mkt 47.5%  bid/ask 41/54  edge -10.6%
+       58-59   model 18.0%  mkt 32.5%  bid/ask 25/40  edge -14.5%
+       60-     model  3.7%  mkt  2.5%  bid/ask 2/3  edge +1.2%
+
+== LAS Las Vegas (Harry Reid)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 62.8F (raw 61.5, bias +1.3) sd 1.6  models 8  ens 82  obs max so far 53
+         -55   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       56-57   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       58-59   model  1.7%  mkt  5.6%  bid/ask 4/7  edge -3.8%
+       60-61   model 18.6%  mkt 52.5%  bid/ask 51/53  edge -33.9%
+       62-63   model 46.9%  mkt 39.4%  bid/ask 36/42  edge +7.5%
+       64-     model 32.7%  mkt  1.5%  bid/ask 0/3  edge +31.2%
+  high 2026-12-04 lead 1: mu 59.1F (raw 57.3, bias +1.8) sd 1.8  models 8  ens 82
+         -55   model  2.4%  mkt  1.9%  bid/ask 1/3  edge +0.5%
+       56-57   model 17.0%  mkt 15.0%  bid/ask 15/16  edge +2.0%
+       58-59   model 40.4%  mkt 72.9%  bid/ask 74/77  edge -32.6%
+       60-61   model 31.5%  mkt  8.2%  bid/ask 6/11  edge +23.3%
+       62-63   model  8.0%  mkt  1.4%  bid/ask 1/2  edge +6.6%
+       64-     model  0.7%  mkt  0.5%  bid/ask 0/1  edge +0.2%
+  low  2026-12-03 lead 0: mu 46.6F (raw 45.3, bias +1.3) sd 3.3  models 7  ens 82  obs min so far 49
+         -38   model  0.8%  mkt  0.5%  bid/ask 0/1  edge +0.3%
+       39-40   model  3.0%  mkt  0.5%  bid/ask 0/1  edge +2.5%
+       41-42   model  9.2%  mkt  0.5%  bid/ask 0/1  edge +8.7%
+       43-44   model 19.2%  mkt  0.5%  bid/ask 0/1  edge +18.8%
+       45-46   model 28.1%  mkt 10.6%  bid/ask 10/12  edge +17.4%
+       47-     model 39.7%  mkt 87.4%  bid/ask 90/91  edge -47.7%
+  low  2026-12-04 lead 1: mu 43.1F (raw 43.1, bias +0.0) sd 4.4  models 8  ens 82
+         -39   model 21.0%  mkt  5.0%  bid/ask 1/10  edge +16.0%
+       40-41   model 15.2%  mkt  6.8%  bid/ask 2/13  edge +8.4%
+       42-43   model 17.8%  mkt 16.8%  bid/ask 11/26  edge +1.0%
+       44-45   model 17.0%  mkt 31.4%  bid/ask 27/42  edge -14.4%
+       46-47   model 13.3%  mkt 28.2%  bid/ask 21/41  edge -14.9%
+       48-     model 15.7%  mkt 11.8%  bid/ask 8/18  edge +3.9%
+
+== DFW Dallas (DFW)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 72.0F (raw 70.6, bias +1.4) sd 2.8  models 8  ens 82  obs max so far 64
+         -70   model 29.5%  mkt 93.2%  bid/ask 95/96  edge -63.7%
+       71-72   model 27.7%  mkt  4.9%  bid/ask 3/7  edge +22.8%
+       73-74   model 24.4%  mkt  0.5%  bid/ask 0/1  edge +23.9%
+       75-76   model 13.1%  mkt  0.5%  bid/ask 0/1  edge +12.6%
+       77-78   model  4.3%  mkt  0.5%  bid/ask 0/1  edge +3.8%
+       79-     model  1.0%  mkt  0.5%  bid/ask 0/1  edge +0.5%
+  high 2026-12-04 lead 1: mu 75.0F (raw 73.3, bias +1.7) sd 2.7  models 8  ens 82
+         -73   model 28.5%  mkt  6.2%  bid/ask 5/8  edge +22.4%
+       74-75   model 28.6%  mkt 33.6%  bid/ask 32/39  edge -5.1%
+       76-77   model 25.2%  mkt 48.3%  bid/ask 49/53  edge -23.2%
+       78-79   model 13.0%  mkt 10.0%  bid/ask 9/12  edge +3.1%
+       80-81   model  3.9%  mkt  1.4%  bid/ask 1/2  edge +2.5%
+       82-     model  0.8%  mkt  0.5%  bid/ask 0/1  edge +0.3%
+  low  2026-12-03 lead 0: mu 60.5F (raw 59.5, bias +1.0) sd 1.9  models 7  ens 82  obs min so far 61
+         -54   model  0.1%  mkt  0.5%  bid/ask 0/1  edge -0.4%
+       55-56   model  2.5%  mkt 11.5%  bid/ask 9/14  edge -9.0%
+       57-58   model 18.7%  mkt 38.0%  bid/ask 34/42  edge -19.3%
+       59-60   model 50.2%  mkt 49.0%  bid/ask 47/51  edge +1.2%
+       61-62   model 28.4%  mkt  0.5%  bid/ask 0/1  edge +27.9%
+       63-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  low  2026-12-04 lead 1: mu 53.1F (raw 53.1, bias +0.0) sd 3.2  models 8  ens 82
+         -46   model  1.9%  mkt  1.5%  bid/ask 1/2  edge +0.5%
+       47-48   model  5.6%  mkt  6.3%  bid/ask 2/11  edge -0.7%
+       49-50   model 13.5%  mkt 12.7%  bid/ask 5/21  edge +0.8%
+       51-52   model 22.0%  mkt 27.8%  bid/ask 21/36  edge -5.8%
+       53-54   model 24.5%  mkt 33.2%  bid/ask 24/44  edge -8.6%
+       55-     model 32.4%  mkt 18.5%  bid/ask 12/26  edge +13.9%
+
+== PHX Phoenix (Sky Harbor)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 67.5F (raw 65.9, bias +1.6) sd 1.5  models 8  ens 82  obs max so far 60
+         -64   model  2.5%  mkt  0.5%  bid/ask 0/1  edge +2.0%
+       65-66   model 22.9%  mkt 18.4%  bid/ask 17/20  edge +4.5%
+       67-68   model 48.2%  mkt 54.7%  bid/ask 53/57  edge -6.5%
+       69-70   model 23.6%  mkt 25.4%  bid/ask 23/28  edge -1.7%
+       71-72   model  2.6%  mkt  0.5%  bid/ask 0/1  edge +2.1%
+       73-     model  0.1%  mkt  0.5%  bid/ask 0/1  edge -0.4%
+  high 2026-12-04 lead 1: mu 66.9F (raw 65.0, bias +1.8) sd 2.5  models 8  ens 82
+         -63   model  9.2%  mkt  4.3%  bid/ask 4/5  edge +4.8%
+       64-65   model 20.3%  mkt 15.9%  bid/ask 14/19  edge +4.3%
+       66-67   model 30.4%  mkt 28.0%  bid/ask 27/31  edge +2.4%
+       68-69   model 25.2%  mkt 39.1%  bid/ask 39/42  edge -13.9%
+       70-71   model 11.6%  mkt 12.1%  bid/ask 10/15  edge -0.5%
+       72-     model  3.4%  mkt  0.5%  bid/ask 0/1  edge +2.9%
+  low  2026-12-03 lead 0: mu 51.3F (raw 50.3, bias +1.0) sd 2.6  models 7  ens 82  obs min so far 53
+         -45   model  1.6%  mkt  0.5%  bid/ask 0/1  edge +1.1%
+       46-47   model  7.4%  mkt  0.5%  bid/ask 0/1  edge +6.9%
+       48-49   model 21.5%  mkt  1.0%  bid/ask 0/2  edge +20.5%
+       50-51   model 35.7%  mkt  2.9%  bid/ask 2/4  edge +32.7%
+       52-53   model 33.8%  mkt 94.6%  bid/ask 95/98  edge -60.8%
+       54-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  low  2026-12-04 lead 1: mu 52.0F (raw 52.0, bias +0.0) sd 5.3  models 8  ens 82
+         -45   model 11.3%  mkt  1.0%  bid/ask 0/2  edge +10.3%
+       46-47   model  8.9%  mkt  1.0%  bid/ask 0/2  edge +7.9%
+       48-49   model 12.1%  mkt  2.0%  bid/ask 1/3  edge +10.1%
+       50-51   model 14.3%  mkt  2.9%  bid/ask 2/4  edge +11.4%
+       52-53   model 14.8%  mkt  7.8%  bid/ask 5/11  edge +6.9%
+       54-     model 38.6%  mkt 85.3%  bid/ask 86/88  edge -46.7%
+
+== SFO San Francisco (SFO)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 59.5F (raw 58.2, bias +1.4) sd 1.4  models 8  ens 82  obs max so far 56
+         -54   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       55-56   model  1.2%  mkt  0.5%  bid/ask 0/1  edge +0.7%
+       57-58   model 21.5%  mkt 29.8%  bid/ask 29/32  edge -8.3%
+       59-60   model 53.4%  mkt 59.5%  bid/ask 60/62  edge -6.1%
+       61-62   model 22.4%  mkt  9.3%  bid/ask 9/10  edge +13.1%
+       63-     model  1.5%  mkt  0.5%  bid/ask 0/1  edge +1.0%
+  high 2026-12-04 lead 1: mu 60.5F (raw 58.8, bias +1.7) sd 1.8  models 8  ens 82
+         -56   model  1.3%  mkt  1.5%  bid/ask 1/2  edge -0.2%
+       57-58   model 12.0%  mkt 29.9%  bid/ask 27/33  edge -17.8%
+       59-60   model 36.7%  mkt 57.7%  bid/ask 56/60  edge -21.0%
+       61-62   model 36.7%  mkt  8.0%  bid/ask 5/11  edge +28.7%
+       63-64   model 12.0%  mkt  2.5%  bid/ask 2/3  edge +9.5%
+       65-     model  1.3%  mkt  0.5%  bid/ask 0/1  edge +0.8%
+  low  2026-12-03 lead 0: mu 50.9F (raw 50.1, bias +0.8) sd 2.1  models 7  ens 82  obs min so far 54
+         -45   model  0.6%  mkt  0.5%  bid/ask 0/1  edge +0.1%
+       46-47   model  5.2%  mkt  0.5%  bid/ask 0/1  edge +4.6%
+       48-49   model 20.9%  mkt  6.7%  bid/ask 6/7  edge +14.2%
+       50-51   model 37.2%  mkt 29.5%  bid/ask 26/31  edge +7.7%
+       52-53   model 29.2%  mkt 48.2%  bid/ask 36/57  edge -19.0%
+       54-     model  6.9%  mkt 14.5%  bid/ask 13/15  edge -7.6%
+  low  2026-12-04 lead 1: mu 47.8F (raw 47.8, bias +0.0) sd 2.0  models 8  ens 82
+         -44   model  5.1%  mkt  5.0%  bid/ask 2/8  edge +0.1%
+       45-46   model 20.6%  mkt 12.6%  bid/ask 9/16  edge +8.0%
+       47-48   model 37.2%  mkt 40.2%  bid/ask 34/46  edge -3.0%
+       49-50   model 27.6%  mkt 29.6%  bid/ask 25/34  edge -2.0%
+       51-52   model  8.4%  mkt 11.1%  bid/ask 8/14  edge -2.7%
+       53-     model  1.1%  mkt  1.5%  bid/ask 1/2  edge -0.4%
+
+== OKC Oklahoma City (Will Rogers)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 67.9F (raw 66.9, bias +1.0) sd 2.5  models 8  ens 82  obs max so far 60
+         -65   model 16.9%  mkt 85.4%  bid/ask 86/90  edge -68.5%
+       66-67   model 26.4%  mkt  9.2%  bid/ask 9/10  edge +17.2%
+       68-69   model 29.9%  mkt  2.4%  bid/ask 2/3  edge +27.5%
+       70-71   model 18.8%  mkt  1.9%  bid/ask 1/3  edge +16.9%
+       72-73   model  6.5%  mkt  0.5%  bid/ask 0/1  edge +6.1%
+       74-     model  1.4%  mkt  0.5%  bid/ask 0/1  edge +0.9%
+  high 2026-12-04 lead 1: mu 64.6F (raw 63.0, bias +1.5) sd 2.3  models 8  ens 82
+         -60   model  4.0%  mkt  2.9%  bid/ask 2/4  edge +1.1%
+       61-62   model 14.7%  mkt  8.8%  bid/ask 7/11  edge +5.9%
+       63-64   model 30.1%  mkt 39.0%  bid/ask 37/43  edge -8.9%
+       65-66   model 30.9%  mkt 44.4%  bid/ask 42/49  edge -13.5%
+       67-68   model 15.8%  mkt  4.4%  bid/ask 3/6  edge +11.4%
+       69-     model  4.5%  mkt  0.5%  bid/ask 0/1  edge +4.1%
+  low  2026-12-03 lead 0: mu 55.7F (raw 55.3, bias +0.4) sd 1.6  models 7  ens 82  obs min so far 56
+         -48   model  0.0%  mkt  0.6%  bid/ask 0/1  edge -0.6%
+       49-50   model  0.1%  mkt  7.9%  bid/ask 3/11  edge -7.8%
+       51-52   model  3.1%  mkt 39.0%  bid/ask 20/49  edge -35.9%
+       53-54   model 29.4%  mkt 37.9%  bid/ask 22/45  edge -8.4%
+       55-56   model 67.4%  mkt 14.1%  bid/ask 9/16  edge +53.3%
+       57-     model  0.0%  mkt  0.6%  bid/ask 0/1  edge -0.6%
+  low  2026-12-04 lead 1: mu 45.5F (raw 45.5, bias +0.0) sd 2.5  models 8  ens 82
+         -38   model  0.2%  mkt  1.4%  bid/ask 1/2  edge -1.2%
+       39-40   model  1.9%  mkt 12.1%  bid/ask 7/18  edge -10.2%
+       41-42   model  8.9%  mkt 32.4%  bid/ask 24/43  edge -23.5%
+       43-44   model 22.7%  mkt 36.2%  bid/ask 31/44  edge -13.5%
+       45-46   model 31.3%  mkt 16.4%  bid/ask 9/25  edge +14.9%
+       47-     model 35.0%  mkt  1.4%  bid/ask 1/2  edge +33.5%
+
+== HOU Houston (Hobby)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 80.7F (raw 79.5, bias +1.2) sd 3.2  models 8  ens 82  obs max so far 80
+         -75   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       76-77   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       78-79   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       80-81   model 38.2%  mkt 56.7%  bid/ask 57/58  edge -18.5%
+       82-83   model 32.7%  mkt 38.4%  bid/ask 36/42  edge -5.7%
+       84-     model 29.1%  mkt  3.4%  bid/ask 3/4  edge +25.7%
+  high 2026-12-04 lead 1: mu 82.9F (raw 81.4, bias +1.6) sd 3.2  models 8  ens 82
+         -78   model  8.4%  mkt  1.5%  bid/ask 1/2  edge +6.9%
+       79-80   model 14.0%  mkt  4.6%  bid/ask 4/5  edge +9.4%
+       81-82   model 22.1%  mkt 23.7%  bid/ask 20/26  edge -1.7%
+       83-84   model 24.0%  mkt 47.9%  bid/ask 46/47  edge -24.0%
+       85-86   model 18.0%  mkt 21.6%  bid/ask 18/24  edge -3.7%
+       87-     model 13.6%  mkt  0.5%  bid/ask 0/1  edge +13.1%
+  low  2026-12-03 lead 0: mu 66.9F (raw 66.3, bias +0.6) sd 1.3  models 7  ens 82  obs min so far 67
+         -61   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       62-63   model  0.7%  mkt  0.5%  bid/ask 0/1  edge +0.2%
+       64-65   model 20.2%  mkt  2.9%  bid/ask 2/4  edge +17.3%
+       66-67   model 79.1%  mkt 95.1%  bid/ask 97/99  edge -16.0%
+       68-69   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       70-     model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+  low  2026-12-04 lead 1: mu 69.2F (raw 69.2, bias +0.0) sd 1.8  models 8  ens 82
+         -63   model  0.1%  mkt  1.0%  bid/ask 0/2  edge -0.9%
+       64-65   model  1.9%  mkt  6.5%  bid/ask 2/11  edge -4.6%
+       66-67   model 15.4%  mkt 17.6%  bid/ask 11/24  edge -2.2%
+       68-69   model 39.5%  mkt 22.6%  bid/ask 13/32  edge +16.8%
+       70-71   model 33.2%  mkt 28.6%  bid/ask 25/32  edge +4.5%
+       72-     model 10.0%  mkt 23.6%  bid/ask 6/41  edge -13.7%
+
+== SAT San Antonio (SAT)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 80.7F (raw 79.5, bias +1.2) sd 2.0  models 8  ens 82  obs max so far 76
+         -77   model  4.9%  mkt  0.5%  bid/ask 0/1  edge +4.4%
+       78-79   model 22.3%  mkt 18.1%  bid/ask 14/21  edge +4.1%
+       80-81   model 38.8%  mkt 62.2%  bid/ask 58/62  edge -23.3%
+       82-83   model 26.3%  mkt 18.1%  bid/ask 13/22  edge +8.2%
+       84-85   model  6.9%  mkt  0.5%  bid/ask 0/1  edge +6.4%
+       86-     model  0.7%  mkt  0.5%  bid/ask 0/1  edge +0.2%
+  high 2026-12-04 lead 1: mu 82.6F (raw 81.1, bias +1.5) sd 2.1  models 8  ens 82
+         -79   model  6.9%  mkt  5.4%  bid/ask 5/6  edge +1.4%
+       80-81   model 23.0%  mkt 28.7%  bid/ask 26/32  edge -5.7%
+       82-83   model 36.8%  mkt 54.5%  bid/ask 50/60  edge -17.7%
+       84-85   model 25.1%  mkt  8.4%  bid/ask 5/12  edge +16.7%
+       86-87   model  7.3%  mkt  2.5%  bid/ask 2/3  edge +4.8%
+       88-     model  0.9%  mkt  0.5%  bid/ask 0/1  edge +0.4%
+  low  2026-12-03 lead 0: mu 63.1F (raw 61.9, bias +1.2) sd 2.4  models 7  ens 82  obs min so far 67
+         -56   model  0.3%  mkt  1.6%  bid/ask 1/2  edge -1.3%
+       57-58   model  2.5%  mkt 11.5%  bid/ask 6/16  edge -9.0%
+       59-60   model 11.5%  mkt 25.7%  bid/ask 19/30  edge -14.1%
+       61-62   model 27.4%  mkt 37.7%  bid/ask 33/39  edge -10.3%
+       63-64   model 33.2%  mkt 16.8%  bid/ask 13/19  edge +16.5%
+       65-     model 25.1%  mkt  6.8%  bid/ask 4/9  edge +18.3%
+  low  2026-12-04 lead 1: mu 57.1F (raw 57.1, bias +0.0) sd 3.7  models 8  ens 82
+         -50   model  3.9%  mkt  1.0%  bid/ask 0/2  edge +2.9%
+       51-52   model  7.1%  mkt 11.9%  bid/ask 7/18  edge -4.8%
+       53-54   model 13.5%  mkt 26.2%  bid/ask 19/36  edge -12.7%
+       55-56   model 19.4%  mkt 32.4%  bid/ask 29/39  edge -13.0%
+       57-58   model 21.0%  mkt 21.0%  bid/ask 15/29  edge +0.1%
+       59-     model 35.1%  mkt  7.6%  bid/ask 3/13  edge +27.5%
+
+== SEA Seattle (Sea-Tac)  (local day 2026-12-03)
+  high 2026-12-03 lead 0: mu 48.0F (raw 46.8, bias +1.2) sd 1.6  models 8  ens 82  obs max so far 44
+         -43   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       44-45   model  5.3%  mkt  5.4%  bid/ask 5/6  edge -0.1%
+       46-47   model 32.0%  mkt 62.3%  bid/ask 62/65  edge -30.3%
+       48-49   model 45.8%  mkt 29.9%  bid/ask 30/31  edge +15.9%
+       50-51   model 15.7%  mkt  1.5%  bid/ask 1/2  edge +14.2%
+       52-     model  1.3%  mkt  0.5%  bid/ask 0/1  edge +0.8%
+  high 2026-12-04 lead 1: mu 49.8F (raw 48.2, bias +1.6) sd 1.8  models 8  ens 82
+         -45   model  0.8%  mkt  2.5%  bid/ask 2/3  edge -1.7%
+       46-47   model  9.2%  mkt 17.4%  bid/ask 17/18  edge -8.3%
+       48-49   model 33.2%  mkt 61.2%  bid/ask 58/65  edge -28.0%
+       50-51   model 39.4%  mkt 16.9%  bid/ask 14/20  edge +22.5%
+       52-53   model 15.3%  mkt  1.5%  bid/ask 1/2  edge +13.8%
+       54-     model  2.0%  mkt  0.5%  bid/ask 0/1  edge +1.5%
+  low  2026-12-03 lead 0: mu 42.9F (raw 41.8, bias +1.1) sd 1.3  models 7  ens 82  obs min so far 44
+         -34   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       35-36   model  0.0%  mkt  0.5%  bid/ask 0/1  edge -0.5%
+       37-38   model  0.0%  mkt  1.5%  bid/ask 1/2  edge -1.5%
+       39-40   model  3.4%  mkt  4.0%  bid/ask 2/6  edge -0.6%
+       41-42   model 38.2%  mkt 39.5%  bid/ask 23/56  edge -1.3%
+       43-     model 58.3%  mkt 54.0%  bid/ask 38/70  edge +4.3%
+  low  2026-12-04 lead 1: mu 41.8F (raw 41.8, bias +0.0) sd 1.8  models 8  ens 82
+         -35   model  0.0%  mkt  0.9%  bid/ask 0/2  edge -0.9%
+       36-37   model  0.9%  mkt  1.9%  bid/ask 1/3  edge -1.0%
+       38-39   model  9.6%  mkt  5.6%  bid/ask 3/9  edge +4.0%
+       40-41   model 33.8%  mkt 20.5%  bid/ask 16/28  edge +13.3%
+       42-43   model 39.0%  mkt 42.3%  bid/ask 38/53  edge -3.3%
+       44-     model 16.7%  mkt 28.8%  bid/ask 25/37  edge -12.2%
+
+######## score
+Wrote /home/runner/work/dewpoint/dewpoint/reports/scorecard.md
+Wrote site feed to /home/runner/work/dewpoint/dewpoint/site
+Wrote members feed to /home/runner/work/dewpoint/dewpoint/site/_members (4 archived days)
+
+######## grid settle
+grid: 7 operating days settled
+
+######## grid run
+grid 2026-12-04: ERCOT peak 57,100 MW at HE16; mu 57,100, sigma 1,333; 0 strikes
+
+######## grid score
+# Grid desk scorecard: ERCOT daily peak (research, not public)
+
+Operating days scored: 0; strikes: 0.
+
+
