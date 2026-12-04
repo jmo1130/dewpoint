@@ -124,3 +124,44 @@ td.neg { color: var(--red); }
 .auth-card form { display: flex; flex-direction: column; gap: 16px; }
 .brand .m-tag { font: 700 11px var(--mono); letter-spacing: .08em; color: var(--green-dk); }
 @media (max-width: 560px) { .strip .v { font-size: 16px; } .m-title h1 { font-size: 26px; } }
+
+/* Desk: brief, positions, charts */
+.m-segs { display: flex; gap: 10px; flex-wrap: wrap; }
+.brief { border: 1px solid var(--isotherm); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; background: var(--mist); }
+.brief h2, .positions h2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.brief ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.brief li { display: grid; grid-template-columns: 170px 1fr; gap: 12px; font-size: 14.5px; }
+.brief li span { font-weight: 700; color: var(--ink); }
+.brief li p { margin: 0; color: var(--body-2); }
+@media (max-width: 640px) { .brief li { grid-template-columns: 1fr; gap: 2px; } }
+.positions { border: 1px solid var(--isotherm); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; }
+.pos-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.vizs { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 12px; }
+.viz { margin: 0; border: 1px solid #E8F1F4; border-radius: 8px; padding: 6px 6px 2px; }
+.viz svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
+.viz figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); padding: 0 4px 4px; }
+.viz figcaption span { display: inline-flex; align-items: center; gap: 5px; }
+.viz i { display: inline-block; }
+.viz i.sw { width: 10px; height: 10px; border-radius: 2px; }
+.viz i.ln { width: 14px; height: 2px; }
+.viz i.ln.dash { background: none; border-top: 2px dashed #2B3B42; height: 0; }
+.viz i.dot { width: 8px; height: 8px; border-radius: 50%; background: #0F1E24; }
+.viz i.tick { width: 1px; height: 9px; background: #9CB4BC; }
+.viz i.dia { width: 8px; height: 8px; background: #2F6FB0; transform: rotate(45deg); }
+.viz i.tri { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid #C77700; }
+.card th.lv, .card td.lv { background: #F4F8FA; }
+.card tr.out td { color: #9CB4BC; text-decoration: line-through; }
+.card td.trk { padding-left: 0; }
+.card td.trk button, .positions button.link { background: none; border: 0; color: var(--green); font: 700 15px var(--mono); cursor: pointer; padding: 2px 6px; }
+.positions button.link { font: 600 13px var(--sans); }
+.trk-form { padding: 10px 16px; border-top: 1px solid var(--isotherm); background: #F7FBFC; }
+.trk-form form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 13.5px; }
+.trk-form input, .trk-form select { min-height: 36px; border: 1px solid #9CB4BC; border-radius: 6px; padding: 0 8px; font: 14px var(--sans); width: 84px; }
+.trk-form .btn { min-height: 36px; padding: 0 14px; }
+.trk-form button.link { background: none; border: 0; color: var(--muted); cursor: pointer; font: 13px var(--sans); }
+.trk-form .note { flex-basis: 100%; }
+/* Scorecard charts */
+.sc-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-bottom: 28px; }
+.sc-charts svg { width: 100%; height: auto; display: block; }
+
+[data-cards].cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); }

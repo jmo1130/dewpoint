@@ -67,6 +67,9 @@ How it's built:
 - **Sessions** are a signed, HttpOnly, Secure cookie that lasts 30 days. Membership is re-checked with Stripe at least every 6 hours, so a cancelled subscription loses access within a few hours of ending.
 - **Member data** (`_members/`) is bundled into the `api/members.js` function (`vercel.json` → `functions.includeFiles`), and `vercel.json` redirects any direct request for `/_members/...`. `.vercelignore` only hides the top-level public feed files, so `_members/` is still deployed to the function.
 - **Billing** (card, invoices, cancel) is Stripe's hosted customer portal, opened from Account → Manage billing.
+- **Live panels** on the same-day board come from `api/members?f=live`, which reads public Kalshi market data and api.weather.gov observations server-side (no keys), caches each city for 60 seconds, and re-prices our snapshot forecast for the temperature already observed. The re-pricing stays in `api/_lib/live.js` so it isn't shipped in public JavaScript.
+- **Tracked positions** are stored in the member's own browser (localStorage); nothing about them reaches the server.
+- Local preview with fake live data: add `DEWPOINT_LIVE_MOCK=1` to the `tools/members-dev.js` command.
 
 ### Turning it on (Vercel → dewpoint-site → Settings → Environment Variables)
 

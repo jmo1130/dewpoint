@@ -9,6 +9,7 @@ const fs = require("fs");
 const path = require("path");
 if (process.env.DEWPOINT_DEV !== "1") { console.error("Set DEWPOINT_DEV=1"); process.exit(1); }
 const ROOT = path.join(__dirname, "..", "site");
+if (process.env.DEWPOINT_LIVE_MOCK === "1") require("./live-mock")(); // fake Kalshi + NWS for the live panels
 process.chdir(ROOT);
 const handlers = { "/api/auth": require(path.join(ROOT, "api/auth.js")), "/api/members": require(path.join(ROOT, "api/members.js")) };
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".txt": "text/plain", ".xml": "application/xml" };

@@ -62,9 +62,16 @@
 <div data-content hidden>
 <div class="m-title">
 <div><h1 data-desk-title>Today’s desk</h1><p data-desk-sub></p></div>
-<div class="seg" role="group" aria-label="Which day" data-day-seg></div>
+<div class="m-segs"><div class="seg" role="group" aria-label="Highs or lows" data-kind-seg hidden></div>
+<div class="seg" role="group" aria-label="Which day" data-day-seg></div></div>
 </div>
 <div class="strip" data-desk-strip></div>
+<section class="brief" aria-labelledby="brief-h"><h2 id="brief-h">Desk brief</h2><ul data-brief></ul><p class="note">Written from the board’s own numbers each time it loads. Research, not a recommendation to trade.</p></section>
+<section class="positions" data-positions hidden aria-labelledby="pos-h">
+<div class="pos-head"><h2 id="pos-h">Your tracked positions</h2><span>Marked to market: <strong class="mono" data-pos-total></strong></span></div>
+<div class="tscroll"><table class="data"><thead><tr><th>City</th><th>Day</th><th>Bracket</th><th>Side</th><th class="r">Size</th><th class="r">Mark</th><th class="r">P&amp;L</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="note">Kept in this browser only, from the + on any bracket. Marks use live mids on the same-day board and the snapshot otherwise. Dewpoint never sees or places trades.</p>
+</section>
 <div class="toolbar">
 <div class="seg" role="group" aria-label="Filter" data-filter>
 <button type="button" aria-pressed="true" data-v="all">All cities</button>
@@ -72,12 +79,12 @@
 <button type="button" aria-pressed="false" data-v="agree">Model agrees</button>
 </div>
 <label class="sr-only" for="sort">Sort</label>
-<select id="sort" data-sort><option value="edge">Biggest gap first</option><option value="city">City A–Z</option><option value="vol">Most traded</option></select>
+<select id="sort" data-sort><option value="edge">Biggest gap first</option><option value="city">City A–Z</option><option value="vol">Most traded</option><option value="spread">Hardest call first</option></select>
 <label class="sr-only" for="q">Find a city</label>
 <input id="q" class="grow" type="search" placeholder="Find a city or station" data-q>
 </div>
 <div class="cards" data-cards></div>
-<p class="note" style="margin-top:18px">Market = mid of the Kalshi yes bid and ask at the snapshot time. Fair = Dewpoint’s probability for the bracket. Gap = fair minus market, in points. Research, not trading advice.</p>
+<p class="note" style="margin-top:18px">Market = mid of the Kalshi yes bid and ask at the snapshot time. Fair = Dewpoint’s probability for the bracket. Gap = fair minus market, in points. On the same-day board, Now and Live fair update through the day: live fair is our snapshot forecast re-priced for the temperature already observed at the settlement station, and brackets the observations have already ruled out are struck through. Forecast paths are ensemble members’ hourly temperatures, centred on our forecast. Research, not trading advice.</p>
 </div>
 </div>
 </main>
