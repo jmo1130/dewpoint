@@ -5,6 +5,9 @@
 //   GET  /api/members?f=archive            list of archived days
 //   GET  /api/members?f=day&d=YYYY-MM-DD   one archived day
 //   GET  /api/members?f=csv                graded history as CSV
+//   GET  /api/members?f=fan                hourly forecast paths per city (latest run)
+//   GET  /api/members?f=live&k=NYC&kind=high  today's prices through the day, observations so far,
+//                                          and our probabilities re-priced for what's been observed
 //   POST /api/members?f=portal             a Stripe customer-portal link (billing, cancel, invoices)
 // The data files live in site/_members/, written by the engine. vercel.json bundles them
 // into this function and redirects any direct request for them, so they are never public.
@@ -12,6 +15,7 @@
 const fs = require("fs");
 const path = require("path");
 const L = require("./_lib/core");
+const { live } = require("./_lib/live");
 
 function dataDir() {
   if (L.DEV && process.env.DEWPOINT_MEMBERS_DATA) return process.env.DEWPOINT_MEMBERS_DATA;
@@ -58,6 +62,13 @@ module.exports = L.wrap(async (req, res) => {
   if (f === "desk") data = readData("desk.json");
   else if (f === "scores") data = readData("scores.json");
   else if (f === "archive") data = readData("archive/index.json");
+  else if (f === "fan") data = readData("fan.json");
+  else if (f === "live") {
+    const k = (q.get("k") || "").toUpperCase(), kind = q.get("kind") === "low" ? "low" : "high";
+    if (!/^[A-Z]{2,4}$/.test(k)) throw new L.HttpError(400, "Bad city.");
+    const desk = readData("desk.json");
+    data = desk && await live(desk, k, kind);
+  }
   else if (f === "day") {
     const d = q.get("d") || "";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new L.HttpError(400, "Bad date.");

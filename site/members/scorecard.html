@@ -70,20 +70,26 @@
 <div data-sc-none hidden><div class="empty"><span class="badge">First grades pending</span><h2>Nothing has settled yet.</h2><p>Each forecast is graded the morning after its climate day ends, once the NWS Daily Climate Report and Kalshi’s settlement are in. This page fills in from the first settled day.</p></div></div>
 <div data-sc-body>
 <div class="kpis" data-kpis style="margin-bottom:28px"></div>
+<div class="sc-charts">
+<div class="panel"><h2>Is it improving?</h2><p class="note">Brier over the trailing 7 days, ours against the market’s. Lower is better; when the green line runs under the red one we were sharper.</p><div class="legend"><span><span style="color:#127A55">━</span> Dewpoint</span><span><span style="color:#C8372D">━</span> Market</span></div><svg viewBox="0 0 540 260" role="img" aria-label="Trailing 7-day Brier" data-sc-trend></svg></div>
+<div class="panel"><h2>How far off</h2><p class="note" data-sc-err-note>Our forecast minus the settled value, in °F. Bars right of zero mean we were too warm, left of zero too cold.</p><svg viewBox="0 0 540 260" role="img" aria-label="Forecast error histogram" data-sc-err></svg></div>
+</div>
+<div class="tblock" style="margin-bottom:28px"><h2>Day by day</h2><div class="tscroll"><table class="data"><thead><tr><th>Date</th><th class="r">Cities</th><th class="r">Our favourite won</th><th class="r">Market’s won</th><th class="r">Brier</th><th class="r">Market</th><th class="r">Avg miss</th><th class="r">Paper P&amp;L</th></tr></thead><tbody data-sc-days></tbody></table></div></div>
 <div class="grid2" style="margin-bottom:28px">
-<div class="tblock"><h2>By city</h2><div class="tscroll"><table class="data"><thead><tr><th>City</th><th class="r">Days</th><th class="r">Brier</th><th class="r">Market</th><th class="r">Skill</th><th class="r">Top-bracket hit</th><th class="r">Paper P&amp;L</th></tr></thead><tbody data-sc-cities></tbody></table></div></div>
+<div class="tblock"><h2>By city</h2><div class="tscroll"><table class="data"><thead><tr><th>City</th><th class="r">Days</th><th class="r">Brier</th><th class="r">Market</th><th class="r">Skill</th><th class="r">Top-bracket hit</th><th class="r">Avg miss</th><th class="r">Paper P&amp;L</th></tr></thead><tbody data-sc-cities></tbody></table></div></div>
 <div class="panel"><h2>Calibration</h2><div class="legend"><span><span style="color:#127A55">●</span> Dewpoint</span><span><span style="color:#C8372D">◆</span> Market</span><span>Diagonal = perfect</span></div><svg viewBox="0 0 540 400" style="width:100%;height:auto" role="img" aria-label="Reliability diagram" data-sc-rel></svg></div>
 </div>
 <div class="tblock" style="margin-bottom:28px">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><h2>Daily log</h2>
 <div class="toolbar" style="padding:0"><label class="sr-only" for="sc-city">City</label><select id="sc-city" data-sc-city><option value="">All cities</option></select><a class="btn btn-line" href="/api/members?f=csv" data-csv>Download CSV</a></div></div>
-<div class="tscroll"><table class="data"><thead><tr><th>Date</th><th>City</th><th class="r">Forecast</th><th class="r">Settled</th><th>Bracket</th><th class="r">Dewpoint</th><th class="r">Market</th><th class="r">Brier</th><th class="r">Mkt Brier</th><th class="r">Paper P&amp;L</th></tr></thead><tbody data-sc-log></tbody></table></div>
+<div class="tscroll"><table class="data"><thead><tr><th>Date</th><th>City</th><th class="r">Forecast</th><th class="r">Settled</th><th>Bracket</th><th class="r">Fav</th><th class="r">Dewpoint</th><th class="r">Market</th><th class="r">Brier</th><th class="r">Mkt Brier</th><th class="r">Paper P&amp;L</th></tr></thead><tbody data-sc-log></tbody></table></div>
 </div>
 </div>
 <div class="rules">
 <div><h3>What gets graded</h3><p>The first snapshot we stored for each city and day, at the 11:00 a.m. ET run. Nothing is edited after the fact, and misses stay up.</p></div>
 <div><h3>Settlement</h3><p>The high Kalshi settled on, from the NWS Daily Climate Report for the contract’s station. We cross-check it against the report itself.</p></div>
 <div><h3>Brier and skill</h3><p>Brier sums squared errors over every bracket (lower is better). Skill = 1 − ours ÷ market’s; above zero means sharper than the market.</p></div>
+<div><h3>Favourite and miss</h3><p>“Our favourite won” counts days the bracket we gave the highest probability settled; the market’s favourite is its highest-priced bracket at the same moment. Avg miss is our forecast minus the settled value: positive means we ran warm.</p></div>
 <div><h3>Paper P&amp;L</h3><p>One contract wherever our fair value beat the quoted ask (or bid, for No) by 5 points or more, net of Kalshi’s fee, in cents. Not a record of real trades.</p></div>
 </div>
 </div>
