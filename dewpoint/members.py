@@ -56,7 +56,7 @@ def _city_block(con, f, settled=None):
         bid, ask = b["yes_bid"] or 0, b["yes_ask"] or 0
         mid = int(round((bid + ask) / 2))
         fair = int(round(b["model_p"] * 100))
-        row = dict(bracket=_label(b["lo"], b["hi"]), ticker=b["ticker"], bid=int(round(bid)),
+        row = dict(bracket=_label(b["lo"], b["hi"]), lo=b["lo"], hi=b["hi"], ticker=b["ticker"], bid=int(round(bid)),
                    ask=int(round(ask)), market=mid, fair=fair, edge=fair - mid, volume=b["volume"])
         if settled is not None:
             row["won"] = _in(settled, b["lo"], b["hi"])
