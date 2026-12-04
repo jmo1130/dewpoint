@@ -129,6 +129,7 @@
     };
     Promise.all([mePromise, api("desk")]).then(function (r) {
       desk = r[1];
+      desk.boards = (desk.boards || []).filter(function (b) { return (b.kind || "high") === "high"; });
       if (!desk.boards || !desk.boards.length) throw Object.assign(new Error(""), { status: 404 });
       state.lead = desk.boards[0].lead;
       var seg = $("[data-day-seg]");

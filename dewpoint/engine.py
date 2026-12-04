@@ -69,6 +69,7 @@ def run(cities=None, leads=(0, 1), dry=False, kinds=KINDS):
     now = dt.datetime.utcnow().replace(microsecond=0)
     run_ts = now.isoformat() + "Z"
     summary = []
+    fan = {}
     for key in cities or CITIES:
         c = CITIES[key]
         today = local_today(c, now)
@@ -96,7 +97,53 @@ def run(cities=None, leads=(0, 1), dry=False, kinds=KINDS):
                                     det[kind], ens[kind], nws[kind], obs if lead == 0 else {}, dry)
                 if row:
                     summary.append(row)
+        try:
+            fan[key] = _fan(key, c, dates, ens, summary)
+        except Exception as e:  # the fan chart is a nice-to-have; never lose the run over it
+            print(f"  [skip] fan: {e!r}")
+    if not dry and fan:
+        _write_fan(fan, run_ts)
     return summary
+
+
+def _fan(key, c, dates, ens, rows):
+    """Hourly ensemble paths for the members-area chart, centred on our forecast for each kind."""
+    import statistics
+    out = {}
+    for d in dates:
+        paths = (ens.get("paths") or {}).get(d) or []
+        if len(paths) < 5:
+            continue
+        start = src.day_window_utc(d, c["lst"])[0]
+        shift = {}
+        for kind, pick in (("high", max), ("low", min)):
+            mine = [r for r in rows if r["city"] == key and r["kind"] == kind
+                    and r["target_date"] == d.isoformat()]
+            if mine:
+                shift[kind] = round(mine[-1]["mu"] - statistics.median(pick(p) for p in paths), 1)
+        step = max(1, len(paths) // 30)
+        out[d.isoformat()] = dict(
+            t0=start.strftime("%Y-%m-%dT%H:%MZ"), n=len(paths), shift=shift,
+            paths=[[round(v, 1) for v in p] for p in paths[::step][:30]],
+            highs=sorted(round(max(p), 1) for p in paths),
+            lows=sorted(round(min(p), 1) for p in paths))
+    return out
+
+
+def _write_fan(fan, run_ts):
+    """site/_members/fan.json: the latest run's hourly paths per city (members only)."""
+    outdir = os.path.join(os.environ.get("DEWPOINT_SITE") or os.path.join(ROOT, "site"), "_members")
+    os.makedirs(outdir, exist_ok=True)
+    path = os.path.join(outdir, "fan.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            old = json.load(fh)
+    except (OSError, ValueError):
+        old = {}
+    cities = old.get("cities", {}) if old.get("runTs", "")[:10] == run_ts[:10] else {}
+    cities.update({k: v for k, v in fan.items() if v})
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(dict(runTs=run_ts, cities=cities), fh, separators=(",", ":"))
 
 
 def _forecast_one(con, key, c, kind, series, lead, d, run_ts, det, ens, nws, obs, dry):
@@ -258,7 +305,8 @@ def score(write=True, edge_min=0.05):
                         win_bin_k=[(b["market_p"], o) for b, o in zip(brs, outcome)],
                         date=f["target_date"], city=f["city"], kind=f["kind"], lead=f["lead"],
                         mu=f["mu"], sigma=f["sigma"], actual=hi, p_model=brs[win]["model_p"],
-                        p_market=brs[win]["market_p"], brier_model=bm, brier_market=bk, pnl=pnl))
+                        p_market=brs[win]["market_p"], brier_model=bm, brier_market=bk, pnl=pnl,
+                        top_m=top_m == win, top_k=top_k == win, trades=trades))
     if write:
         write_report(per, calib, log)
         export_site()

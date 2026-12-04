@@ -88,9 +88,11 @@ def openmeteo_deterministic(city, dates):
 
 
 def openmeteo_ensemble(city, dates):
-    """Returns {"high": {date: [member_max_F, ...]}, "low": {date: [member_min_F, ...]}},
-    pooled across ensemble models."""
-    out = {"high": {d: [] for d in dates}, "low": {d: [] for d in dates}}
+    """Returns {"high": {date: [member_max_F, ...]}, "low": {date: [member_min_F, ...]},
+    "paths": {date: [[24 hourly F], ...]}}, pooled across ensemble models. "paths" holds each
+    member's hourly temperatures over the climate day (for the members-area fan chart)."""
+    out = {"high": {d: [] for d in dates}, "low": {d: [] for d in dates},
+           "paths": {d: [] for d in dates}}
     for m in ENSEMBLE_MODELS:
         try:
             j = get_json("https://ensemble-api.open-meteo.com/v1/ensemble", dict(
@@ -110,7 +112,22 @@ def openmeteo_ensemble(city, dates):
                 if v is not None:
                     out["high"][d].append(v[0])
                     out["low"][d].append(v[1])
+                    path = _hourly_path(h["time"], series, s)
+                    if path:
+                        out["paths"][d].append(path)
     return out
+
+
+def _hourly_path(times, values, start):
+    """The 24 hourly values from `start`, or None if any hour is missing."""
+    idx = {t: v for t, v in zip(times, values)}
+    path = []
+    for i in range(24):
+        v = idx.get((start + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M"))
+        if v is None:
+            return None
+        path.append(v)
+    return path
 
 
 # ---------- NWS ----------

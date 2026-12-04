@@ -3,7 +3,9 @@
 Writes site/_members/, which the public site never serves: Vercel only reads it
 from inside the members API functions (site/api/members/), after a sign-in check.
 
-  desk.json                 latest run, every city, today (lead 0) and tomorrow (lead 1)
+  desk.json                 latest run, every city, today (lead 0) and tomorrow (lead 1),
+                            daily highs and daily lows
+  fan.json                  hourly forecast paths per city (written by engine.run, not here)
   scores.json               detailed scorecard: per lead, per city, full graded log
   archive/index.json        list of archived days
   archive/YYYY-MM-DD.json   the published (first, lead-1) snapshot for that day, with its settle
@@ -61,10 +63,21 @@ def _city_block(con, f, settled=None):
         rows.append(row)
     best = max(rows, key=lambda r: abs(r["edge"]))
     c = CITIES[f["city"]]
-    out = dict(key=f["city"], station=c["station"], city=_short(f["city"]), name=c["name"],
-               series=c["series"], lst=c["lst"], targetDate=f["target_date"], nModels=f["n_models"],
+    kind = f["kind"] if "kind" in f.keys() else "high"
+    try:
+        comps = json.loads(f["components"] or "{}")
+    except (TypeError, ValueError):
+        comps = {}
+    nws = comps.pop("nws", None)
+    out = dict(key=f["city"], kind=kind, station=c["station"], city=_short(f["city"]), name=c["name"],
+               series=c["series"] if kind == "high" else c.get("low_series"), lst=c["lst"],
+               targetDate=f["target_date"], nModels=f["n_models"],
                mu=round(f["mu"], 1), sigma=round(f["sigma"], 1), ourHigh=f"{round(f['mu'])}°",
                obsMaxSoFar=f["obs_max_so_far"], bestBracket=best["bracket"], bestEdge=best["edge"],
+               # Spread of the individual forecasts, unnamed on purpose (see disclosure rule),
+               # and the official NWS point forecast as a public benchmark.
+               sources=sorted(round(v, 1) for v in comps.values()),
+               nws=round(nws) if nws is not None else None,
                brackets=rows)
     if settled is not None:
         out["settled"] = settled
@@ -75,17 +88,19 @@ def _desk(con):
     last = con.execute("SELECT MAX(run_ts) r FROM forecasts WHERE kind='high'").fetchone()["r"]
     boards = []
     if last:
-        for lead in (1, 0):
-            cities, for_date = [], None
-            for f in con.execute("SELECT * FROM forecasts WHERE run_ts=? AND lead=? AND kind='high' "
-                                 "ORDER BY city", (last, lead)):
-                blk = _city_block(con, f)
-                if blk:
-                    for_date = f["target_date"]
-                    cities.append(blk)
-            if cities:
-                boards.append(dict(lead=lead, label=LEAD_LABEL.get(lead, f"Lead {lead}"),
-                                   forDate=for_date, forDateLabel=_date_label(for_date), cities=cities))
+        for kind in ("high", "low"):
+            for lead in (1, 0):
+                cities, for_date = [], None
+                for f in con.execute("SELECT * FROM forecasts WHERE run_ts=? AND lead=? AND kind=? "
+                                     "ORDER BY city", (last, lead, kind)):
+                    blk = _city_block(con, f)
+                    if blk:
+                        for_date = f["target_date"]
+                        cities.append(blk)
+                if cities:
+                    boards.append(dict(kind=kind, lead=lead, label=LEAD_LABEL.get(lead, f"Lead {lead}"),
+                                       forDate=for_date, forDateLabel=_date_label(for_date),
+                                       cities=cities))
     return dict(updated=dt.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
                 runTs=last, quotedAt=_et(last) if last else None, boards=boards)
 
@@ -126,7 +141,8 @@ def _scores(per, log):
                  sigma=round(r["sigma"], 1), high=r["high"], bracket=r["win_label"],
                  pModel=round(r["p_model"], 3), pMarket=round(r["p_market"], 3),
                  brier=round(r["brier_model"], 3), marketBrier=round(r["brier_market"], 3),
-                 paperPnl=round(r["pnl"], 1)) for r in log]
+                 paperPnl=round(r["pnl"], 1), ourTop=bool(r.get("top_m")), mktTop=bool(r.get("top_k")),
+                 trades=r.get("trades", 0)) for r in log]
     dates = sorted({r["date"] for r in log})
     return dict(updated=dt.date.today().isoformat(), from_=dates[0] if dates else None,
                 to=dates[-1] if dates else None, all=agg(per["ALL"]) if per.get("ALL", {}).get("n") else None,
