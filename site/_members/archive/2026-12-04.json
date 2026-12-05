@@ -27,7 +27,8 @@
      "market": 53,
      "fair": 10,
      "edge": -43,
-     "volume": 60
+     "volume": 60,
+     "won": true
     },
     {
      "bracket": "68–69°",
@@ -37,7 +38,8 @@
      "market": 26,
      "fair": 17,
      "edge": -9,
-     "volume": 56
+     "volume": 56,
+     "won": false
     },
     {
      "bracket": "70–71°",
@@ -47,7 +49,8 @@
      "market": 16,
      "fair": 25,
      "edge": 9,
-     "volume": 117
+     "volume": 117,
+     "won": false
     },
     {
      "bracket": "72–73°",
@@ -57,7 +60,8 @@
      "market": 4,
      "fair": 24,
      "edge": 20,
-     "volume": 1
+     "volume": 1,
+     "won": false
     },
     {
      "bracket": "74–75°",
@@ -67,7 +71,8 @@
      "market": 2,
      "fair": 16,
      "edge": 14,
-     "volume": 27
+     "volume": 27,
+     "won": false
     },
     {
      "bracket": "≥76°",
@@ -77,9 +82,11 @@
      "market": 0,
      "fair": 9,
      "edge": 9,
-     "volume": 0
+     "volume": 0,
+     "won": false
     }
-   ]
+   ],
+   "settled": 66
   },
   {
    "key": "AUS",
@@ -105,7 +112,8 @@
      "market": 2,
      "fair": 6,
      "edge": 4,
-     "volume": 115
+     "volume": 115,
+     "won": false
     },
     {
      "bracket": "80–81°",
@@ -115,7 +123,8 @@
      "market": 8,
      "fair": 20,
      "edge": 12,
-     "volume": 227
+     "volume": 227,
+     "won": false
     },
     {
      "bracket": "82–83°",
@@ -125,7 +134,8 @@
      "market": 56,
      "fair": 34,
      "edge": -22,
-     "volume": 337
+     "volume": 337,
+     "won": true
     },
     {
      "bracket": "84–85°",
@@ -135,7 +145,8 @@
      "market": 31,
      "fair": 27,
      "edge": -4,
-     "volume": 135
+     "volume": 135,
+     "won": false
     },
     {
      "bracket": "86–87°",
@@ -145,7 +156,8 @@
      "market": 2,
      "fair": 10,
      "edge": 8,
-     "volume": 209
+     "volume": 209,
+     "won": false
     },
     {
      "bracket": "≥88°",
@@ -155,9 +167,11 @@
      "market": 0,
      "fair": 2,
      "edge": 2,
-     "volume": 64
+     "volume": 64,
+     "won": false
     }
-   ]
+   ],
+   "settled": 83
   },
   {
    "key": "BOS",
@@ -183,7 +197,8 @@
      "market": 2,
      "fair": 14,
      "edge": 12,
-     "volume": 0
+     "volume": 0,
+     "won": false
     },
     {
      "bracket": "50–51°",
@@ -193,7 +208,8 @@
      "market": 8,
      "fair": 30,
      "edge": 22,
-     "volume": 40
+     "volume": 40,
+     "won": false
     },
     {
      "bracket": "52–53°",
@@ -203,7 +219,8 @@
      "market": 42,
      "fair": 34,
      "edge": -8,
-     "volume": 92
+     "volume": 92,
+     "won": false
     },
     {
      "bracket": "54–55°",
@@ -213,7 +230,8 @@
      "market": 44,
      "fair": 18,
      "edge": -26,
-     "volume": 381
+     "volume": 381,
+     "won": true
     },
     {
      "bracket": "56–57°",
@@ -223,7 +241,8 @@
      "market": 3,
      "fair": 4,
      "edge": 1,
-     "volume": 71
+     "volume": 71,
+     "won": false
     },
     {
      "bracket": "≥58°",
@@ -233,9 +252,11 @@
      "market": 0,
      "fair": 0,
      "edge": 0,
-     "volume": 0
+     "volume": 0,
+     "won": false
     }
-   ]
+   ],
+   "settled": 54
   },
   {
    "key": "CHI",
@@ -261,7 +282,8 @@
      "market": 28,
      "fair": 22,
      "edge": -6,
-     "volume": 79
+     "volume": 79,
+     "won": true
     },
     {
      "bracket": "58–59°",
@@ -271,7 +293,8 @@
      "market": 52,
      "fair": 22,
      "edge": -30,
-     "volume": 251
+     "volume": 251,
+     "won": false
     },
     {
      "bracket": "60–61°",
@@ -281,7 +304,8 @@
      "market": 14,
      "fair": 25,
      "edge": 11,
-     "volume": 59
+     "volume": 59,
+     "won": false
     },
     {
      "bracket": "62–63°",
@@ -291,7 +315,8 @@
      "market": 2,
      "fair": 18,
      "edge": 16,
-     "volume": 0
+     "volume": 0,
+     "won": false
     },
     {
      "bracket": "64–65°",
@@ -301,7 +326,8 @@
      "market": 0,
      "fair": 9,
      "edge": 9,
-     "volume": 112
+     "volume": 112,
+     "won": false
     },
     {
      "bracket": "≥66°",
@@ -311,9 +337,11 @@
      "market": 0,
      "fair": 4,
      "edge": 4,
-     "volume": 89
+     "volume": 89,
+     "won": false
     }
-   ]
+   ],
+   "settled": 57
   },
   {
    "key": "DC",
@@ -339,7 +367,8 @@
      "market": 2,
      "fair": 3,
      "edge": 1,
-     "volume": 90
+     "volume": 90,
+     "won": false
     },
     {
      "bracket": "58–59°",
@@ -349,7 +378,8 @@
      "market": 11,
      "fair": 14,
      "edge": 3,
-     "volume": 18
+     "volume": 18,
+     "won": false
     },
     {
      "bracket": "60–61°",
@@ -359,7 +389,8 @@
      "market": 32,
      "fair": 30,
      "edge": -2,
-     "volume": 5
+     "volume": 5,
+     "won": true
     },
     {
      "bracket": "62–63°",
@@ -369,7 +400,8 @@
      "market": 38,
      "fair": 32,
      "edge": -6,
-     "volume": 22
+     "volume": 22,
+     "won": false
     },
     {
      "bracket": "64–65°",
@@ -379,7 +411,8 @@
      "market": 13,
      "fair": 16,
      "edge": 3,
-     "volume": 118
+     "volume": 118,
+     "won": false
     },
     {
      "bracket": "≥66°",
@@ -389,9 +422,11 @@
      "market": 2,
      "fair": 4,
      "edge": 2,
-     "volume": 11
+     "volume": 11,
+     "won": false
     }
-   ]
+   ],
+   "settled": 61
   },
   {
    "key": "DEN",
@@ -417,7 +452,8 @@
      "market": 2,
      "fair": 2,
      "edge": 0,
-     "volume": 345
+     "volume": 345,
+     "won": false
     },
     {
      "bracket": "44–45°",
@@ -427,7 +463,8 @@
      "market": 4,
      "fair": 6,
      "edge": 2,
-     "volume": 148
+     "volume": 148,
+     "won": false
     },
     {
      "bracket": "46–47°",
@@ -437,7 +474,8 @@
      "market": 10,
      "fair": 13,
      "edge": 3,
-     "volume": 372
+     "volume": 372,
+     "won": false
     },
     {
      "bracket": "48–49°",
@@ -447,7 +485,8 @@
      "market": 14,
      "fair": 22,
      "edge": 8,
-     "volume": 107
+     "volume": 107,
+     "won": true
     },
     {
      "bracket": "50–51°",
@@ -457,7 +496,8 @@
      "market": 25,
      "fair": 24,
      "edge": -1,
-     "volume": 170
+     "volume": 170,
+     "won": false
     },
     {
      "bracket": "≥52°",
@@ -467,9 +507,11 @@
      "market": 50,
      "fair": 33,
      "edge": -17,
-     "volume": 267
+     "volume": 267,
+     "won": false
     }
-   ]
+   ],
+   "settled": 49
   },
   {
    "key": "DFW",
@@ -495,7 +537,8 @@
      "market": 6,
      "fair": 29,
      "edge": 23,
-     "volume": 12
+     "volume": 12,
+     "won": false
     },
     {
      "bracket": "74–75°",
@@ -505,7 +548,8 @@
      "market": 36,
      "fair": 29,
      "edge": -7,
-     "volume": 41
+     "volume": 41,
+     "won": true
     },
     {
      "bracket": "76–77°",
@@ -515,7 +559,8 @@
      "market": 51,
      "fair": 25,
      "edge": -26,
-     "volume": 120
+     "volume": 120,
+     "won": false
     },
     {
      "bracket": "78–79°",
@@ -525,7 +570,8 @@
      "market": 10,
      "fair": 13,
      "edge": 3,
-     "volume": 2
+     "volume": 2,
+     "won": false
     },
     {
      "bracket": "80–81°",
@@ -535,7 +581,8 @@
      "market": 2,
      "fair": 4,
      "edge": 2,
-     "volume": 0
+     "volume": 0,
+     "won": false
     },
     {
      "bracket": "≥82°",
@@ -545,9 +592,11 @@
      "market": 0,
      "fair": 1,
      "edge": 1,
-     "volume": 0
+     "volume": 0,
+     "won": false
     }
-   ]
+   ],
+   "settled": 75
   },
   {
    "key": "HOU",
@@ -573,7 +622,8 @@
      "market": 2,
      "fair": 8,
      "edge": 6,
-     "volume": 3
+     "volume": 3,
+     "won": false
     },
     {
      "bracket": "79–80°",
@@ -583,7 +633,8 @@
      "market": 4,
      "fair": 14,
      "edge": 10,
-     "volume": 144
+     "volume": 144,
+     "won": false
     },
     {
      "bracket": "81–82°",
@@ -593,7 +644,8 @@
      "market": 23,
      "fair": 22,
      "edge": -1,
-     "volume": 10
+     "volume": 10,
+     "won": false
     },
     {
      "bracket": "83–84°",
@@ -603,7 +655,8 @@
      "market": 46,
      "fair": 24,
      "edge": -22,
-     "volume": 98
+     "volume": 98,
+     "won": false
     },
     {
      "bracket": "85–86°",
@@ -613,7 +666,8 @@
      "market": 21,
      "fair": 18,
      "edge": -3,
-     "volume": 16
+     "volume": 16,
+     "won": false
     },
     {
      "bracket": "≥87°",
@@ -623,9 +677,11 @@
      "market": 0,
      "fair": 14,
      "edge": 14,
-     "volume": 566
+     "volume": 566,
+     "won": true
     }
-   ]
+   ],
+   "settled": 88
   },
   {
    "key": "LAS",
@@ -651,7 +707,8 @@
      "market": 2,
      "fair": 2,
      "edge": 0,
-     "volume": 39
+     "volume": 39,
+     "won": false
     },
     {
      "bracket": "56–57°",
@@ -661,7 +718,8 @@
      "market": 16,
      "fair": 17,
      "edge": 1,
-     "volume": 12
+     "volume": 12,
+     "won": false
     },
     {
      "bracket": "58–59°",
@@ -671,7 +729,8 @@
      "market": 76,
      "fair": 40,
      "edge": -36,
-     "volume": 94
+     "volume": 94,
+     "won": true
     },
     {
      "bracket": "60–61°",
@@ -681,7 +740,8 @@
      "market": 8,
      "fair": 32,
      "edge": 24,
-     "volume": 0
+     "volume": 0,
+     "won": false
     },
     {
      "bracket": "62–63°",
@@ -691,7 +751,8 @@
      "market": 2,
      "fair": 8,
      "edge": 6,
-     "volume": 10
+     "volume": 10,
+     "won": false
     },
     {
      "bracket": "≥64°",
@@ -701,9 +762,11 @@
      "market": 0,
      "fair": 1,
      "edge": 1,
-     "volume": 0
+     "volume": 0,
+     "won": false
     }
-   ]
+   ],
+   "settled": 58
   },
   {
    "key": "LAX",
@@ -729,7 +792,8 @@
      "market": 2,
      "fair": 12,
      "edge": 10,
-     "volume": 273
+     "volume": 273,
+     "won": false
     },
     {
      "bracket": "63–64°",
@@ -739,7 +803,8 @@
      "market": 18,
      "fair": 33,
      "edge": 15,
-     "volume": 171
+     "volume": 171,
+     "won": false
     },
     {
      "bracket": "65–66°",
@@ -749,7 +814,8 @@
      "market": 62,
      "fair": 38,
      "edge": -24,
-     "volume": 655
+     "volume": 655,
+     "won": true
     },
     {
      "bracket": "67–68°",
@@ -759,7 +825,8 @@
      "market": 14,
      "fair": 16,
      "edge": 2,
-     "volume": 33
+     "volume": 33,
+     "won": false
     },
     {
      "bracket": "69–70°",
@@ -769,7 +836,8 @@
      "market": 2,
      "fair": 2,
      "edge": 0,
-     "volume": 85
+     "volume": 85,
+     "won": false
     },
     {
      "bracket": "≥71°",
@@ -779,9 +847,11 @@
      "market": 0,
      "fair": 0,
      "edge": 0,
-     "volume": 60
+     "volume": 60,
+     "won": false
     }
-   ]
+   ],
+   "settled": 65
   },
   {
    "key": "MIA",
@@ -807,7 +877,8 @@
      "market": 1,
      "fair": 1,
      "edge": 0,
-     "volume": 62
+     "volume": 62,
+     "won": false
     },
     {
      "bracket": "82–83°",
@@ -817,7 +888,8 @@
      "market": 2,
      "fair": 11,
      "edge": 9,
-     "volume": 32
+     "volume": 32,
+     "won": false
     },
     {
      "bracket": "84–85°",
@@ -827,7 +899,8 @@
      "market": 68,
      "fair": 35,
      "edge": -33,
-     "volume": 574
+     "volume": 574,
+     "won": true
     },
     {
      "bracket": "86–87°",
@@ -837,7 +910,8 @@
      "market": 29,
      "fair": 38,
      "edge": 9,
-     "volume": 332
+     "volume": 332,
+     "won": false
     },
     {
      "bracket": "88–89°",
@@ -847,7 +921,8 @@
      "market": 2,
      "fair": 13,
      "edge": 11,
-     "volume": 93
+     "volume": 93,
+     "won": false
     },
     {
      "bracket": "≥90°",
@@ -857,9 +932,11 @@
      "market": 0,
      "fair": 2,
      "edge": 2,
-     "volume": 60
+     "volume": 60,
+     "won": false
     }
-   ]
+   ],
+   "settled": 85
   },
   {
    "key": "NYC",
@@ -885,7 +962,8 @@
      "market": 6,
      "fair": 11,
      "edge": 5,
-     "volume": 40
+     "volume": 40,
+     "won": false
     },
     {
      "bracket": "56–57°",
@@ -895,7 +973,8 @@
      "market": 20,
      "fair": 31,
      "edge": 11,
-     "volume": 1486
+     "volume": 1486,
+     "won": false
     },
     {
      "bracket": "58–59°",
@@ -905,7 +984,8 @@
      "market": 52,
      "fair": 37,
      "edge": -15,
-     "volume": 142
+     "volume": 142,
+     "won": true
     },
     {
      "bracket": "60–61°",
@@ -915,7 +995,8 @@
      "market": 18,
      "fair": 17,
      "edge": -1,
-     "volume": 1201
+     "volume": 1201,
+     "won": false
     },
     {
      "bracket": "62–63°",
@@ -925,7 +1006,8 @@
      "market": 2,
      "fair": 3,
      "edge": 1,
-     "volume": 93
+     "volume": 93,
+     "won": false
     },
     {
      "bracket": "≥64°",
@@ -935,9 +1017,11 @@
      "market": 0,
      "fair": 0,
      "edge": 0,
-     "volume": 361
+     "volume": 361,
+     "won": false
     }
-   ]
+   ],
+   "settled": 59
   },
   {
    "key": "OKC",
@@ -963,7 +1047,8 @@
      "market": 3,
      "fair": 4,
      "edge": 1,
-     "volume": 0
+     "volume": 0,
+     "won": false
     },
     {
      "bracket": "61–62°",
@@ -973,7 +1058,8 @@
      "market": 9,
      "fair": 15,
      "edge": 6,
-     "volume": 11
+     "volume": 11,
+     "won": false
     },
     {
      "bracket": "63–64°",
@@ -983,7 +1069,8 @@
      "market": 40,
      "fair": 30,
      "edge": -10,
-     "volume": 53
+     "volume": 53,
+     "won": true
     },
     {
      "bracket": "65–66°",
@@ -993,7 +1080,8 @@
      "market": 46,
      "fair": 31,
      "edge": -15,
-     "volume": 99
+     "volume": 99,
+     "won": false
     },
     {
      "bracket": "67–68°",
@@ -1003,7 +1091,8 @@
      "market": 4,
      "fair": 16,
      "edge": 12,
-     "volume": 72
+     "volume": 72,
+     "won": false
     },
     {
      "bracket": "≥69°",
@@ -1013,9 +1102,11 @@
      "market": 0,
      "fair": 5,
      "edge": 5,
-     "volume": 0
+     "volume": 0,
+     "won": false
     }
-   ]
+   ],
+   "settled": 64
   },
   {
    "key": "PHL",
@@ -1041,7 +1132,8 @@
      "market": 2,
      "fair": 8,
      "edge": 6,
-     "volume": 41
+     "volume": 41,
+     "won": false
     },
     {
      "bracket": "58–59°",
@@ -1051,7 +1143,8 @@
      "market": 12,
      "fair": 21,
      "edge": 9,
-     "volume": 53
+     "volume": 53,
+     "won": false
     },
     {
      "bracket": "60–61°",
@@ -1061,7 +1154,8 @@
      "market": 44,
      "fair": 34,
      "edge": -10,
-     "volume": 59
+     "volume": 59,
+     "won": false
     },
     {
      "bracket": "62–63°",
@@ -1071,7 +1165,8 @@
      "market": 38,
      "fair": 26,
      "edge": -12,
-     "volume": 12
+     "volume": 12,
+     "won": true
     },
     {
      "bracket": "64–65°",
@@ -1081,7 +1176,8 @@
      "market": 10,
      "fair": 10,
      "edge": 0,
-     "volume": 178
+     "volume": 178,
+     "won": false
     },
     {
      "bracket": "≥66°",
@@ -1091,9 +1187,11 @@
      "market": 0,
      "fair": 2,
      "edge": 2,
-     "volume": 46
+     "volume": 46,
+     "won": false
     }
-   ]
+   ],
+   "settled": 63
   },
   {
    "key": "PHX",
@@ -1119,7 +1217,8 @@
      "market": 4,
      "fair": 9,
      "edge": 5,
-     "volume": 5
+     "volume": 5,
+     "won": false
     },
     {
      "bracket": "64–65°",
@@ -1129,7 +1228,8 @@
      "market": 16,
      "fair": 20,
      "edge": 4,
-     "volume": 321
+     "volume": 321,
+     "won": false
     },
     {
      "bracket": "66–67°",
@@ -1139,7 +1239,8 @@
      "market": 29,
      "fair": 30,
      "edge": 1,
-     "volume": 14
+     "volume": 14,
+     "won": true
     },
     {
      "bracket": "68–69°",
@@ -1149,7 +1250,8 @@
      "market": 40,
      "fair": 25,
      "edge": -15,
-     "volume": 70
+     "volume": 70,
+     "won": false
     },
     {
      "bracket": "70–71°",
@@ -1159,7 +1261,8 @@
      "market": 12,
      "fair": 12,
      "edge": 0,
-     "volume": 64
+     "volume": 64,
+     "won": false
     },
     {
      "bracket": "≥72°",
@@ -1169,9 +1272,11 @@
      "market": 0,
      "fair": 3,
      "edge": 3,
-     "volume": 0
+     "volume": 0,
+     "won": false
     }
-   ]
+   ],
+   "settled": 67
   },
   {
    "key": "SAT",
@@ -1197,7 +1302,8 @@
      "market": 6,
      "fair": 7,
      "edge": 1,
-     "volume": 19
+     "volume": 19,
+     "won": false
     },
     {
      "bracket": "80–81°",
@@ -1207,7 +1313,8 @@
      "market": 29,
      "fair": 23,
      "edge": -6,
-     "volume": 181
+     "volume": 181,
+     "won": false
     },
     {
      "bracket": "82–83°",
@@ -1217,7 +1324,8 @@
      "market": 55,
      "fair": 37,
      "edge": -18,
-     "volume": 176
+     "volume": 176,
+     "won": true
     },
     {
      "bracket": "84–85°",
@@ -1227,7 +1335,8 @@
      "market": 8,
      "fair": 25,
      "edge": 17,
-     "volume": 0
+     "volume": 0,
+     "won": false
     },
     {
      "bracket": "86–87°",
@@ -1237,7 +1346,8 @@
      "market": 2,
      "fair": 7,
      "edge": 5,
-     "volume": 0
+     "volume": 0,
+     "won": false
     },
     {
      "bracket": "≥88°",
@@ -1247,9 +1357,11 @@
      "market": 0,
      "fair": 1,
      "edge": 1,
-     "volume": 43
+     "volume": 43,
+     "won": false
     }
-   ]
+   ],
+   "settled": 82
   },
   {
    "key": "SEA",
@@ -1275,7 +1387,8 @@
      "market": 2,
      "fair": 1,
      "edge": -1,
-     "volume": 11
+     "volume": 11,
+     "won": false
     },
     {
      "bracket": "46–47°",
@@ -1285,7 +1398,8 @@
      "market": 18,
      "fair": 9,
      "edge": -9,
-     "volume": 120
+     "volume": 120,
+     "won": true
     },
     {
      "bracket": "48–49°",
@@ -1295,7 +1409,8 @@
      "market": 62,
      "fair": 33,
      "edge": -29,
-     "volume": 199
+     "volume": 199,
+     "won": false
     },
     {
      "bracket": "50–51°",
@@ -1305,7 +1420,8 @@
      "market": 17,
      "fair": 39,
      "edge": 22,
-     "volume": 44
+     "volume": 44,
+     "won": false
     },
     {
      "bracket": "52–53°",
@@ -1315,7 +1431,8 @@
      "market": 2,
      "fair": 15,
      "edge": 13,
-     "volume": 12
+     "volume": 12,
+     "won": false
     },
     {
      "bracket": "≥54°",
@@ -1325,9 +1442,11 @@
      "market": 0,
      "fair": 2,
      "edge": 2,
-     "volume": 1
+     "volume": 1,
+     "won": false
     }
-   ]
+   ],
+   "settled": 47
   },
   {
    "key": "SFO",
@@ -1353,7 +1472,8 @@
      "market": 2,
      "fair": 1,
      "edge": -1,
-     "volume": 6
+     "volume": 6,
+     "won": false
     },
     {
      "bracket": "57–58°",
@@ -1363,7 +1483,8 @@
      "market": 30,
      "fair": 12,
      "edge": -18,
-     "volume": 133
+     "volume": 133,
+     "won": false
     },
     {
      "bracket": "59–60°",
@@ -1373,7 +1494,8 @@
      "market": 58,
      "fair": 37,
      "edge": -21,
-     "volume": 271
+     "volume": 271,
+     "won": false
     },
     {
      "bracket": "61–62°",
@@ -1383,7 +1505,8 @@
      "market": 8,
      "fair": 37,
      "edge": 29,
-     "volume": 10
+     "volume": 10,
+     "won": true
     },
     {
      "bracket": "63–64°",
@@ -1393,7 +1516,8 @@
      "market": 2,
      "fair": 12,
      "edge": 10,
-     "volume": 0
+     "volume": 0,
+     "won": false
     },
     {
      "bracket": "≥65°",
@@ -1403,9 +1527,11 @@
      "market": 0,
      "fair": 1,
      "edge": 1,
-     "volume": 1
+     "volume": 1,
+     "won": false
     }
-   ]
+   ],
+   "settled": 61
   }
  ]
 }

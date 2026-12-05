@@ -1,123 +1,123 @@
 {
  "sample": false,
- "to": "2026-12-03",
- "updated": "2026-12-04",
+ "to": "2026-12-04",
+ "updated": "2026-12-05",
  "summary": {
-  "windowDays": 3,
-  "gradedDays": 3,
-  "brier": 0.744,
-  "marketBrier": 0.544,
-  "skill": -0.3678,
-  "bracketsGraded": 252
+  "windowDays": 4,
+  "gradedDays": 4,
+  "brier": 0.731,
+  "marketBrier": 0.563,
+  "skill": -0.2969,
+  "bracketsGraded": 360
  },
  "cities": [
   {
    "city": "Austin",
    "station": "KAUS",
-   "brier": 0.821,
-   "marketBrier": 0.671
+   "brier": 0.756,
+   "marketBrier": 0.577
   },
   {
    "city": "Chicago",
    "station": "KMDW",
-   "brier": 0.942,
-   "marketBrier": 0.601
+   "brier": 0.899,
+   "marketBrier": 0.654
   },
   {
    "city": "Denver",
    "station": "KDEN",
-   "brier": 0.794,
-   "marketBrier": 0.571
+   "brier": 0.797,
+   "marketBrier": 0.69
   },
   {
    "city": "Miami",
    "station": "KMIA",
-   "brier": 0.812,
-   "marketBrier": 0.486
+   "brier": 0.757,
+   "marketBrier": 0.414
   },
   {
    "city": "New York",
    "station": "KNYC",
-   "brier": 0.643,
-   "marketBrier": 0.444
+   "brier": 0.616,
+   "marketBrier": 0.409
   },
   {
    "city": "Philadelphia",
    "station": "KPHL",
-   "brier": 0.554,
-   "marketBrier": 0.397
+   "brier": 0.597,
+   "marketBrier": 0.449
   },
   {
    "city": "Atlanta",
    "station": "KATL",
-   "brier": 0.676,
-   "marketBrier": 0.334
+   "brier": 0.782,
+   "marketBrier": 0.326
   },
   {
    "city": "Boston",
    "station": "KBOS",
-   "brier": 0.753,
-   "marketBrier": 0.332
+   "brier": 0.804,
+   "marketBrier": 0.39
   },
   {
    "city": "Washington",
    "station": "KDCA",
-   "brier": 0.621,
-   "marketBrier": 0.598
+   "brier": 0.626,
+   "marketBrier": 0.607
   },
   {
    "city": "Dallas",
    "station": "KDFW",
-   "brier": 0.763,
-   "marketBrier": 0.257
+   "brier": 0.733,
+   "marketBrier": 0.401
   },
   {
    "city": "Houston",
    "station": "KHOU",
-   "brier": 0.777,
-   "marketBrier": 0.742
+   "brier": 0.822,
+   "marketBrier": 0.936
   },
   {
    "city": "Las Vegas",
    "station": "KLAS",
-   "brier": 0.877,
-   "marketBrier": 0.882
+   "brier": 0.748,
+   "marketBrier": 0.622
   },
   {
    "city": "Los Angeles",
    "station": "KLAX",
-   "brier": 0.716,
-   "marketBrier": 0.636
+   "brier": 0.656,
+   "marketBrier": 0.487
   },
   {
    "city": "Oklahoma City",
    "station": "KOKC",
-   "brier": 0.681,
-   "marketBrier": 0.457
+   "brier": 0.665,
+   "marketBrier": 0.498
   },
   {
    "city": "Phoenix",
    "station": "KPHX",
-   "brier": 0.863,
-   "marketBrier": 0.782
+   "brier": 0.779,
+   "marketBrier": 0.759
   },
   {
    "city": "San Antonio",
    "station": "KSAT",
-   "brier": 0.712,
-   "marketBrier": 0.836
+   "brier": 0.65,
+   "marketBrier": 0.657
   },
   {
    "city": "Seattle",
    "station": "KSEA",
-   "brier": 0.705,
-   "marketBrier": 0.566
+   "brier": 0.842,
+   "marketBrier": 0.739
   },
   {
    "city": "San Francisco",
    "station": "KSFO",
-   "brier": 0.636,
-   "marketBrier": 0.25
+   "brier": 0.612,
+   "marketBrier": 0.59
   }
  ],
  "rolling": [
@@ -135,38 +135,43 @@
    "date": "2026-12-03",
    "brier": 0.744,
    "marketBrier": 0.544
+  },
+  {
+   "date": "2026-12-04",
+   "brier": 0.731,
+   "marketBrier": 0.563
   }
  ],
  "reliability": [
   {
    "p": 0.05,
-   "ours": 0.019,
-   "market": 0.029
+   "ours": 0.028,
+   "market": 0.03
   },
   {
    "p": 0.15,
-   "ours": 0.176,
-   "market": 0.077
+   "ours": 0.143,
+   "market": 0.1
   },
   {
    "p": 0.25,
-   "ours": 0.3,
-   "market": 0.107
+   "ours": 0.268,
+   "market": 0.132
   },
   {
    "p": 0.35,
-   "ours": 0.355,
-   "market": 0.444
+   "ours": 0.385,
+   "market": 0.48
   },
   {
    "p": 0.45,
-   "ours": 0.312,
-   "market": 0.444
+   "ours": 0.353,
+   "market": 0.382
   },
   {
    "p": 0.55,
    "ours": null,
-   "market": 0.9
+   "market": 0.812
   },
   {
    "p": 0.65,
@@ -180,133 +185,133 @@
   }
  ],
  "latestSettles": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "rows": [
    {
     "city": "Atlanta",
-    "cliHigh": 65,
-    "bracket": "64–65°",
-    "ours": 25,
-    "market": 42
+    "cliHigh": 66,
+    "bracket": "≤67°",
+    "ours": 10,
+    "market": 53
    },
    {
     "city": "Austin",
-    "cliHigh": 84,
-    "bracket": "83–84°",
-    "ours": 13,
-    "market": 7
-   },
-   {
-    "city": "Boston",
-    "cliHigh": 57,
-    "bracket": "56–57°",
-    "ours": 33,
+    "cliHigh": 83,
+    "bracket": "82–83°",
+    "ours": 34,
     "market": 57
    },
    {
+    "city": "Boston",
+    "cliHigh": 54,
+    "bracket": "54–55°",
+    "ours": 18,
+    "market": 44
+   },
+   {
     "city": "Chicago",
-    "cliHigh": 59,
-    "bracket": "59–60°",
-    "ours": 27,
+    "cliHigh": 57,
+    "bracket": "≤57°",
+    "ours": 22,
     "market": 29
    },
    {
     "city": "Washington",
     "cliHigh": 61,
-    "bracket": "61–62°",
-    "ours": 25,
-    "market": 22
+    "bracket": "60–61°",
+    "ours": 30,
+    "market": 34
    },
    {
     "city": "Denver",
-    "cliHigh": 42,
-    "bracket": "41–42°",
-    "ours": 14,
-    "market": 39
+    "cliHigh": 49,
+    "bracket": "48–49°",
+    "ours": 22,
+    "market": 13
    },
    {
     "city": "Dallas",
-    "cliHigh": 66,
-    "bracket": "≤70°",
-    "ours": 31,
-    "market": 76
+    "cliHigh": 75,
+    "bracket": "74–75°",
+    "ours": 29,
+    "market": 34
    },
    {
     "city": "Houston",
-    "cliHigh": 81,
-    "bracket": "80–81°",
-    "ours": 23,
-    "market": 20
+    "cliHigh": 88,
+    "bracket": "≥87°",
+    "ours": 14,
+    "market": 1
    },
    {
     "city": "Las Vegas",
-    "cliHigh": 61,
-    "bracket": "60–61°",
-    "ours": 30,
-    "market": 41
+    "cliHigh": 58,
+    "bracket": "58–59°",
+    "ours": 40,
+    "market": 73
    },
    {
     "city": "Los Angeles",
-    "cliHigh": 70,
-    "bracket": "69–70°",
-    "ours": 24,
-    "market": 18
+    "cliHigh": 65,
+    "bracket": "65–66°",
+    "ours": 38,
+    "market": 63
    },
    {
     "city": "Miami",
-    "cliHigh": 86,
-    "bracket": "85–86°",
-    "ours": 42,
-    "market": 72
+    "cliHigh": 85,
+    "bracket": "84–85°",
+    "ours": 35,
+    "market": 66
    },
    {
     "city": "New York",
-    "cliHigh": 57,
-    "bracket": "56–57°",
-    "ours": 29,
-    "market": 50
+    "cliHigh": 59,
+    "bracket": "58–59°",
+    "ours": 37,
+    "market": 53
    },
    {
     "city": "Oklahoma City",
     "cliHigh": 64,
-    "bracket": "≤65°",
-    "ours": 25,
-    "market": 35
+    "bracket": "63–64°",
+    "ours": 30,
+    "market": 39
    },
    {
     "city": "Philadelphia",
-    "cliHigh": 58,
-    "bracket": "57–58°",
-    "ours": 42,
-    "market": 55
+    "cliHigh": 63,
+    "bracket": "62–63°",
+    "ours": 26,
+    "market": 36
    },
    {
     "city": "Phoenix",
     "cliHigh": 67,
-    "bracket": "67–68°",
-    "ours": 31,
-    "market": 47
+    "bracket": "66–67°",
+    "ours": 30,
+    "market": 28
    },
    {
     "city": "San Antonio",
     "cliHigh": 82,
     "bracket": "82–83°",
-    "ours": 23,
-    "market": 7
+    "ours": 37,
+    "market": 54
    },
    {
     "city": "Seattle",
-    "cliHigh": 48,
-    "bracket": "48–49°",
-    "ours": 39,
-    "market": 37
+    "cliHigh": 47,
+    "bracket": "46–47°",
+    "ours": 9,
+    "market": 17
    },
    {
     "city": "San Francisco",
-    "cliHigh": 59,
-    "bracket": "59–60°",
-    "ours": 42,
-    "market": 60
+    "cliHigh": 61,
+    "bracket": "61–62°",
+    "ours": 37,
+    "market": 8
    }
   ]
  },
