@@ -596,3 +596,62 @@ grid 2026-12-07: ERCOT peak 56,196 MW at HE21; mu 56,196, sigma 1,296; 0 strikes
 Operating days scored: 0; strikes: 0.
 
 
+
+######## settle
+NYC high: 0 days settled or updated
+NYC low: 0 days settled or updated
+CHI high: 0 days settled or updated
+CHI low: 0 days settled or updated
+MIA high: 0 days settled or updated
+MIA low: 0 days settled or updated
+AUS high: 0 days settled or updated
+AUS low: 0 days settled or updated
+DEN high: 0 days settled or updated
+DEN low: 0 days settled or updated
+PHL high: 0 days settled or updated
+PHL low: 0 days settled or updated
+LAX high: 0 days settled or updated
+LAX low: 0 days settled or updated
+DC high: 0 days settled or updated
+DC low: 0 days settled or updated
+BOS high: 0 days settled or updated
+BOS low: 0 days settled or updated
+ATL high: 0 days settled or updated
+ATL low: 0 days settled or updated
+LAS high: 0 days settled or updated
+LAS low: 0 days settled or updated
+DFW high: 0 days settled or updated
+DFW low: 0 days settled or updated
+PHX high: 0 days settled or updated
+PHX low: 0 days settled or updated
+SFO high: 0 days settled or updated
+SFO low: 0 days settled or updated
+OKC high: 0 days settled or updated
+OKC low: 0 days settled or updated
+HOU high: 1 days settled or updated
+HOU low: 0 days settled or updated
+SAT high: 0 days settled or updated
+SAT low: 0 days settled or updated
+SEA high: 0 days settled or updated
+SEA low: 0 days settled or updated
+
+######## run
+Today's snapshot was already taken at 2026-12-06T16:30:02Z; skipping.
+
+######## score
+Wrote /home/runner/work/dewpoint/dewpoint/reports/scorecard.md
+Wrote site feed to /home/runner/work/dewpoint/dewpoint/site
+Wrote members feed to /home/runner/work/dewpoint/dewpoint/site/_members (7 archived days)
+
+######## grid settle
+grid: 10 operating days settled
+
+######## grid run
+grid: forecast for 2026-12-07 already logged
+
+######## grid score
+# Grid desk scorecard: ERCOT daily peak (research, not public)
+
+Operating days scored: 0; strikes: 0.
+
+
