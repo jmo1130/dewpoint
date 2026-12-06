@@ -262,8 +262,28 @@ def fee(p):
     return math.ceil(7 * p * (1 - p) * 100 - 1e-9) / 10000  # dollars per contract
 
 
+def backfill_strikes(con):
+    """The forecast is logged the day before, when Kalshi hasn't listed the strikes yet (the event opens at
+    midnight Central). Once the event exists, attach its strikes to the logged forecast, priced from the
+    mu/sigma saved at log time, so nothing after the forecast leaks in."""
+    rows = con.execute("""SELECT f.id, f.op_day, f.mu, f.sigma FROM grid_forecasts f
+                          WHERE NOT EXISTS (SELECT 1 FROM grid_strikes s WHERE s.forecast_id=f.id)
+                            AND f.op_day <= ?""", (central_now().date().isoformat(),)).fetchall()
+    for fid, op, mu, sg in rows:
+        try:
+            _, strikes = kalshi_strikes(dt.date.fromisoformat(op))
+        except Exception as e:
+            print(f"  [warn] grid strikes for {op}: {e}"); continue
+        for s in strikes:
+            con.execute("INSERT INTO grid_strikes (forecast_id, ticker, strike, model_p) VALUES (?,?,?,?)",
+                        (fid, s["ticker"], s["strike"], p_above(mu, sg, s["strike"])))
+        print(f"grid {op}: attached {len(strikes)} strikes to the logged forecast")
+    con.commit()
+
+
 def score(write=True):
     con = _con()
+    backfill_strikes(con)
     # fill the benchmark price (2 AM Central on the operating day) for settled days that lack it
     rows = con.execute("""SELECT s.rowid, s.ticker, f.op_day FROM grid_strikes s JOIN grid_forecasts f ON f.id=s.forecast_id
                           JOIN grid_settlements g ON g.op_day=f.op_day WHERE s.bench_bid IS NULL AND s.bench_ask IS NULL""").fetchall()
