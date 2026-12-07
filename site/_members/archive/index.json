@@ -1,6 +1,13 @@
 {
  "days": [
   {
+   "date": "2026-12-08",
+   "dateLabel": "Tue Dec 8",
+   "cities": 18,
+   "settled": 0,
+   "weFavoured": 0
+  },
+  {
    "date": "2026-12-07",
    "dateLabel": "Mon Dec 7",
    "cities": 18,
@@ -11,8 +18,8 @@
    "date": "2026-12-06",
    "dateLabel": "Sun Dec 6",
    "cities": 18,
-   "settled": 0,
-   "weFavoured": 0
+   "settled": 18,
+   "weFavoured": 3
   },
   {
    "date": "2026-12-05",
