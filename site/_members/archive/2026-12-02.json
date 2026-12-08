@@ -5,6 +5,7 @@
  "cities": [
   {
    "key": "ATL",
+   "kind": "high",
    "station": "KATL",
    "city": "Atlanta",
    "name": "Atlanta (Hartsfield)",
@@ -18,9 +19,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "61–62°",
    "bestEdge": 31,
+   "sources": [
+    60.5,
+    61.4,
+    61.9,
+    62.0,
+    62.4,
+    62.9,
+    62.9
+   ],
+   "nws": 62,
    "brackets": [
     {
      "bracket": "≤58°",
+     "lo": null,
+     "hi": 58,
      "ticker": "KXHIGHTATL-26DEC02-T59",
      "bid": 1,
      "ask": 2,
@@ -32,6 +45,8 @@
     },
     {
      "bracket": "59–60°",
+     "lo": 59,
+     "hi": 60,
      "ticker": "KXHIGHTATL-26DEC02-B59.5",
      "bid": 2,
      "ask": 3,
@@ -43,6 +58,8 @@
     },
     {
      "bracket": "61–62°",
+     "lo": 61,
+     "hi": 62,
      "ticker": "KXHIGHTATL-26DEC02-B61.5",
      "bid": 7,
      "ask": 11,
@@ -54,6 +71,8 @@
     },
     {
      "bracket": "63–64°",
+     "lo": 63,
+     "hi": 64,
      "ticker": "KXHIGHTATL-26DEC02-B63.5",
      "bid": 59,
      "ask": 61,
@@ -65,6 +84,8 @@
     },
     {
      "bracket": "65–66°",
+     "lo": 65,
+     "hi": 66,
      "ticker": "KXHIGHTATL-26DEC02-B65.5",
      "bid": 22,
      "ask": 27,
@@ -76,6 +97,8 @@
     },
     {
      "bracket": "≥67°",
+     "lo": 67,
+     "hi": null,
      "ticker": "KXHIGHTATL-26DEC02-T66",
      "bid": 1,
      "ask": 2,
@@ -90,6 +113,7 @@
   },
   {
    "key": "AUS",
+   "kind": "high",
    "station": "KAUS",
    "city": "Austin",
    "name": "Austin (Bergstrom)",
@@ -103,9 +127,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "77–78°",
    "bestEdge": -20,
+   "sources": [
+    75.1,
+    75.3,
+    75.4,
+    75.4,
+    76.5,
+    77.7,
+    79.6
+   ],
+   "nws": 77,
    "brackets": [
     {
      "bracket": "≤74°",
+     "lo": null,
+     "hi": 74,
      "ticker": "KXHIGHAUS-26DEC02-T75",
      "bid": 4,
      "ask": 5,
@@ -117,6 +153,8 @@
     },
     {
      "bracket": "75–76°",
+     "lo": 75,
+     "hi": 76,
      "ticker": "KXHIGHAUS-26DEC02-B75.5",
      "bid": 15,
      "ask": 22,
@@ -128,6 +166,8 @@
     },
     {
      "bracket": "77–78°",
+     "lo": 77,
+     "hi": 78,
      "ticker": "KXHIGHAUS-26DEC02-B77.5",
      "bid": 56,
      "ask": 58,
@@ -139,6 +179,8 @@
     },
     {
      "bracket": "79–80°",
+     "lo": 79,
+     "hi": 80,
      "ticker": "KXHIGHAUS-26DEC02-B79.5",
      "bid": 22,
      "ask": 28,
@@ -150,6 +192,8 @@
     },
     {
      "bracket": "81–82°",
+     "lo": 81,
+     "hi": 82,
      "ticker": "KXHIGHAUS-26DEC02-B81.5",
      "bid": 1,
      "ask": 2,
@@ -161,6 +205,8 @@
     },
     {
      "bracket": "≥83°",
+     "lo": 83,
+     "hi": null,
      "ticker": "KXHIGHAUS-26DEC02-T82",
      "bid": 0,
      "ask": 1,
@@ -175,6 +221,7 @@
   },
   {
    "key": "BOS",
+   "kind": "high",
    "station": "KBOS",
    "city": "Boston",
    "name": "Boston (Logan)",
@@ -188,9 +235,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "46–47°",
    "bestEdge": -29,
+   "sources": [
+    43.1,
+    43.1,
+    43.8,
+    43.8,
+    44.7,
+    44.8,
+    44.9
+   ],
+   "nws": 45,
    "brackets": [
     {
      "bracket": "≤41°",
+     "lo": null,
+     "hi": 41,
      "ticker": "KXHIGHTBOS-26DEC02-T42",
      "bid": 1,
      "ask": 3,
@@ -202,6 +261,8 @@
     },
     {
      "bracket": "42–43°",
+     "lo": 42,
+     "hi": 43,
      "ticker": "KXHIGHTBOS-26DEC02-B42.5",
      "bid": 7,
      "ask": 8,
@@ -213,6 +274,8 @@
     },
     {
      "bracket": "44–45°",
+     "lo": 44,
+     "hi": 45,
      "ticker": "KXHIGHTBOS-26DEC02-B44.5",
      "bid": 36,
      "ask": 37,
@@ -224,6 +287,8 @@
     },
     {
      "bracket": "46–47°",
+     "lo": 46,
+     "hi": 47,
      "ticker": "KXHIGHTBOS-26DEC02-B46.5",
      "bid": 46,
      "ask": 52,
@@ -235,6 +300,8 @@
     },
     {
      "bracket": "48–49°",
+     "lo": 48,
+     "hi": 49,
      "ticker": "KXHIGHTBOS-26DEC02-B48.5",
      "bid": 4,
      "ask": 5,
@@ -246,6 +313,8 @@
     },
     {
      "bracket": "≥50°",
+     "lo": 50,
+     "hi": null,
      "ticker": "KXHIGHTBOS-26DEC02-T49",
      "bid": 1,
      "ask": 2,
@@ -260,6 +329,7 @@
   },
   {
    "key": "CHI",
+   "kind": "high",
    "station": "KMDW",
    "city": "Chicago",
    "name": "Chicago (Midway)",
@@ -273,9 +343,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "≤52°",
    "bestEdge": 49,
+   "sources": [
+    44.9,
+    44.9,
+    48.1,
+    51.6,
+    52.4,
+    52.6,
+    54.7
+   ],
+   "nws": 55,
    "brackets": [
     {
      "bracket": "≤52°",
+     "lo": null,
+     "hi": 52,
      "ticker": "KXHIGHCHI-26DEC02-T53",
      "bid": 11,
      "ask": 17,
@@ -287,6 +369,8 @@
     },
     {
      "bracket": "53–54°",
+     "lo": 53,
+     "hi": 54,
      "ticker": "KXHIGHCHI-26DEC02-B53.5",
      "bid": 43,
      "ask": 44,
@@ -298,6 +382,8 @@
     },
     {
      "bracket": "55–56°",
+     "lo": 55,
+     "hi": 56,
      "ticker": "KXHIGHCHI-26DEC02-B55.5",
      "bid": 38,
      "ask": 39,
@@ -309,6 +395,8 @@
     },
     {
      "bracket": "57–58°",
+     "lo": 57,
+     "hi": 58,
      "ticker": "KXHIGHCHI-26DEC02-B57.5",
      "bid": 4,
      "ask": 5,
@@ -320,6 +408,8 @@
     },
     {
      "bracket": "59–60°",
+     "lo": 59,
+     "hi": 60,
      "ticker": "KXHIGHCHI-26DEC02-B59.5",
      "bid": 1,
      "ask": 2,
@@ -331,6 +421,8 @@
     },
     {
      "bracket": "≥61°",
+     "lo": 61,
+     "hi": null,
      "ticker": "KXHIGHCHI-26DEC02-T60",
      "bid": 0,
      "ask": 1,
@@ -345,6 +437,7 @@
   },
   {
    "key": "DC",
+   "kind": "high",
    "station": "KDCA",
    "city": "Washington",
    "name": "Washington (Reagan National)",
@@ -358,9 +451,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "52–53°",
    "bestEdge": 20,
+   "sources": [
+    52.1,
+    52.1,
+    53.4,
+    53.9,
+    54.0,
+    54.9,
+    55.4
+   ],
+   "nws": 54,
    "brackets": [
     {
      "bracket": "≤51°",
+     "lo": null,
+     "hi": 51,
      "ticker": "KXHIGHTDC-26DEC02-T52",
      "bid": 2,
      "ask": 8,
@@ -372,6 +477,8 @@
     },
     {
      "bracket": "52–53°",
+     "lo": 52,
+     "hi": 53,
      "ticker": "KXHIGHTDC-26DEC02-B52.5",
      "bid": 6,
      "ask": 16,
@@ -383,6 +490,8 @@
     },
     {
      "bracket": "54–55°",
+     "lo": 54,
+     "hi": 55,
      "ticker": "KXHIGHTDC-26DEC02-B54.5",
      "bid": 55,
      "ask": 56,
@@ -394,6 +503,8 @@
     },
     {
      "bracket": "56–57°",
+     "lo": 56,
+     "hi": 57,
      "ticker": "KXHIGHTDC-26DEC02-B56.5",
      "bid": 26,
      "ask": 36,
@@ -405,6 +516,8 @@
     },
     {
      "bracket": "58–59°",
+     "lo": 58,
+     "hi": 59,
      "ticker": "KXHIGHTDC-26DEC02-B58.5",
      "bid": 2,
      "ask": 5,
@@ -416,6 +529,8 @@
     },
     {
      "bracket": "≥60°",
+     "lo": 60,
+     "hi": null,
      "ticker": "KXHIGHTDC-26DEC02-T59",
      "bid": 1,
      "ask": 2,
@@ -430,6 +545,7 @@
   },
   {
    "key": "DEN",
+   "kind": "high",
    "station": "KDEN",
    "city": "Denver",
    "name": "Denver (DEN)",
@@ -443,9 +559,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "54–55°",
    "bestEdge": -15,
+   "sources": [
+    47.9,
+    54.1,
+    54.1,
+    54.2,
+    55.9,
+    58.0,
+    60.9
+   ],
+   "nws": 57,
    "brackets": [
     {
      "bracket": "≤51°",
+     "lo": null,
+     "hi": 51,
      "ticker": "KXHIGHDEN-26DEC02-T52",
      "bid": 7,
      "ask": 10,
@@ -457,6 +585,8 @@
     },
     {
      "bracket": "52–53°",
+     "lo": 52,
+     "hi": 53,
      "ticker": "KXHIGHDEN-26DEC02-B52.5",
      "bid": 18,
      "ask": 22,
@@ -468,6 +598,8 @@
     },
     {
      "bracket": "54–55°",
+     "lo": 54,
+     "hi": 55,
      "ticker": "KXHIGHDEN-26DEC02-B54.5",
      "bid": 33,
      "ask": 36,
@@ -479,6 +611,8 @@
     },
     {
      "bracket": "56–57°",
+     "lo": 56,
+     "hi": 57,
      "ticker": "KXHIGHDEN-26DEC02-B56.5",
      "bid": 23,
      "ask": 28,
@@ -490,6 +624,8 @@
     },
     {
      "bracket": "58–59°",
+     "lo": 58,
+     "hi": 59,
      "ticker": "KXHIGHDEN-26DEC02-B58.5",
      "bid": 8,
      "ask": 11,
@@ -501,6 +637,8 @@
     },
     {
      "bracket": "≥60°",
+     "lo": 60,
+     "hi": null,
      "ticker": "KXHIGHDEN-26DEC02-T59",
      "bid": 1,
      "ask": 2,
@@ -515,6 +653,7 @@
   },
   {
    "key": "DFW",
+   "kind": "high",
    "station": "KDFW",
    "city": "Dallas",
    "name": "Dallas (DFW)",
@@ -528,9 +667,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "≤70°",
    "bestEdge": 34,
+   "sources": [
+    67.9,
+    67.9,
+    68.5,
+    69.0,
+    72.1,
+    72.3,
+    74.7
+   ],
+   "nws": 73,
    "brackets": [
     {
      "bracket": "≤70°",
+     "lo": null,
+     "hi": 70,
      "ticker": "KXHIGHTDAL-26DEC02-T71",
      "bid": 9,
      "ask": 14,
@@ -542,6 +693,8 @@
     },
     {
      "bracket": "71–72°",
+     "lo": 71,
+     "hi": 72,
      "ticker": "KXHIGHTDAL-26DEC02-B71.5",
      "bid": 29,
      "ask": 32,
@@ -553,6 +706,8 @@
     },
     {
      "bracket": "73–74°",
+     "lo": 73,
+     "hi": 74,
      "ticker": "KXHIGHTDAL-26DEC02-B73.5",
      "bid": 45,
      "ask": 46,
@@ -564,6 +719,8 @@
     },
     {
      "bracket": "75–76°",
+     "lo": 75,
+     "hi": 76,
      "ticker": "KXHIGHTDAL-26DEC02-B75.5",
      "bid": 11,
      "ask": 15,
@@ -575,6 +732,8 @@
     },
     {
      "bracket": "77–78°",
+     "lo": 77,
+     "hi": 78,
      "ticker": "KXHIGHTDAL-26DEC02-B77.5",
      "bid": 1,
      "ask": 2,
@@ -586,6 +745,8 @@
     },
     {
      "bracket": "≥79°",
+     "lo": 79,
+     "hi": null,
      "ticker": "KXHIGHTDAL-26DEC02-T78",
      "bid": 0,
      "ask": 1,
@@ -600,6 +761,7 @@
   },
   {
    "key": "HOU",
+   "kind": "high",
    "station": "KHOU",
    "city": "Houston",
    "name": "Houston (Hobby)",
@@ -613,9 +775,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "≤74°",
    "bestEdge": 28,
+   "sources": [
+    72.4,
+    72.9,
+    73.5,
+    75.1,
+    75.1,
+    76.5,
+    79.4
+   ],
+   "nws": 78,
    "brackets": [
     {
      "bracket": "≤74°",
+     "lo": null,
+     "hi": 74,
      "ticker": "KXHIGHTHOU-26DEC02-T75",
      "bid": 6,
      "ask": 7,
@@ -627,6 +801,8 @@
     },
     {
      "bracket": "75–76°",
+     "lo": 75,
+     "hi": 76,
      "ticker": "KXHIGHTHOU-26DEC02-B75.5",
      "bid": 46,
      "ask": 51,
@@ -638,6 +814,8 @@
     },
     {
      "bracket": "77–78°",
+     "lo": 77,
+     "hi": 78,
      "ticker": "KXHIGHTHOU-26DEC02-B77.5",
      "bid": 39,
      "ask": 46,
@@ -649,6 +827,8 @@
     },
     {
      "bracket": "79–80°",
+     "lo": 79,
+     "hi": 80,
      "ticker": "KXHIGHTHOU-26DEC02-B79.5",
      "bid": 2,
      "ask": 3,
@@ -660,6 +840,8 @@
     },
     {
      "bracket": "81–82°",
+     "lo": 81,
+     "hi": 82,
      "ticker": "KXHIGHTHOU-26DEC02-B81.5",
      "bid": 1,
      "ask": 2,
@@ -671,6 +853,8 @@
     },
     {
      "bracket": "≥83°",
+     "lo": 83,
+     "hi": null,
      "ticker": "KXHIGHTHOU-26DEC02-T82",
      "bid": 0,
      "ask": 1,
@@ -685,6 +869,7 @@
   },
   {
    "key": "LAS",
+   "kind": "high",
    "station": "KLAS",
    "city": "Las Vegas",
    "name": "Las Vegas (Harry Reid)",
@@ -698,9 +883,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "≤57°",
    "bestEdge": 20,
+   "sources": [
+    55.2,
+    55.2,
+    57.0,
+    57.1,
+    59.2,
+    61.1,
+    62.4
+   ],
+   "nws": 60,
    "brackets": [
     {
      "bracket": "≤57°",
+     "lo": null,
+     "hi": 57,
      "ticker": "KXHIGHTLV-26DEC02-T58",
      "bid": 13,
      "ask": 20,
@@ -712,6 +909,8 @@
     },
     {
      "bracket": "58–59°",
+     "lo": 58,
+     "hi": 59,
      "ticker": "KXHIGHTLV-26DEC02-B58.5",
      "bid": 38,
      "ask": 40,
@@ -723,6 +922,8 @@
     },
     {
      "bracket": "60–61°",
+     "lo": 60,
+     "hi": 61,
      "ticker": "KXHIGHTLV-26DEC02-B60.5",
      "bid": 29,
      "ask": 35,
@@ -734,6 +935,8 @@
     },
     {
      "bracket": "62–63°",
+     "lo": 62,
+     "hi": 63,
      "ticker": "KXHIGHTLV-26DEC02-B62.5",
      "bid": 4,
      "ask": 5,
@@ -745,6 +948,8 @@
     },
     {
      "bracket": "64–65°",
+     "lo": 64,
+     "hi": 65,
      "ticker": "KXHIGHTLV-26DEC02-B64.5",
      "bid": 1,
      "ask": 2,
@@ -756,6 +961,8 @@
     },
     {
      "bracket": "≥66°",
+     "lo": 66,
+     "hi": null,
      "ticker": "KXHIGHTLV-26DEC02-T65",
      "bid": 0,
      "ask": 1,
@@ -770,6 +977,7 @@
   },
   {
    "key": "LAX",
+   "kind": "high",
    "station": "KLAX",
    "city": "Los Angeles",
    "name": "Los Angeles (LAX)",
@@ -783,9 +991,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "69–70°",
    "bestEdge": -32,
+   "sources": [
+    65.3,
+    66.2,
+    66.2,
+    67.8,
+    68.2,
+    68.9,
+    70.8
+   ],
+   "nws": 69,
    "brackets": [
     {
      "bracket": "≤66°",
+     "lo": null,
+     "hi": 66,
      "ticker": "KXHIGHLAX-26DEC02-T67",
      "bid": 2,
      "ask": 4,
@@ -797,6 +1017,8 @@
     },
     {
      "bracket": "67–68°",
+     "lo": 67,
+     "hi": 68,
      "ticker": "KXHIGHLAX-26DEC02-B67.5",
      "bid": 27,
      "ask": 30,
@@ -808,6 +1030,8 @@
     },
     {
      "bracket": "69–70°",
+     "lo": 69,
+     "hi": 70,
      "ticker": "KXHIGHLAX-26DEC02-B69.5",
      "bid": 63,
      "ask": 64,
@@ -819,6 +1043,8 @@
     },
     {
      "bracket": "71–72°",
+     "lo": 71,
+     "hi": 72,
      "ticker": "KXHIGHLAX-26DEC02-B71.5",
      "bid": 5,
      "ask": 9,
@@ -830,6 +1056,8 @@
     },
     {
      "bracket": "73–74°",
+     "lo": 73,
+     "hi": 74,
      "ticker": "KXHIGHLAX-26DEC02-B73.5",
      "bid": 1,
      "ask": 2,
@@ -841,6 +1069,8 @@
     },
     {
      "bracket": "≥75°",
+     "lo": 75,
+     "hi": null,
      "ticker": "KXHIGHLAX-26DEC02-T74",
      "bid": 0,
      "ask": 1,
@@ -855,6 +1085,7 @@
   },
   {
    "key": "MIA",
+   "kind": "high",
    "station": "KMIA",
    "city": "Miami",
    "name": "Miami (MIA)",
@@ -868,9 +1099,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "84–85°",
    "bestEdge": -30,
+   "sources": [
+    81.0,
+    81.0,
+    81.8,
+    82.2,
+    82.5,
+    82.7,
+    84.0
+   ],
+   "nws": 84,
    "brackets": [
     {
      "bracket": "≤79°",
+     "lo": null,
+     "hi": 79,
      "ticker": "KXHIGHMIA-26DEC02-T80",
      "bid": 0,
      "ask": 1,
@@ -882,6 +1125,8 @@
     },
     {
      "bracket": "80–81°",
+     "lo": 80,
+     "hi": 81,
      "ticker": "KXHIGHMIA-26DEC02-B80.5",
      "bid": 1,
      "ask": 2,
@@ -893,6 +1138,8 @@
     },
     {
      "bracket": "82–83°",
+     "lo": 82,
+     "hi": 83,
      "ticker": "KXHIGHMIA-26DEC02-B82.5",
      "bid": 16,
      "ask": 17,
@@ -904,6 +1151,8 @@
     },
     {
      "bracket": "84–85°",
+     "lo": 84,
+     "hi": 85,
      "ticker": "KXHIGHMIA-26DEC02-B84.5",
      "bid": 57,
      "ask": 58,
@@ -915,6 +1164,8 @@
     },
     {
      "bracket": "86–87°",
+     "lo": 86,
+     "hi": 87,
      "ticker": "KXHIGHMIA-26DEC02-B86.5",
      "bid": 22,
      "ask": 26,
@@ -926,6 +1177,8 @@
     },
     {
      "bracket": "≥88°",
+     "lo": 88,
+     "hi": null,
      "ticker": "KXHIGHMIA-26DEC02-T87",
      "bid": 1,
      "ask": 2,
@@ -940,6 +1193,7 @@
   },
   {
    "key": "NYC",
+   "kind": "high",
    "station": "KNYC",
    "city": "New York",
    "name": "New York (Central Park)",
@@ -953,9 +1207,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "≤47°",
    "bestEdge": 18,
+   "sources": [
+    47.7,
+    48.0,
+    48.0,
+    48.5,
+    48.6,
+    49.7,
+    50.3
+   ],
+   "nws": 51,
    "brackets": [
     {
      "bracket": "≤47°",
+     "lo": null,
+     "hi": 47,
      "ticker": "KXHIGHNY-26DEC02-T48",
      "bid": 1,
      "ask": 2,
@@ -967,6 +1233,8 @@
     },
     {
      "bracket": "48–49°",
+     "lo": 48,
+     "hi": 49,
      "ticker": "KXHIGHNY-26DEC02-B48.5",
      "bid": 49,
      "ask": 50,
@@ -978,6 +1246,8 @@
     },
     {
      "bracket": "50–51°",
+     "lo": 50,
+     "hi": 51,
      "ticker": "KXHIGHNY-26DEC02-B50.5",
      "bid": 42,
      "ask": 44,
@@ -989,6 +1259,8 @@
     },
     {
      "bracket": "52–53°",
+     "lo": 52,
+     "hi": 53,
      "ticker": "KXHIGHNY-26DEC02-B52.5",
      "bid": 4,
      "ask": 5,
@@ -1000,6 +1272,8 @@
     },
     {
      "bracket": "54–55°",
+     "lo": 54,
+     "hi": 55,
      "ticker": "KXHIGHNY-26DEC02-B54.5",
      "bid": 1,
      "ask": 2,
@@ -1011,6 +1285,8 @@
     },
     {
      "bracket": "≥56°",
+     "lo": 56,
+     "hi": null,
      "ticker": "KXHIGHNY-26DEC02-T55",
      "bid": 0,
      "ask": 1,
@@ -1025,6 +1301,7 @@
   },
   {
    "key": "OKC",
+   "kind": "high",
    "station": "KOKC",
    "city": "Oklahoma City",
    "name": "Oklahoma City (Will Rogers)",
@@ -1038,9 +1315,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "70–71°",
    "bestEdge": -21,
+   "sources": [
+    67.1,
+    67.4,
+    67.6,
+    69.4,
+    69.4,
+    70.0,
+    73.2
+   ],
+   "nws": 70,
    "brackets": [
     {
      "bracket": "≤67°",
+     "lo": null,
+     "hi": 67,
      "ticker": "KXHIGHTOKC-26DEC02-T68",
      "bid": 2,
      "ask": 6,
@@ -1052,6 +1341,8 @@
     },
     {
      "bracket": "68–69°",
+     "lo": 68,
+     "hi": 69,
      "ticker": "KXHIGHTOKC-26DEC02-B68.5",
      "bid": 24,
      "ask": 28,
@@ -1063,6 +1354,8 @@
     },
     {
      "bracket": "70–71°",
+     "lo": 70,
+     "hi": 71,
      "ticker": "KXHIGHTOKC-26DEC02-B70.5",
      "bid": 51,
      "ask": 52,
@@ -1074,6 +1367,8 @@
     },
     {
      "bracket": "72–73°",
+     "lo": 72,
+     "hi": 73,
      "ticker": "KXHIGHTOKC-26DEC02-B72.5",
      "bid": 14,
      "ask": 20,
@@ -1085,6 +1380,8 @@
     },
     {
      "bracket": "74–75°",
+     "lo": 74,
+     "hi": 75,
      "ticker": "KXHIGHTOKC-26DEC02-B74.5",
      "bid": 1,
      "ask": 3,
@@ -1096,6 +1393,8 @@
     },
     {
      "bracket": "≥76°",
+     "lo": 76,
+     "hi": null,
      "ticker": "KXHIGHTOKC-26DEC02-T75",
      "bid": 0,
      "ask": 1,
@@ -1110,6 +1409,7 @@
   },
   {
    "key": "PHL",
+   "kind": "high",
    "station": "KPHL",
    "city": "Philadelphia",
    "name": "Philadelphia (PHL)",
@@ -1123,9 +1423,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "51–52°",
    "bestEdge": -22,
+   "sources": [
+    49.4,
+    49.4,
+    50.6,
+    51.0,
+    51.3,
+    51.6,
+    51.8
+   ],
+   "nws": 51,
    "brackets": [
     {
      "bracket": "≤48°",
+     "lo": null,
+     "hi": 48,
      "ticker": "KXHIGHPHIL-26DEC02-T49",
      "bid": 1,
      "ask": 2,
@@ -1137,6 +1449,8 @@
     },
     {
      "bracket": "49–50°",
+     "lo": 49,
+     "hi": 50,
      "ticker": "KXHIGHPHIL-26DEC02-B49.5",
      "bid": 9,
      "ask": 15,
@@ -1148,6 +1462,8 @@
     },
     {
      "bracket": "51–52°",
+     "lo": 51,
+     "hi": 52,
      "ticker": "KXHIGHPHIL-26DEC02-B51.5",
      "bid": 61,
      "ask": 62,
@@ -1159,6 +1475,8 @@
     },
     {
      "bracket": "53–54°",
+     "lo": 53,
+     "hi": 54,
      "ticker": "KXHIGHPHIL-26DEC02-B53.5",
      "bid": 23,
      "ask": 29,
@@ -1170,6 +1488,8 @@
     },
     {
      "bracket": "55–56°",
+     "lo": 55,
+     "hi": 56,
      "ticker": "KXHIGHPHIL-26DEC02-B55.5",
      "bid": 2,
      "ask": 4,
@@ -1181,6 +1501,8 @@
     },
     {
      "bracket": "≥57°",
+     "lo": 57,
+     "hi": null,
      "ticker": "KXHIGHPHIL-26DEC02-T56",
      "bid": 0,
      "ask": 1,
@@ -1195,6 +1517,7 @@
   },
   {
    "key": "PHX",
+   "kind": "high",
    "station": "KPHX",
    "city": "Phoenix",
    "name": "Phoenix (Sky Harbor)",
@@ -1208,9 +1531,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "≤61°",
    "bestEdge": 8,
+   "sources": [
+    62.1,
+    62.1,
+    62.3,
+    63.9,
+    64.2,
+    64.2,
+    65.1
+   ],
+   "nws": 66,
    "brackets": [
     {
      "bracket": "≤61°",
+     "lo": null,
+     "hi": 61,
      "ticker": "KXHIGHTPHX-26DEC02-T62",
      "bid": 8,
      "ask": 12,
@@ -1222,6 +1557,8 @@
     },
     {
      "bracket": "62–63°",
+     "lo": 62,
+     "hi": 63,
      "ticker": "KXHIGHTPHX-26DEC02-B62.5",
      "bid": 22,
      "ask": 28,
@@ -1233,6 +1570,8 @@
     },
     {
      "bracket": "64–65°",
+     "lo": 64,
+     "hi": 65,
      "ticker": "KXHIGHTPHX-26DEC02-B64.5",
      "bid": 31,
      "ask": 38,
@@ -1244,6 +1583,8 @@
     },
     {
      "bracket": "66–67°",
+     "lo": 66,
+     "hi": 67,
      "ticker": "KXHIGHTPHX-26DEC02-B66.5",
      "bid": 24,
      "ask": 28,
@@ -1255,6 +1596,8 @@
     },
     {
      "bracket": "68–69°",
+     "lo": 68,
+     "hi": 69,
      "ticker": "KXHIGHTPHX-26DEC02-B68.5",
      "bid": 5,
      "ask": 10,
@@ -1266,6 +1609,8 @@
     },
     {
      "bracket": "≥70°",
+     "lo": 70,
+     "hi": null,
      "ticker": "KXHIGHTPHX-26DEC02-T69",
      "bid": 1,
      "ask": 2,
@@ -1280,6 +1625,7 @@
   },
   {
    "key": "SAT",
+   "kind": "high",
    "station": "KSAT",
    "city": "San Antonio",
    "name": "San Antonio (SAT)",
@@ -1293,9 +1639,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "≤74°",
    "bestEdge": 22,
+   "sources": [
+    73.5,
+    74.3,
+    74.3,
+    74.3,
+    74.6,
+    76.6,
+    80.3
+   ],
+   "nws": 76,
    "brackets": [
     {
      "bracket": "≤74°",
+     "lo": null,
+     "hi": 74,
      "ticker": "KXHIGHTSATX-26DEC02-T75",
      "bid": 11,
      "ask": 14,
@@ -1307,6 +1665,8 @@
     },
     {
      "bracket": "75–76°",
+     "lo": 75,
+     "hi": 76,
      "ticker": "KXHIGHTSATX-26DEC02-B75.5",
      "bid": 45,
      "ask": 47,
@@ -1318,6 +1678,8 @@
     },
     {
      "bracket": "77–78°",
+     "lo": 77,
+     "hi": 78,
      "ticker": "KXHIGHTSATX-26DEC02-B77.5",
      "bid": 39,
      "ask": 42,
@@ -1329,6 +1691,8 @@
     },
     {
      "bracket": "79–80°",
+     "lo": 79,
+     "hi": 80,
      "ticker": "KXHIGHTSATX-26DEC02-B79.5",
      "bid": 4,
      "ask": 7,
@@ -1340,6 +1704,8 @@
     },
     {
      "bracket": "81–82°",
+     "lo": 81,
+     "hi": 82,
      "ticker": "KXHIGHTSATX-26DEC02-B81.5",
      "bid": 0,
      "ask": 1,
@@ -1351,6 +1717,8 @@
     },
     {
      "bracket": "≥83°",
+     "lo": 83,
+     "hi": null,
      "ticker": "KXHIGHTSATX-26DEC02-T82",
      "bid": 0,
      "ask": 1,
@@ -1365,6 +1733,7 @@
   },
   {
    "key": "SEA",
+   "kind": "high",
    "station": "KSEA",
    "city": "Seattle",
    "name": "Seattle (Sea-Tac)",
@@ -1378,9 +1747,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "49–50°",
    "bestEdge": -26,
+   "sources": [
+    46.4,
+    46.4,
+    46.8,
+    47.3,
+    47.6,
+    47.9,
+    48.4
+   ],
+   "nws": 47,
    "brackets": [
     {
      "bracket": "≤44°",
+     "lo": null,
+     "hi": 44,
      "ticker": "KXHIGHTSEA-26DEC02-T45",
      "bid": 1,
      "ask": 2,
@@ -1392,6 +1773,8 @@
     },
     {
      "bracket": "45–46°",
+     "lo": 45,
+     "hi": 46,
      "ticker": "KXHIGHTSEA-26DEC02-B45.5",
      "bid": 3,
      "ask": 6,
@@ -1403,6 +1786,8 @@
     },
     {
      "bracket": "47–48°",
+     "lo": 47,
+     "hi": 48,
      "ticker": "KXHIGHTSEA-26DEC02-B47.5",
      "bid": 40,
      "ask": 49,
@@ -1414,6 +1799,8 @@
     },
     {
      "bracket": "49–50°",
+     "lo": 49,
+     "hi": 50,
      "ticker": "KXHIGHTSEA-26DEC02-B49.5",
      "bid": 45,
      "ask": 46,
@@ -1425,6 +1812,8 @@
     },
     {
      "bracket": "51–52°",
+     "lo": 51,
+     "hi": 52,
      "ticker": "KXHIGHTSEA-26DEC02-B51.5",
      "bid": 4,
      "ask": 6,
@@ -1436,6 +1825,8 @@
     },
     {
      "bracket": "≥53°",
+     "lo": 53,
+     "hi": null,
      "ticker": "KXHIGHTSEA-26DEC02-T52",
      "bid": 1,
      "ask": 2,
@@ -1450,6 +1841,7 @@
   },
   {
    "key": "SFO",
+   "kind": "high",
    "station": "KSFO",
    "city": "San Francisco",
    "name": "San Francisco (SFO)",
@@ -1463,9 +1855,21 @@
    "obsMaxSoFar": null,
    "bestBracket": "64–65°",
    "bestEdge": -34,
+   "sources": [
+    61.6,
+    61.6,
+    61.9,
+    62.6,
+    63.3,
+    63.4,
+    64.2
+   ],
+   "nws": 62,
    "brackets": [
     {
      "bracket": "≤59°",
+     "lo": null,
+     "hi": 59,
      "ticker": "KXHIGHTSFO-26DEC02-T60",
      "bid": 1,
      "ask": 2,
@@ -1477,6 +1881,8 @@
     },
     {
      "bracket": "60–61°",
+     "lo": 60,
+     "hi": 61,
      "ticker": "KXHIGHTSFO-26DEC02-B60.5",
      "bid": 3,
      "ask": 4,
@@ -1488,6 +1894,8 @@
     },
     {
      "bracket": "62–63°",
+     "lo": 62,
+     "hi": 63,
      "ticker": "KXHIGHTSFO-26DEC02-B62.5",
      "bid": 25,
      "ask": 32,
@@ -1499,6 +1907,8 @@
     },
     {
      "bracket": "64–65°",
+     "lo": 64,
+     "hi": 65,
      "ticker": "KXHIGHTSFO-26DEC02-B64.5",
      "bid": 57,
      "ask": 60,
@@ -1510,6 +1920,8 @@
     },
     {
      "bracket": "66–67°",
+     "lo": 66,
+     "hi": 67,
      "ticker": "KXHIGHTSFO-26DEC02-B66.5",
      "bid": 6,
      "ask": 9,
@@ -1521,6 +1933,8 @@
     },
     {
      "bracket": "≥68°",
+     "lo": 68,
+     "hi": null,
      "ticker": "KXHIGHTSFO-26DEC02-T67",
      "bid": 1,
      "ask": 2,

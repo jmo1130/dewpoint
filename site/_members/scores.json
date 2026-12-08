@@ -1,45 +1,45 @@
 {
- "updated": "2026-12-07",
- "to": "2026-12-06",
+ "updated": "2026-12-08",
+ "to": "2026-12-07",
  "all": {
-  "days": 210,
-  "brier": 0.673,
-  "marketBrier": 0.505,
-  "skill": -0.3338,
-  "logLoss": 1.268,
-  "marketLogLoss": 0.952,
-  "topHit": 0.4,
-  "marketTopHit": 0.619,
-  "mae": 1.54,
-  "paperPnl": -1617,
-  "trades": 641
+  "days": 246,
+  "brier": 0.658,
+  "marketBrier": 0.497,
+  "skill": -0.3236,
+  "logLoss": 1.247,
+  "marketLogLoss": 0.938,
+  "topHit": 0.431,
+  "marketTopHit": 0.622,
+  "mae": 1.48,
+  "paperPnl": -1945,
+  "trades": 752
  },
  "leads": {
   "0": {
-   "days": 114,
-   "brier": 0.633,
-   "marketBrier": 0.442,
-   "skill": -0.4305,
-   "logLoss": 1.164,
-   "marketLogLoss": 0.814,
-   "topHit": 0.447,
-   "marketTopHit": 0.684,
-   "mae": 1.4,
-   "paperPnl": -257,
-   "trades": 348
+   "days": 132,
+   "brier": 0.617,
+   "marketBrier": 0.433,
+   "skill": -0.4245,
+   "logLoss": 1.139,
+   "marketLogLoss": 0.794,
+   "topHit": 0.477,
+   "marketTopHit": 0.682,
+   "mae": 1.37,
+   "paperPnl": -367,
+   "trades": 401
   },
   "1": {
-   "days": 96,
-   "brier": 0.721,
-   "marketBrier": 0.578,
-   "skill": -0.246,
-   "logLoss": 1.392,
-   "marketLogLoss": 1.115,
-   "topHit": 0.344,
-   "marketTopHit": 0.542,
-   "mae": 1.72,
-   "paperPnl": -1360,
-   "trades": 293
+   "days": 114,
+   "brier": 0.705,
+   "marketBrier": 0.571,
+   "skill": -0.2349,
+   "logLoss": 1.372,
+   "marketLogLoss": 1.104,
+   "topHit": 0.377,
+   "marketTopHit": 0.553,
+   "mae": 1.61,
+   "paperPnl": -1578,
+   "trades": 351
   }
  },
  "cities": [
@@ -49,30 +49,30 @@
    "station": "KATL",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.853,
-     "marketBrier": 0.357,
-     "skill": -1.3867,
-     "logLoss": 1.757,
-     "marketLogLoss": 0.613,
-     "topHit": 0.167,
-     "marketTopHit": 0.833,
-     "mae": 2.72,
-     "paperPnl": -124,
-     "trades": 23
+     "days": 7,
+     "brier": 0.786,
+     "marketBrier": 0.306,
+     "skill": -1.5672,
+     "logLoss": 1.612,
+     "marketLogLoss": 0.529,
+     "topHit": 0.286,
+     "marketTopHit": 0.857,
+     "mae": 2.38,
+     "paperPnl": -130,
+     "trades": 26
     },
     "1": {
-     "days": 5,
-     "brier": 0.805,
-     "marketBrier": 0.636,
-     "skill": -0.2666,
-     "logLoss": 1.668,
-     "marketLogLoss": 1.341,
-     "topHit": 0.2,
-     "marketTopHit": 0.6,
-     "mae": 2.6,
-     "paperPnl": -1,
-     "trades": 22
+     "days": 6,
+     "brier": 0.751,
+     "marketBrier": 0.575,
+     "skill": -0.3063,
+     "logLoss": 1.54,
+     "marketLogLoss": 1.213,
+     "topHit": 0.333,
+     "marketTopHit": 0.667,
+     "mae": 2.3,
+     "paperPnl": -71,
+     "trades": 24
     }
    }
   },
@@ -82,30 +82,30 @@
    "station": "KAUS",
    "leads": {
     "0": {
-     "days": 7,
-     "brier": 0.74,
-     "marketBrier": 0.554,
-     "skill": -0.3351,
-     "logLoss": 1.35,
-     "marketLogLoss": 1.094,
+     "days": 8,
+     "brier": 0.785,
+     "marketBrier": 0.628,
+     "skill": -0.2495,
+     "logLoss": 1.519,
+     "marketLogLoss": 1.231,
      "topHit": 0.0,
-     "marketTopHit": 0.571,
-     "mae": 1.77,
-     "paperPnl": 185,
-     "trades": 24
+     "marketTopHit": 0.5,
+     "mae": 2.05,
+     "paperPnl": 260,
+     "trades": 28
     },
     "1": {
-     "days": 6,
-     "brier": 0.712,
-     "marketBrier": 0.637,
-     "skill": -0.1173,
-     "logLoss": 1.374,
-     "marketLogLoss": 1.209,
-     "topHit": 0.333,
-     "marketTopHit": 0.333,
-     "mae": 1.89,
-     "paperPnl": -56,
-     "trades": 21
+     "days": 7,
+     "brier": 0.788,
+     "marketBrier": 0.745,
+     "skill": -0.0567,
+     "logLoss": 1.762,
+     "marketLogLoss": 1.564,
+     "topHit": 0.286,
+     "marketTopHit": 0.286,
+     "mae": 2.29,
+     "paperPnl": 4,
+     "trades": 25
     }
    }
   },
@@ -115,30 +115,30 @@
    "station": "KBOS",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.65,
-     "marketBrier": 0.384,
-     "skill": -0.6926,
-     "logLoss": 1.112,
-     "marketLogLoss": 0.795,
-     "topHit": 0.333,
-     "marketTopHit": 0.667,
-     "mae": 1.23,
-     "paperPnl": 44,
-     "trades": 21
+     "days": 7,
+     "brier": 0.665,
+     "marketBrier": 0.524,
+     "skill": -0.2679,
+     "logLoss": 1.157,
+     "marketLogLoss": 1.042,
+     "topHit": 0.286,
+     "marketTopHit": 0.571,
+     "mae": 1.41,
+     "paperPnl": 171,
+     "trades": 26
     },
     "1": {
-     "days": 5,
-     "brier": 0.796,
-     "marketBrier": 0.523,
-     "skill": -0.5232,
-     "logLoss": 1.484,
-     "marketLogLoss": 1.114,
+     "days": 6,
+     "brier": 0.792,
+     "marketBrier": 0.637,
+     "skill": -0.2448,
+     "logLoss": 1.477,
+     "marketLogLoss": 1.414,
      "topHit": 0.0,
-     "marketTopHit": 0.8,
-     "mae": 1.72,
-     "paperPnl": -73,
-     "trades": 20
+     "marketTopHit": 0.667,
+     "mae": 1.85,
+     "paperPnl": 55,
+     "trades": 23
     }
    }
   },
@@ -148,30 +148,30 @@
    "station": "KMDW",
    "leads": {
     "0": {
-     "days": 7,
-     "brier": 0.585,
-     "marketBrier": 0.396,
-     "skill": -0.4762,
-     "logLoss": 1.05,
-     "marketLogLoss": 0.632,
-     "topHit": 0.571,
-     "marketTopHit": 0.571,
-     "mae": 1.12,
-     "paperPnl": -82,
-     "trades": 21
+     "days": 8,
+     "brier": 0.55,
+     "marketBrier": 0.441,
+     "skill": -0.2475,
+     "logLoss": 0.995,
+     "marketLogLoss": 0.677,
+     "topHit": 0.625,
+     "marketTopHit": 0.5,
+     "mae": 1.09,
+     "paperPnl": 31,
+     "trades": 24
     },
     "1": {
-     "days": 6,
-     "brier": 0.82,
-     "marketBrier": 0.546,
-     "skill": -0.501,
-     "logLoss": 1.515,
-     "marketLogLoss": 0.933,
-     "topHit": 0.167,
-     "marketTopHit": 0.5,
-     "mae": 2.17,
-     "paperPnl": -168,
-     "trades": 21
+     "days": 7,
+     "brier": 0.786,
+     "marketBrier": 0.562,
+     "skill": -0.399,
+     "logLoss": 1.46,
+     "marketLogLoss": 0.939,
+     "topHit": 0.286,
+     "marketTopHit": 0.429,
+     "mae": 1.99,
+     "paperPnl": -134,
+     "trades": 25
     }
    }
   },
@@ -181,30 +181,30 @@
    "station": "KDCA",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.671,
-     "marketBrier": 0.62,
-     "skill": -0.0826,
-     "logLoss": 1.219,
-     "marketLogLoss": 1.155,
-     "topHit": 0.333,
-     "marketTopHit": 0.5,
-     "mae": 1.31,
-     "paperPnl": 121,
-     "trades": 21
+     "days": 7,
+     "brier": 0.639,
+     "marketBrier": 0.531,
+     "skill": -0.2021,
+     "logLoss": 1.152,
+     "marketLogLoss": 0.993,
+     "topHit": 0.429,
+     "marketTopHit": 0.571,
+     "mae": 1.38,
+     "paperPnl": 118,
+     "trades": 24
     },
     "1": {
-     "days": 5,
-     "brier": 0.662,
-     "marketBrier": 0.65,
-     "skill": -0.018,
-     "logLoss": 1.214,
-     "marketLogLoss": 1.163,
-     "topHit": 0.2,
-     "marketTopHit": 0.4,
-     "mae": 0.84,
-     "paperPnl": 43,
-     "trades": 5
+     "days": 6,
+     "brier": 0.652,
+     "marketBrier": 0.653,
+     "skill": 0.0003,
+     "logLoss": 1.207,
+     "marketLogLoss": 1.164,
+     "topHit": 0.333,
+     "marketTopHit": 0.333,
+     "mae": 0.73,
+     "paperPnl": 66,
+     "trades": 7
     }
    }
   },
@@ -214,30 +214,30 @@
    "station": "KDEN",
    "leads": {
     "0": {
-     "days": 7,
-     "brier": 0.766,
-     "marketBrier": 0.461,
-     "skill": -0.6621,
-     "logLoss": 1.445,
-     "marketLogLoss": 0.866,
+     "days": 8,
+     "brier": 0.769,
+     "marketBrier": 0.476,
+     "skill": -0.613,
+     "logLoss": 1.453,
+     "marketLogLoss": 0.883,
      "topHit": 0.0,
-     "marketTopHit": 0.714,
+     "marketTopHit": 0.625,
      "mae": 1.66,
-     "paperPnl": -198,
-     "trades": 30
+     "paperPnl": -240,
+     "trades": 34
     },
     "1": {
-     "days": 6,
-     "brier": 0.816,
-     "marketBrier": 0.684,
-     "skill": -0.1942,
-     "logLoss": 1.661,
-     "marketLogLoss": 1.312,
+     "days": 7,
+     "brier": 0.81,
+     "marketBrier": 0.661,
+     "skill": -0.2259,
+     "logLoss": 1.643,
+     "marketLogLoss": 1.26,
      "topHit": 0.0,
-     "marketTopHit": 0.5,
-     "mae": 2.0,
-     "paperPnl": -136,
-     "trades": 16
+     "marketTopHit": 0.571,
+     "mae": 1.92,
+     "paperPnl": -186,
+     "trades": 20
     }
    }
   },
@@ -247,30 +247,30 @@
    "station": "KDFW",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.629,
-     "marketBrier": 0.344,
-     "skill": -0.8293,
-     "logLoss": 1.153,
+     "days": 7,
+     "brier": 0.603,
+     "marketBrier": 0.337,
+     "skill": -0.7878,
+     "logLoss": 1.109,
      "marketLogLoss": 0.552,
-     "topHit": 0.667,
-     "marketTopHit": 0.833,
-     "mae": 2.88,
-     "paperPnl": -142,
-     "trades": 20
+     "topHit": 0.714,
+     "marketTopHit": 0.857,
+     "mae": 2.56,
+     "paperPnl": -159,
+     "trades": 23
     },
     "1": {
-     "days": 5,
-     "brier": 0.782,
-     "marketBrier": 0.422,
-     "skill": -0.8564,
-     "logLoss": 1.595,
-     "marketLogLoss": 0.787,
-     "topHit": 0.6,
-     "marketTopHit": 0.6,
-     "mae": 4.14,
-     "paperPnl": -149,
-     "trades": 20
+     "days": 6,
+     "brier": 0.737,
+     "marketBrier": 0.443,
+     "skill": -0.6642,
+     "logLoss": 1.491,
+     "marketLogLoss": 0.803,
+     "topHit": 0.667,
+     "marketTopHit": 0.5,
+     "mae": 3.53,
+     "paperPnl": -120,
+     "trades": 22
     }
    }
   },
@@ -280,30 +280,30 @@
    "station": "KHOU",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.534,
-     "marketBrier": 0.452,
-     "skill": -0.1803,
-     "logLoss": 1.078,
-     "marketLogLoss": 1.253,
-     "topHit": 0.833,
-     "marketTopHit": 0.833,
-     "mae": 1.25,
-     "paperPnl": 51,
-     "trades": 16
+     "days": 7,
+     "brier": 0.565,
+     "marketBrier": 0.445,
+     "skill": -0.2696,
+     "logLoss": 1.124,
+     "marketLogLoss": 1.168,
+     "topHit": 0.714,
+     "marketTopHit": 0.857,
+     "mae": 1.27,
+     "paperPnl": -5,
+     "trades": 19
     },
     "1": {
-     "days": 5,
-     "brier": 0.721,
-     "marketBrier": 0.687,
-     "skill": -0.0498,
-     "logLoss": 1.429,
-     "marketLogLoss": 1.802,
-     "topHit": 0.4,
-     "marketTopHit": 0.4,
-     "mae": 1.56,
-     "paperPnl": 80,
-     "trades": 17
+     "days": 6,
+     "brier": 0.731,
+     "marketBrier": 0.675,
+     "skill": -0.084,
+     "logLoss": 1.458,
+     "marketLogLoss": 1.681,
+     "topHit": 0.333,
+     "marketTopHit": 0.333,
+     "mae": 1.52,
+     "paperPnl": 20,
+     "trades": 22
     }
    }
   },
@@ -313,30 +313,30 @@
    "station": "KLAS",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.514,
-     "marketBrier": 0.394,
-     "skill": -0.3064,
-     "logLoss": 0.953,
-     "marketLogLoss": 0.785,
-     "topHit": 0.667,
-     "marketTopHit": 0.833,
-     "mae": 0.89,
-     "paperPnl": 18,
-     "trades": 15
+     "days": 7,
+     "brier": 0.49,
+     "marketBrier": 0.343,
+     "skill": -0.429,
+     "logLoss": 0.908,
+     "marketLogLoss": 0.696,
+     "topHit": 0.714,
+     "marketTopHit": 0.857,
+     "mae": 0.9,
+     "paperPnl": -15,
+     "trades": 18
     },
     "1": {
-     "days": 5,
-     "brier": 0.632,
-     "marketBrier": 0.578,
-     "skill": -0.0933,
-     "logLoss": 1.215,
-     "marketLogLoss": 1.195,
-     "topHit": 0.6,
-     "marketTopHit": 0.4,
-     "mae": 1.34,
-     "paperPnl": 73,
-     "trades": 13
+     "days": 6,
+     "brier": 0.638,
+     "marketBrier": 0.497,
+     "skill": -0.2843,
+     "logLoss": 1.205,
+     "marketLogLoss": 1.041,
+     "topHit": 0.5,
+     "marketTopHit": 0.5,
+     "mae": 1.44,
+     "paperPnl": 20,
+     "trades": 17
     }
    }
   },
@@ -346,30 +346,30 @@
    "station": "KLAX",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.686,
-     "marketBrier": 0.544,
-     "skill": -0.26,
-     "logLoss": 1.109,
-     "marketLogLoss": 0.947,
-     "topHit": 0.333,
-     "marketTopHit": 0.5,
-     "mae": 1.38,
-     "paperPnl": 17,
-     "trades": 14
+     "days": 7,
+     "brier": 0.678,
+     "marketBrier": 0.5,
+     "skill": -0.3551,
+     "logLoss": 1.106,
+     "marketLogLoss": 0.877,
+     "topHit": 0.286,
+     "marketTopHit": 0.571,
+     "mae": 1.3,
+     "paperPnl": -60,
+     "trades": 18
     },
     "1": {
-     "days": 5,
-     "brier": 0.71,
-     "marketBrier": 0.468,
-     "skill": -0.5187,
-     "logLoss": 1.261,
-     "marketLogLoss": 0.812,
-     "topHit": 0.2,
-     "marketTopHit": 0.8,
-     "mae": 1.29,
-     "paperPnl": -124,
-     "trades": 13
+     "days": 6,
+     "brier": 0.693,
+     "marketBrier": 0.453,
+     "skill": -0.5292,
+     "logLoss": 1.227,
+     "marketLogLoss": 0.782,
+     "topHit": 0.167,
+     "marketTopHit": 0.833,
+     "mae": 1.19,
+     "paperPnl": -182,
+     "trades": 16
     }
    }
   },
@@ -379,30 +379,30 @@
    "station": "KMIA",
    "leads": {
     "0": {
-     "days": 7,
-     "brier": 0.736,
-     "marketBrier": 0.539,
-     "skill": -0.3657,
-     "logLoss": 1.362,
-     "marketLogLoss": 0.83,
-     "topHit": 0.429,
-     "marketTopHit": 0.571,
-     "mae": 1.3,
-     "paperPnl": 221,
-     "trades": 22
+     "days": 8,
+     "brier": 0.684,
+     "marketBrier": 0.493,
+     "skill": -0.3868,
+     "logLoss": 1.27,
+     "marketLogLoss": 0.772,
+     "topHit": 0.5,
+     "marketTopHit": 0.625,
+     "mae": 1.21,
+     "paperPnl": 186,
+     "trades": 24
     },
     "1": {
-     "days": 6,
-     "brier": 0.737,
-     "marketBrier": 0.524,
-     "skill": -0.4047,
-     "logLoss": 1.484,
-     "marketLogLoss": 0.831,
-     "topHit": 0.333,
-     "marketTopHit": 0.5,
-     "mae": 1.54,
-     "paperPnl": -179,
-     "trades": 21
+     "days": 7,
+     "brier": 0.698,
+     "marketBrier": 0.496,
+     "skill": -0.4076,
+     "logLoss": 1.398,
+     "marketLogLoss": 0.794,
+     "topHit": 0.429,
+     "marketTopHit": 0.571,
+     "mae": 1.35,
+     "paperPnl": -197,
+     "trades": 24
     }
    }
   },
@@ -412,30 +412,30 @@
    "station": "KNYC",
    "leads": {
     "0": {
-     "days": 7,
-     "brier": 0.672,
-     "marketBrier": 0.281,
-     "skill": -1.3872,
-     "logLoss": 1.215,
-     "marketLogLoss": 0.508,
-     "topHit": 0.286,
-     "marketTopHit": 0.714,
-     "mae": 1.26,
-     "paperPnl": -330,
-     "trades": 23
+     "days": 8,
+     "brier": 0.626,
+     "marketBrier": 0.247,
+     "skill": -1.5364,
+     "logLoss": 1.136,
+     "marketLogLoss": 0.453,
+     "topHit": 0.375,
+     "marketTopHit": 0.75,
+     "mae": 1.24,
+     "paperPnl": -342,
+     "trades": 26
     },
     "1": {
-     "days": 6,
-     "brier": 0.657,
-     "marketBrier": 0.381,
-     "skill": -0.7273,
-     "logLoss": 1.183,
-     "marketLogLoss": 0.689,
-     "topHit": 0.333,
-     "marketTopHit": 0.833,
-     "mae": 1.47,
-     "paperPnl": -353,
-     "trades": 18
+     "days": 7,
+     "brier": 0.649,
+     "marketBrier": 0.38,
+     "skill": -0.709,
+     "logLoss": 1.164,
+     "marketLogLoss": 0.685,
+     "topHit": 0.286,
+     "marketTopHit": 0.857,
+     "mae": 1.35,
+     "paperPnl": -384,
+     "trades": 22
     }
    }
   },
@@ -445,30 +445,30 @@
    "station": "KOKC",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.535,
-     "marketBrier": 0.286,
-     "skill": -0.8698,
-     "logLoss": 1.026,
-     "marketLogLoss": 0.493,
-     "topHit": 0.667,
-     "marketTopHit": 0.833,
-     "mae": 1.24,
-     "paperPnl": -55,
-     "trades": 17
+     "days": 7,
+     "brier": 0.517,
+     "marketBrier": 0.271,
+     "skill": -0.9095,
+     "logLoss": 0.99,
+     "marketLogLoss": 0.481,
+     "topHit": 0.714,
+     "marketTopHit": 0.857,
+     "mae": 1.18,
+     "paperPnl": -98,
+     "trades": 19
     },
     "1": {
-     "days": 5,
-     "brier": 0.75,
-     "marketBrier": 0.703,
-     "skill": -0.0669,
-     "logLoss": 1.526,
-     "marketLogLoss": 1.449,
-     "topHit": 0.4,
-     "marketTopHit": 0.4,
-     "mae": 2.18,
-     "paperPnl": -104,
-     "trades": 15
+     "days": 6,
+     "brier": 0.711,
+     "marketBrier": 0.662,
+     "skill": -0.075,
+     "logLoss": 1.436,
+     "marketLogLoss": 1.337,
+     "topHit": 0.5,
+     "marketTopHit": 0.5,
+     "mae": 1.93,
+     "paperPnl": -145,
+     "trades": 20
     }
    }
   },
@@ -478,30 +478,30 @@
    "station": "KPHL",
    "leads": {
     "0": {
-     "days": 7,
+     "days": 8,
      "brier": 0.434,
-     "marketBrier": 0.243,
-     "skill": -0.7848,
-     "logLoss": 0.803,
-     "marketLogLoss": 0.472,
-     "topHit": 0.857,
-     "marketTopHit": 0.857,
-     "mae": 0.77,
-     "paperPnl": -107,
-     "trades": 20
+     "marketBrier": 0.213,
+     "skill": -1.0385,
+     "logLoss": 0.79,
+     "marketLogLoss": 0.416,
+     "topHit": 0.875,
+     "marketTopHit": 0.875,
+     "mae": 0.83,
+     "paperPnl": -110,
+     "trades": 23
     },
     "1": {
-     "days": 6,
-     "brier": 0.615,
-     "marketBrier": 0.507,
-     "skill": -0.2121,
-     "logLoss": 1.123,
-     "marketLogLoss": 0.872,
-     "topHit": 0.5,
-     "marketTopHit": 0.5,
-     "mae": 1.27,
-     "paperPnl": -95,
-     "trades": 16
+     "days": 7,
+     "brier": 0.602,
+     "marketBrier": 0.545,
+     "skill": -0.1059,
+     "logLoss": 1.105,
+     "marketLogLoss": 0.927,
+     "topHit": 0.571,
+     "marketTopHit": 0.429,
+     "mae": 1.12,
+     "paperPnl": 9,
+     "trades": 19
     }
    }
   },
@@ -511,30 +511,30 @@
    "station": "KPHX",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.567,
-     "marketBrier": 0.523,
-     "skill": -0.0844,
-     "logLoss": 1.052,
-     "marketLogLoss": 0.937,
-     "topHit": 0.667,
-     "marketTopHit": 0.667,
+     "days": 7,
+     "brier": 0.551,
+     "marketBrier": 0.482,
+     "skill": -0.1431,
+     "logLoss": 1.017,
+     "marketLogLoss": 0.869,
+     "topHit": 0.714,
+     "marketTopHit": 0.714,
      "mae": 1.24,
-     "paperPnl": -23,
-     "trades": 18
+     "paperPnl": -65,
+     "trades": 20
     },
     "1": {
-     "days": 5,
-     "brier": 0.719,
-     "marketBrier": 0.563,
-     "skill": -0.2781,
-     "logLoss": 1.476,
-     "marketLogLoss": 1.152,
-     "topHit": 0.4,
-     "marketTopHit": 0.6,
-     "mae": 1.5,
-     "paperPnl": -98,
-     "trades": 15
+     "days": 6,
+     "brier": 0.676,
+     "marketBrier": 0.548,
+     "skill": -0.2329,
+     "logLoss": 1.375,
+     "marketLogLoss": 1.085,
+     "topHit": 0.5,
+     "marketTopHit": 0.667,
+     "mae": 1.35,
+     "paperPnl": -118,
+     "trades": 18
     }
    }
   },
@@ -544,30 +544,30 @@
    "station": "KSAT",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.653,
-     "marketBrier": 0.418,
-     "skill": -0.561,
-     "logLoss": 1.196,
-     "marketLogLoss": 0.738,
-     "topHit": 0.167,
-     "marketTopHit": 0.667,
-     "mae": 1.21,
-     "paperPnl": -111,
-     "trades": 16
+     "days": 7,
+     "brier": 0.625,
+     "marketBrier": 0.45,
+     "skill": -0.3906,
+     "logLoss": 1.149,
+     "marketLogLoss": 0.756,
+     "topHit": 0.286,
+     "marketTopHit": 0.571,
+     "mae": 1.09,
+     "paperPnl": -60,
+     "trades": 18
     },
     "1": {
-     "days": 5,
-     "brier": 0.632,
-     "marketBrier": 0.596,
-     "skill": -0.0616,
-     "logLoss": 1.193,
-     "marketLogLoss": 1.173,
-     "topHit": 0.6,
-     "marketTopHit": 0.6,
-     "mae": 0.77,
-     "paperPnl": -14,
-     "trades": 12
+     "days": 6,
+     "brier": 0.607,
+     "marketBrier": 0.536,
+     "skill": -0.131,
+     "logLoss": 1.143,
+     "marketLogLoss": 1.066,
+     "topHit": 0.667,
+     "marketTopHit": 0.667,
+     "mae": 0.8,
+     "paperPnl": -85,
+     "trades": 15
     }
    }
   },
@@ -577,30 +577,30 @@
    "station": "KSEA",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.626,
-     "marketBrier": 0.734,
-     "skill": 0.1462,
-     "logLoss": 1.148,
-     "marketLogLoss": 1.148,
-     "topHit": 0.5,
-     "marketTopHit": 0.333,
-     "mae": 0.79,
-     "paperPnl": 292,
-     "trades": 13
+     "days": 7,
+     "brier": 0.578,
+     "marketBrier": 0.647,
+     "skill": 0.1064,
+     "logLoss": 1.067,
+     "marketLogLoss": 1.034,
+     "topHit": 0.571,
+     "marketTopHit": 0.429,
+     "mae": 0.73,
+     "paperPnl": 248,
+     "trades": 15
     },
     "1": {
-     "days": 5,
-     "brier": 0.843,
-     "marketBrier": 0.859,
-     "skill": 0.018,
-     "logLoss": 1.651,
-     "marketLogLoss": 1.424,
-     "topHit": 0.2,
-     "marketTopHit": 0.2,
-     "mae": 1.65,
-     "paperPnl": 65,
-     "trades": 15
+     "days": 6,
+     "brier": 0.806,
+     "marketBrier": 0.745,
+     "skill": -0.0825,
+     "logLoss": 1.556,
+     "marketLogLoss": 1.254,
+     "topHit": 0.167,
+     "marketTopHit": 0.333,
+     "mae": 1.5,
+     "paperPnl": -8,
+     "trades": 18
     }
    }
   },
@@ -610,30 +610,30 @@
    "station": "KSFO",
    "leads": {
     "0": {
-     "days": 6,
-     "brier": 0.517,
-     "marketBrier": 0.461,
-     "skill": -0.1211,
-     "logLoss": 0.882,
-     "marketLogLoss": 0.923,
-     "topHit": 0.667,
-     "marketTopHit": 0.833,
-     "mae": 1.16,
-     "paperPnl": -34,
-     "trades": 14
+     "days": 7,
+     "brier": 0.54,
+     "marketBrier": 0.475,
+     "skill": -0.136,
+     "logLoss": 0.902,
+     "marketLogLoss": 0.909,
+     "topHit": 0.571,
+     "marketTopHit": 0.714,
+     "mae": 1.11,
+     "paperPnl": -97,
+     "trades": 16
     },
     "1": {
-     "days": 5,
-     "brier": 0.556,
-     "marketBrier": 0.489,
-     "skill": -0.1383,
-     "logLoss": 1.014,
-     "marketLogLoss": 0.988,
-     "topHit": 0.8,
-     "marketTopHit": 0.8,
-     "mae": 0.92,
-     "paperPnl": -69,
-     "trades": 13
+     "days": 6,
+     "brier": 0.551,
+     "marketBrier": 0.476,
+     "skill": -0.1566,
+     "logLoss": 1.003,
+     "marketLogLoss": 0.947,
+     "topHit": 0.833,
+     "marketTopHit": 0.833,
+     "mae": 0.81,
+     "paperPnl": -126,
+     "trades": 14
     }
    }
   }
@@ -642,135 +642,819 @@
   "0": [
    {
     "p": 0.05,
-    "ours": 0.012,
-    "oursN": 325,
-    "market": 0.023,
-    "marketN": 443
+    "ours": 0.013,
+    "oursN": 379,
+    "market": 0.021,
+    "marketN": 516
    },
    {
     "p": 0.15,
-    "ours": 0.16,
-    "oursN": 100,
-    "market": 0.091,
-    "marketN": 55
+    "ours": 0.144,
+    "oursN": 111,
+    "market": 0.1,
+    "marketN": 60
    },
    {
     "p": 0.25,
-    "ours": 0.227,
-    "oursN": 110,
-    "market": 0.192,
-    "marketN": 26
+    "ours": 0.219,
+    "oursN": 128,
+    "market": 0.172,
+    "marketN": 29
    },
    {
     "p": 0.35,
-    "ours": 0.357,
-    "oursN": 70,
+    "ours": 0.333,
+    "oursN": 81,
     "market": 0.333,
-    "marketN": 36
+    "marketN": 42
    },
    {
     "p": 0.45,
-    "ours": 0.5,
-    "oursN": 48,
-    "market": 0.462,
-    "marketN": 26
+    "ours": 0.554,
+    "oursN": 56,
+    "market": 0.438,
+    "marketN": 32
    },
    {
     "p": 0.55,
-    "ours": 0.63,
-    "oursN": 27,
-    "market": 0.618,
-    "marketN": 34
+    "ours": 0.667,
+    "oursN": 33,
+    "market": 0.605,
+    "marketN": 38
    },
    {
     "p": 0.65,
     "ours": 0.667,
     "oursN": 3,
-    "market": 0.565,
-    "marketN": 23
+    "market": 0.607,
+    "marketN": 28
    },
    {
     "p": 0.75,
     "ours": null,
     "oursN": 0,
-    "market": 0.8,
-    "marketN": 15
+    "market": 0.812,
+    "marketN": 16
    },
    {
     "p": 0.85,
     "ours": null,
     "oursN": 0,
-    "market": 0.944,
-    "marketN": 18
+    "market": 0.947,
+    "marketN": 19
    },
    {
     "p": 0.95,
     "ours": 1.0,
     "oursN": 1,
-    "market": 0.875,
-    "marketN": 8
+    "market": 0.917,
+    "marketN": 12
    }
   ],
   "1": [
    {
     "p": 0.05,
-    "ours": 0.027,
-    "oursN": 222,
+    "ours": 0.026,
+    "oursN": 267,
     "market": 0.029,
-    "marketN": 312
+    "marketN": 375
    },
    {
     "p": 0.15,
-    "ours": 0.125,
-    "oursN": 120,
-    "market": 0.134,
-    "marketN": 67
+    "ours": 0.109,
+    "oursN": 138,
+    "market": 0.114,
+    "marketN": 79
    },
    {
     "p": 0.25,
-    "ours": 0.275,
-    "oursN": 131,
-    "market": 0.153,
-    "marketN": 59
+    "ours": 0.255,
+    "oursN": 153,
+    "market": 0.161,
+    "marketN": 62
    },
    {
     "p": 0.35,
-    "ours": 0.355,
-    "oursN": 76,
-    "market": 0.386,
-    "marketN": 44
+    "ours": 0.394,
+    "oursN": 94,
+    "market": 0.368,
+    "marketN": 57
    },
    {
     "p": 0.45,
-    "ours": 0.462,
-    "oursN": 26,
-    "market": 0.38,
-    "marketN": 50
+    "ours": 0.516,
+    "oursN": 31,
+    "market": 0.397,
+    "marketN": 58
    },
    {
     "p": 0.55,
     "ours": null,
     "oursN": 0,
-    "market": 0.758,
-    "marketN": 33
+    "market": 0.769,
+    "marketN": 39
    },
    {
     "p": 0.65,
     "ours": 0.0,
     "oursN": 1,
-    "market": 0.625,
-    "marketN": 8
+    "market": 0.6,
+    "marketN": 10
    },
    {
     "p": 0.75,
     "ours": null,
     "oursN": 0,
     "market": 1.0,
-    "marketN": 3
+    "marketN": 4
    }
   ]
  },
  "log": [
+  {
+   "date": "2026-12-07",
+   "city": "San Francisco",
+   "key": "SFO",
+   "station": "KSFO",
+   "lead": 1,
+   "mu": 59.7,
+   "sigma": 1.8,
+   "high": 60,
+   "bracket": "60–61°",
+   "pModel": 0.387,
+   "pMarket": 0.475,
+   "brier": 0.524,
+   "marketBrier": 0.414,
+   "paperPnl": -56.7,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 1
+  },
+  {
+   "date": "2026-12-07",
+   "city": "San Francisco",
+   "key": "SFO",
+   "station": "KSFO",
+   "lead": 0,
+   "mu": 59.2,
+   "sigma": 1.3,
+   "high": 60,
+   "bracket": "60–61°",
+   "pModel": 0.36,
+   "pMarket": 0.438,
+   "brier": 0.674,
+   "marketBrier": 0.557,
+   "paperPnl": -62.9,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Seattle",
+   "key": "SEA",
+   "station": "KSEA",
+   "lead": 1,
+   "mu": 51.7,
+   "sigma": 1.8,
+   "high": 51,
+   "bracket": "50–51°",
+   "pModel": 0.34,
+   "pMarket": 0.665,
+   "brier": 0.619,
+   "marketBrier": 0.173,
+   "paperPnl": -72.3,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Seattle",
+   "key": "SEA",
+   "station": "KSEA",
+   "lead": 0,
+   "mu": 50.6,
+   "sigma": 1.3,
+   "high": 51,
+   "bracket": "50–51°",
+   "pModel": 0.557,
+   "pMarket": 0.707,
+   "brier": 0.287,
+   "marketBrier": 0.125,
+   "paperPnl": -44.3,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "San Antonio",
+   "key": "SAT",
+   "station": "KSAT",
+   "lead": 1,
+   "mu": 62.9,
+   "sigma": 1.8,
+   "high": 62,
+   "bracket": "62–63°",
+   "pModel": 0.41,
+   "pMarket": 0.589,
+   "brier": 0.478,
+   "marketBrier": 0.24,
+   "paperPnl": -70.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "San Antonio",
+   "key": "SAT",
+   "station": "KSAT",
+   "lead": 0,
+   "mu": 62.3,
+   "sigma": 1.8,
+   "high": 62,
+   "bracket": "62–63°",
+   "pModel": 0.42,
+   "pMarket": 0.421,
+   "brier": 0.459,
+   "marketBrier": 0.638,
+   "paperPnl": 51.1,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Phoenix",
+   "key": "PHX",
+   "station": "KPHX",
+   "lead": 1,
+   "mu": 69.4,
+   "sigma": 1.8,
+   "high": 70,
+   "bracket": "69–70°",
+   "pModel": 0.421,
+   "pMarket": 0.471,
+   "brier": 0.457,
+   "marketBrier": 0.474,
+   "paperPnl": -20.9,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Phoenix",
+   "key": "PHX",
+   "station": "KPHX",
+   "lead": 0,
+   "mu": 68.8,
+   "sigma": 1.5,
+   "high": 70,
+   "bracket": "69–70°",
+   "pModel": 0.446,
+   "pMarket": 0.632,
+   "brier": 0.456,
+   "marketBrier": 0.238,
+   "paperPnl": -41.9,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Philadelphia",
+   "key": "PHL",
+   "station": "KPHL",
+   "lead": 1,
+   "mu": 68.2,
+   "sigma": 2.1,
+   "high": 68,
+   "bracket": "68–69°",
+   "pModel": 0.37,
+   "pMarket": 0.285,
+   "brier": 0.527,
+   "marketBrier": 0.769,
+   "paperPnl": 104.2,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Philadelphia",
+   "key": "PHL",
+   "station": "KPHL",
+   "lead": 0,
+   "mu": 66.7,
+   "sigma": 1.7,
+   "high": 68,
+   "bracket": "68–69°",
+   "pModel": 0.494,
+   "pMarket": 0.975,
+   "brier": 0.433,
+   "marketBrier": 0.001,
+   "paperPnl": -3.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Oklahoma City",
+   "key": "OKC",
+   "station": "KOKC",
+   "lead": 1,
+   "mu": 48.4,
+   "sigma": 2.1,
+   "high": 49,
+   "bracket": "48–49°",
+   "pModel": 0.372,
+   "pMarket": 0.46,
+   "brier": 0.52,
+   "marketBrier": 0.457,
+   "paperPnl": -40.4,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 5
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Oklahoma City",
+   "key": "OKC",
+   "station": "KOKC",
+   "lead": 0,
+   "mu": 48.2,
+   "sigma": 1.6,
+   "high": 49,
+   "bracket": "48–49°",
+   "pModel": 0.459,
+   "pMarket": 0.667,
+   "brier": 0.411,
+   "marketBrier": 0.18,
+   "paperPnl": -43.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "New York",
+   "key": "NYC",
+   "station": "KNYC",
+   "lead": 1,
+   "mu": 67.7,
+   "sigma": 1.8,
+   "high": 67,
+   "bracket": "66–67°",
+   "pModel": 0.349,
+   "pMarket": 0.515,
+   "brier": 0.602,
+   "marketBrier": 0.376,
+   "paperPnl": -30.2,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
+  },
+  {
+   "date": "2026-12-07",
+   "city": "New York",
+   "key": "NYC",
+   "station": "KNYC",
+   "lead": 0,
+   "mu": 65.9,
+   "sigma": 2.4,
+   "high": 67,
+   "bracket": "66–67°",
+   "pModel": 0.561,
+   "pMarket": 0.937,
+   "brier": 0.309,
+   "marketBrier": 0.006,
+   "paperPnl": -11.8,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Miami",
+   "key": "MIA",
+   "station": "KMIA",
+   "lead": 1,
+   "mu": 86.2,
+   "sigma": 1.8,
+   "high": 86,
+   "bracket": "86–87°",
+   "pModel": 0.415,
+   "pMarket": 0.564,
+   "brier": 0.468,
+   "marketBrier": 0.326,
+   "paperPnl": -17.6,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Miami",
+   "key": "MIA",
+   "station": "KMIA",
+   "lead": 0,
+   "mu": 86.5,
+   "sigma": 1.4,
+   "high": 86,
+   "bracket": "86–87°",
+   "pModel": 0.534,
+   "pMarket": 0.695,
+   "brier": 0.314,
+   "marketBrier": 0.169,
+   "paperPnl": -35.7,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Los Angeles",
+   "key": "LAX",
+   "station": "KLAX",
+   "lead": 1,
+   "mu": 70.7,
+   "sigma": 1.8,
+   "high": 70,
+   "bracket": "69–70°",
+   "pModel": 0.348,
+   "pMarket": 0.529,
+   "brier": 0.607,
+   "marketBrier": 0.381,
+   "paperPnl": -57.2,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Los Angeles",
+   "key": "LAX",
+   "station": "KLAX",
+   "lead": 0,
+   "mu": 70.8,
+   "sigma": 1.8,
+   "high": 70,
+   "bracket": "69–70°",
+   "pModel": 0.338,
+   "pMarket": 0.634,
+   "brier": 0.63,
+   "marketBrier": 0.236,
+   "paperPnl": -77.5,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Las Vegas",
+   "key": "LAS",
+   "station": "KLAS",
+   "lead": 1,
+   "mu": 58.9,
+   "sigma": 1.8,
+   "high": 57,
+   "bracket": "57–58°",
+   "pModel": 0.315,
+   "pMarket": 0.762,
+   "brier": 0.669,
+   "marketBrier": 0.091,
+   "paperPnl": -52.8,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Las Vegas",
+   "key": "LAS",
+   "station": "KLAS",
+   "lead": 0,
+   "mu": 58.0,
+   "sigma": 1.3,
+   "high": 57,
+   "bracket": "57–58°",
+   "pModel": 0.526,
+   "pMarket": 0.85,
+   "brier": 0.343,
+   "marketBrier": 0.037,
+   "paperPnl": -32.9,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Houston",
+   "key": "HOU",
+   "station": "KHOU",
+   "lead": 1,
+   "mu": 62.3,
+   "sigma": 3.4,
+   "high": 61,
+   "bracket": "60–61°",
+   "pModel": 0.202,
+   "pMarket": 0.341,
+   "brier": 0.784,
+   "marketBrier": 0.615,
+   "paperPnl": -59.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 5
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Houston",
+   "key": "HOU",
+   "station": "KHOU",
+   "lead": 0,
+   "mu": 62.4,
+   "sigma": 2.2,
+   "high": 61,
+   "bracket": "60–61°",
+   "pModel": 0.248,
+   "pMarket": 0.516,
+   "brier": 0.754,
+   "marketBrier": 0.403,
+   "paperPnl": -55.9,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Dallas",
+   "key": "DFW",
+   "station": "KDFW",
+   "lead": 1,
+   "mu": 54.5,
+   "sigma": 2.0,
+   "high": 55,
+   "bracket": "54–55°",
+   "pModel": 0.378,
+   "pMarket": 0.413,
+   "brier": 0.512,
+   "marketBrier": 0.551,
+   "paperPnl": 28.7,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Dallas",
+   "key": "DFW",
+   "station": "KDFW",
+   "lead": 0,
+   "mu": 54.4,
+   "sigma": 1.8,
+   "high": 55,
+   "bracket": "54–55°",
+   "pModel": 0.43,
+   "pMarket": 0.579,
+   "brier": 0.446,
+   "marketBrier": 0.297,
+   "paperPnl": -16.8,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Denver",
+   "key": "DEN",
+   "station": "KDEN",
+   "lead": 1,
+   "mu": 41.5,
+   "sigma": 2.9,
+   "high": 43,
+   "bracket": "43–44°",
+   "pModel": 0.216,
+   "pMarket": 0.388,
+   "brier": 0.77,
+   "marketBrier": 0.522,
+   "paperPnl": -50.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Denver",
+   "key": "DEN",
+   "station": "KDEN",
+   "lead": 0,
+   "mu": 41.4,
+   "sigma": 2.5,
+   "high": 43,
+   "bracket": "43–44°",
+   "pModel": 0.221,
+   "pMarket": 0.368,
+   "brier": 0.784,
+   "marketBrier": 0.584,
+   "paperPnl": -42.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Washington",
+   "key": "DC",
+   "station": "KDCA",
+   "lead": 1,
+   "mu": 68.2,
+   "sigma": 2.5,
+   "high": 68,
+   "bracket": "68–69°",
+   "pModel": 0.31,
+   "pMarket": 0.312,
+   "brier": 0.607,
+   "marketBrier": 0.666,
+   "paperPnl": 23.7,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Washington",
+   "key": "DC",
+   "station": "KDCA",
+   "lead": 0,
+   "mu": 66.2,
+   "sigma": 2.2,
+   "high": 68,
+   "bracket": "68–69°",
+   "pModel": 0.472,
+   "pMarket": 0.975,
+   "brier": 0.445,
+   "marketBrier": 0.001,
+   "paperPnl": -3.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Chicago",
+   "key": "CHI",
+   "station": "KMDW",
+   "lead": 1,
+   "mu": 41.9,
+   "sigma": 2.4,
+   "high": 41,
+   "bracket": "41–42°",
+   "pModel": 0.324,
+   "pMarket": 0.378,
+   "brier": 0.586,
+   "marketBrier": 0.657,
+   "paperPnl": 34.5,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 4
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Chicago",
+   "key": "CHI",
+   "station": "KMDW",
+   "lead": 0,
+   "mu": 41.8,
+   "sigma": 1.3,
+   "high": 41,
+   "bracket": "41–42°",
+   "pModel": 0.544,
+   "pMarket": 0.37,
+   "brier": 0.309,
+   "marketBrier": 0.756,
+   "paperPnl": 113.5,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Boston",
+   "key": "BOS",
+   "station": "KBOS",
+   "lead": 1,
+   "mu": 67.5,
+   "sigma": 2.2,
+   "high": 70,
+   "bracket": "69–70°",
+   "pModel": 0.237,
+   "pMarket": 0.054,
+   "brier": 0.773,
+   "marketBrier": 1.206,
+   "paperPnl": 127.8,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Boston",
+   "key": "BOS",
+   "station": "KBOS",
+   "lead": 0,
+   "mu": 67.6,
+   "sigma": 2.4,
+   "high": 70,
+   "bracket": "69–70°",
+   "pModel": 0.24,
+   "pMarket": 0.08,
+   "brier": 0.756,
+   "marketBrier": 1.368,
+   "paperPnl": 127.5,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 5
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Austin",
+   "key": "AUS",
+   "station": "KAUS",
+   "lead": 1,
+   "mu": 61.7,
+   "sigma": 2.0,
+   "high": 57,
+   "bracket": "≤57°",
+   "pModel": 0.017,
+   "pMarket": 0.025,
+   "brier": 1.244,
+   "marketBrier": 1.396,
+   "paperPnl": 60.3,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Austin",
+   "key": "AUS",
+   "station": "KAUS",
+   "lead": 0,
+   "mu": 61.0,
+   "sigma": 2.4,
+   "high": 57,
+   "bracket": "≤57°",
+   "pModel": 0.067,
+   "pMarket": 0.112,
+   "brier": 1.1,
+   "marketBrier": 1.146,
+   "paperPnl": 75.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Atlanta",
+   "key": "ATL",
+   "station": "KATL",
+   "lead": 1,
+   "mu": 68.8,
+   "sigma": 1.8,
+   "high": 68,
+   "bracket": "68–69°",
+   "pModel": 0.408,
+   "pMarket": 0.563,
+   "brier": 0.477,
+   "marketBrier": 0.269,
+   "paperPnl": -69.9,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
+  },
+  {
+   "date": "2026-12-07",
+   "city": "Atlanta",
+   "key": "ATL",
+   "station": "KATL",
+   "lead": 0,
+   "mu": 67.7,
+   "sigma": 2.1,
+   "high": 68,
+   "bracket": "68–69°",
+   "pModel": 0.477,
+   "pMarket": 0.975,
+   "brier": 0.389,
+   "marketBrier": 0.001,
+   "paperPnl": -6.4,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
+  },
   {
    "date": "2026-12-06",
    "city": "San Francisco",
@@ -785,7 +1469,10 @@
    "pMarket": 0.498,
    "brier": 0.484,
    "marketBrier": 0.35,
-   "paperPnl": -52.8
+   "paperPnl": -52.8,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 1
   },
   {
    "date": "2026-12-06",
@@ -801,7 +1488,10 @@
    "pMarket": 0.662,
    "brier": 0.477,
    "marketBrier": 0.167,
-   "paperPnl": -55.6
+   "paperPnl": -55.6,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -817,7 +1507,10 @@
    "pMarket": 0.145,
    "brier": 1.08,
    "marketBrier": 1.093,
-   "paperPnl": 16.5
+   "paperPnl": 16.5,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -833,7 +1526,10 @@
    "pMarket": 0.23,
    "brier": 0.75,
    "marketBrier": 0.958,
-   "paperPnl": 130.0
+   "paperPnl": 130.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-06",
@@ -849,7 +1545,10 @@
    "pMarket": 0.56,
    "brier": 0.486,
    "marketBrier": 0.274,
-   "paperPnl": -79.1
+   "paperPnl": -79.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -865,7 +1564,10 @@
    "pMarket": 0.676,
    "brier": 0.507,
    "marketBrier": 0.161,
-   "paperPnl": -65.0
+   "paperPnl": -65.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-06",
@@ -881,7 +1583,10 @@
    "pMarket": 0.588,
    "brier": 0.505,
    "marketBrier": 0.268,
-   "paperPnl": -57.5
+   "paperPnl": -57.5,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -897,7 +1602,10 @@
    "pMarket": 0.743,
    "brier": 0.296,
    "marketBrier": 0.119,
-   "paperPnl": -27.4
+   "paperPnl": -27.4,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-06",
@@ -913,7 +1621,10 @@
    "pMarket": 0.392,
    "brier": 0.57,
    "marketBrier": 0.513,
-   "paperPnl": 29.5
+   "paperPnl": 29.5,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 1
   },
   {
    "date": "2026-12-06",
@@ -929,7 +1640,10 @@
    "pMarket": 0.282,
    "brier": 0.483,
    "marketBrier": 0.826,
-   "paperPnl": 112.3
+   "paperPnl": 112.3,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -945,7 +1659,10 @@
    "pMarket": 0.222,
    "brier": 0.68,
    "marketBrier": 0.828,
-   "paperPnl": 58.3
+   "paperPnl": 58.3,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 5
   },
   {
    "date": "2026-12-06",
@@ -961,7 +1678,10 @@
    "pMarket": 0.975,
    "brier": 0.188,
    "marketBrier": 0.001,
-   "paperPnl": -2.1
+   "paperPnl": -2.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-06",
@@ -977,7 +1697,10 @@
    "pMarket": 0.532,
    "brier": 0.861,
    "marketBrier": 0.332,
-   "paperPnl": -63.6
+   "paperPnl": -63.6,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -993,7 +1716,10 @@
    "pMarket": 0.312,
    "brier": 1.072,
    "marketBrier": 0.78,
-   "paperPnl": -35.2
+   "paperPnl": -35.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-06",
@@ -1009,7 +1735,10 @@
    "pMarket": 0.406,
    "brier": 0.857,
    "marketBrier": 0.652,
-   "paperPnl": -10.6
+   "paperPnl": -10.6,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -1025,7 +1754,10 @@
    "pMarket": 0.098,
    "brier": 0.958,
    "marketBrier": 1.488,
-   "paperPnl": 161.8
+   "paperPnl": 161.8,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -1041,7 +1773,10 @@
    "pMarket": 0.475,
    "brier": 0.817,
    "marketBrier": 0.476,
-   "paperPnl": -62.1
+   "paperPnl": -62.1,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-06",
@@ -1057,7 +1792,10 @@
    "pMarket": 0.573,
    "brier": 0.594,
    "marketBrier": 0.326,
-   "paperPnl": -86.4
+   "paperPnl": -86.4,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -1073,7 +1811,10 @@
    "pMarket": 0.354,
    "brier": 0.456,
    "marketBrier": 0.616,
-   "paperPnl": 21.3
+   "paperPnl": 21.3,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-06",
@@ -1089,7 +1830,10 @@
    "pMarket": 0.704,
    "brier": 0.4,
    "marketBrier": 0.155,
-   "paperPnl": -32.6
+   "paperPnl": -32.6,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-06",
@@ -1105,7 +1849,10 @@
    "pMarket": 0.578,
    "brier": 0.682,
    "marketBrier": 0.248,
-   "paperPnl": -71.2
+   "paperPnl": -71.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-06",
@@ -1121,7 +1868,10 @@
    "pMarket": 0.975,
    "brier": 0.181,
    "marketBrier": 0.001,
-   "paperPnl": -2.1
+   "paperPnl": -2.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-06",
@@ -1137,7 +1887,10 @@
    "pMarket": 0.615,
    "brier": 0.7,
    "marketBrier": 0.22,
-   "paperPnl": -40.1
+   "paperPnl": -40.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 6
   },
   {
    "date": "2026-12-06",
@@ -1153,7 +1906,10 @@
    "pMarket": 0.975,
    "brier": 0.0,
    "marketBrier": 0.001,
-   "paperPnl": 0.0
+   "paperPnl": 0.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 0
   },
   {
    "date": "2026-12-06",
@@ -1169,7 +1925,10 @@
    "pMarket": 0.598,
    "brier": 0.778,
    "marketBrier": 0.263,
-   "paperPnl": -83.5
+   "paperPnl": -83.5,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -1185,7 +1944,10 @@
    "pMarket": 0.815,
    "brier": 0.954,
    "marketBrier": 0.059,
-   "paperPnl": -39.2
+   "paperPnl": -39.2,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -1201,7 +1963,10 @@
    "pMarket": 0.34,
    "brier": 0.666,
    "marketBrier": 0.581,
-   "paperPnl": 0.0
+   "paperPnl": 0.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 0
   },
   {
    "date": "2026-12-06",
@@ -1217,7 +1982,10 @@
    "pMarket": 0.618,
    "brier": 0.811,
    "marketBrier": 0.21,
-   "paperPnl": -55.9
+   "paperPnl": -55.9,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-06",
@@ -1233,7 +2001,10 @@
    "pMarket": 0.485,
    "brier": 0.796,
    "marketBrier": 0.381,
-   "paperPnl": -45.0
+   "paperPnl": -45.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-06",
@@ -1249,7 +2020,10 @@
    "pMarket": 0.813,
    "brier": 0.438,
    "marketBrier": 0.055,
-   "paperPnl": -25.4
+   "paperPnl": -25.4,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -1265,7 +2039,10 @@
    "pMarket": 0.59,
    "brier": 0.823,
    "marketBrier": 0.24,
-   "paperPnl": -53.0
+   "paperPnl": -53.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-06",
@@ -1281,7 +2058,10 @@
    "pMarket": 0.42,
    "brier": 0.664,
    "marketBrier": 0.604,
-   "paperPnl": -21.9
+   "paperPnl": -21.9,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-06",
@@ -1297,7 +2077,10 @@
    "pMarket": 0.433,
    "brier": 0.581,
    "marketBrier": 0.561,
-   "paperPnl": -22.0
+   "paperPnl": -22.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-06",
@@ -1313,7 +2096,10 @@
    "pMarket": 0.847,
    "brier": 0.715,
    "marketBrier": 0.041,
-   "paperPnl": -32.9
+   "paperPnl": -32.9,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-06",
@@ -1329,7 +2115,10 @@
    "pMarket": 0.058,
    "brier": 0.78,
    "marketBrier": 1.207,
-   "paperPnl": 153.1
+   "paperPnl": 153.1,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-06",
@@ -1345,7 +2134,10 @@
    "pMarket": 0.453,
    "brier": 0.955,
    "marketBrier": 0.479,
-   "paperPnl": -36.2
+   "paperPnl": -36.2,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-05",
@@ -1361,7 +2153,10 @@
    "pMarket": 0.522,
    "brier": 0.461,
    "marketBrier": 0.324,
-   "paperPnl": -39.1
+   "paperPnl": -39.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1377,7 +2172,10 @@
    "pMarket": 0.512,
    "brier": 0.313,
    "marketBrier": 0.368,
-   "paperPnl": 0.0
+   "paperPnl": 0.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 0
   },
   {
    "date": "2026-12-05",
@@ -1393,7 +2191,10 @@
    "pMarket": 0.194,
    "brier": 0.613,
    "marketBrier": 0.984,
-   "paperPnl": 124.7
+   "paperPnl": 124.7,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1409,7 +2210,10 @@
    "pMarket": 0.524,
    "brier": 0.509,
    "marketBrier": 0.378,
-   "paperPnl": -39.7
+   "paperPnl": -39.7,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1425,7 +2229,10 @@
    "pMarket": 0.29,
    "brier": 0.726,
    "marketBrier": 0.732,
-   "paperPnl": 31.8
+   "paperPnl": 31.8,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1441,7 +2248,10 @@
    "pMarket": 0.38,
    "brier": 0.489,
    "marketBrier": 0.627,
-   "paperPnl": 44.2
+   "paperPnl": 44.2,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1457,7 +2267,10 @@
    "pMarket": 0.563,
    "brier": 0.754,
    "marketBrier": 0.268,
-   "paperPnl": -62.2
+   "paperPnl": -62.2,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-05",
@@ -1473,7 +2286,10 @@
    "pMarket": 0.708,
    "brier": 0.44,
    "marketBrier": 0.13,
-   "paperPnl": -61.2
+   "paperPnl": -61.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1489,7 +2305,10 @@
    "pMarket": 0.325,
    "brier": 0.733,
    "marketBrier": 0.734,
-   "paperPnl": -32.2
+   "paperPnl": -32.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1505,7 +2324,10 @@
    "pMarket": 0.734,
    "brier": 0.668,
    "marketBrier": 0.123,
-   "paperPnl": -54.8
+   "paperPnl": -54.8,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1521,7 +2343,10 @@
    "pMarket": 0.046,
    "brier": 1.073,
    "marketBrier": 1.192,
-   "paperPnl": 31.9
+   "paperPnl": 31.9,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1537,7 +2362,10 @@
    "pMarket": 0.534,
    "brier": 0.725,
    "marketBrier": 0.324,
-   "paperPnl": -50.9
+   "paperPnl": -50.9,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1553,7 +2381,10 @@
    "pMarket": 0.545,
    "brier": 0.618,
    "marketBrier": 0.316,
-   "paperPnl": -84.5
+   "paperPnl": -84.5,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1569,7 +2400,10 @@
    "pMarket": 0.62,
    "brier": 0.668,
    "marketBrier": 0.211,
-   "paperPnl": -37.8
+   "paperPnl": -37.8,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-05",
@@ -1585,7 +2419,10 @@
    "pMarket": 0.333,
    "brier": 0.535,
    "marketBrier": 0.839,
-   "paperPnl": 58.1
+   "paperPnl": 58.1,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1601,7 +2438,10 @@
    "pMarket": 0.304,
    "brier": 0.371,
    "marketBrier": 0.942,
-   "paperPnl": 127.8
+   "paperPnl": 127.8,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1617,7 +2457,10 @@
    "pMarket": 0.525,
    "brier": 0.766,
    "marketBrier": 0.399,
-   "paperPnl": -53.0
+   "paperPnl": -53.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1633,7 +2476,10 @@
    "pMarket": 0.365,
    "brier": 0.955,
    "marketBrier": 0.69,
-   "paperPnl": -76.3
+   "paperPnl": -76.3,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1649,7 +2495,10 @@
    "pMarket": 0.5,
    "brier": 0.458,
    "marketBrier": 0.406,
-   "paperPnl": 24.7
+   "paperPnl": 24.7,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1665,7 +2514,10 @@
    "pMarket": 0.782,
    "brier": 0.286,
    "marketBrier": 0.084,
-   "paperPnl": -23.3
+   "paperPnl": -23.3,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1681,7 +2533,10 @@
    "pMarket": 0.485,
    "brier": 0.457,
    "marketBrier": 0.376,
-   "paperPnl": 7.5
+   "paperPnl": 7.5,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1697,7 +2552,10 @@
    "pMarket": 0.462,
    "brier": 0.427,
    "marketBrier": 0.476,
-   "paperPnl": 41.3
+   "paperPnl": 41.3,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 1
   },
   {
    "date": "2026-12-05",
@@ -1713,7 +2571,10 @@
    "pMarket": 0.282,
    "brier": 1.013,
    "marketBrier": 0.686,
-   "paperPnl": -65.1
+   "paperPnl": -65.1,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-05",
@@ -1729,7 +2590,10 @@
    "pMarket": 0.497,
    "brier": 0.71,
    "marketBrier": 0.402,
-   "paperPnl": -42.3
+   "paperPnl": -42.3,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-05",
@@ -1745,7 +2609,10 @@
    "pMarket": 0.108,
    "brier": 0.934,
    "marketBrier": 1.079,
-   "paperPnl": 36.9
+   "paperPnl": 36.9,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1761,7 +2628,10 @@
    "pMarket": 0.124,
    "brier": 0.886,
    "marketBrier": 1.097,
-   "paperPnl": 68.1
+   "paperPnl": 68.1,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-05",
@@ -1777,7 +2647,10 @@
    "pMarket": 0.234,
    "brier": 0.763,
    "marketBrier": 0.849,
-   "paperPnl": 38.3
+   "paperPnl": 38.3,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 1
   },
   {
    "date": "2026-12-05",
@@ -1793,7 +2666,10 @@
    "pMarket": 0.044,
    "brier": 0.822,
    "marketBrier": 1.45,
-   "paperPnl": 160.1
+   "paperPnl": 160.1,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-05",
@@ -1809,7 +2685,10 @@
    "pMarket": 0.571,
    "brier": 0.524,
    "marketBrier": 0.277,
-   "paperPnl": -35.1
+   "paperPnl": -35.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-05",
@@ -1825,7 +2704,10 @@
    "pMarket": 0.965,
    "brier": 0.35,
    "marketBrier": 0.002,
-   "paperPnl": -5.3
+   "paperPnl": -5.3,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-05",
@@ -1841,7 +2723,10 @@
    "pMarket": 0.054,
    "brier": 0.747,
    "marketBrier": 1.206,
-   "paperPnl": 134.2
+   "paperPnl": 134.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 5
   },
   {
    "date": "2026-12-05",
@@ -1857,7 +2742,10 @@
    "pMarket": 0.056,
    "brier": 0.613,
    "marketBrier": 1.205,
-   "paperPnl": 141.9
+   "paperPnl": 141.9,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-05",
@@ -1873,7 +2761,10 @@
    "pMarket": 0.198,
    "brier": 0.665,
    "marketBrier": 0.954,
-   "paperPnl": 144.6
+   "paperPnl": 144.6,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-05",
@@ -1889,7 +2780,10 @@
    "pMarket": 0.146,
    "brier": 0.678,
    "marketBrier": 1.093,
-   "paperPnl": 157.8
+   "paperPnl": 157.8,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-05",
@@ -1905,7 +2799,10 @@
    "pMarket": 0.155,
    "brier": 0.902,
    "marketBrier": 0.994,
-   "paperPnl": 22.4
+   "paperPnl": 22.4,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-05",
@@ -1921,7 +2818,10 @@
    "pMarket": 0.167,
    "brier": 0.92,
    "marketBrier": 1.238,
-   "paperPnl": 54.7
+   "paperPnl": 54.7,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -1937,7 +2837,10 @@
    "pMarket": 0.08,
    "brier": 0.565,
    "marketBrier": 1.27,
-   "paperPnl": 165.0
+   "paperPnl": 165.0,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -1953,7 +2856,10 @@
    "pMarket": 0.053,
    "brier": 0.968,
    "marketBrier": 1.479,
-   "paperPnl": 167.3
+   "paperPnl": 167.3,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-04",
@@ -1969,7 +2875,10 @@
    "pMarket": 0.174,
    "brier": 1.115,
    "marketBrier": 1.086,
-   "paperPnl": -51.0
+   "paperPnl": -51.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -1985,7 +2894,10 @@
    "pMarket": 0.1,
    "brier": 1.254,
    "marketBrier": 1.347,
-   "paperPnl": 46.4
+   "paperPnl": 46.4,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-04",
@@ -2001,7 +2913,10 @@
    "pMarket": 0.545,
    "brier": 0.526,
    "marketBrier": 0.301,
-   "paperPnl": -64.5
+   "paperPnl": -64.5,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-04",
@@ -2017,7 +2932,10 @@
    "pMarket": 0.697,
    "brier": 0.565,
    "marketBrier": 0.14,
-   "paperPnl": -54.7
+   "paperPnl": -54.7,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2033,7 +2951,10 @@
    "pMarket": 0.28,
    "brier": 0.612,
    "marketBrier": 0.713,
-   "paperPnl": 37.3
+   "paperPnl": 37.3,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 1
   },
   {
    "date": "2026-12-04",
@@ -2049,7 +2970,10 @@
    "pMarket": 0.335,
    "brier": 0.681,
    "marketBrier": 0.665,
-   "paperPnl": -41.8
+   "paperPnl": -41.8,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 5
   },
   {
    "date": "2026-12-04",
@@ -2065,7 +2989,10 @@
    "pMarket": 0.361,
    "brier": 0.726,
    "marketBrier": 0.605,
-   "paperPnl": -43.4
+   "paperPnl": -43.4,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2081,7 +3008,10 @@
    "pMarket": 0.687,
    "brier": 0.491,
    "marketBrier": 0.159,
-   "paperPnl": -44.1
+   "paperPnl": -44.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2097,7 +3027,10 @@
    "pMarket": 0.39,
    "brier": 0.633,
    "marketBrier": 0.579,
-   "paperPnl": -30.8
+   "paperPnl": -30.8,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2113,7 +3046,10 @@
    "pMarket": 0.316,
    "brier": 0.515,
    "marketBrier": 0.874,
-   "paperPnl": 121.4
+   "paperPnl": 121.4,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2129,7 +3065,10 @@
    "pMarket": 0.528,
    "brier": 0.535,
    "marketBrier": 0.303,
-   "paperPnl": -71.9
+   "paperPnl": -71.9,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-04",
@@ -2145,7 +3084,10 @@
    "pMarket": 0.859,
    "brier": 0.402,
    "marketBrier": 0.032,
-   "paperPnl": -30.8
+   "paperPnl": -30.8,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2161,7 +3103,10 @@
    "pMarket": 0.662,
    "brier": 0.59,
    "marketBrier": 0.196,
-   "paperPnl": -74.5
+   "paperPnl": -74.5,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2177,7 +3122,10 @@
    "pMarket": 0.753,
    "brier": 0.619,
    "marketBrier": 0.113,
-   "paperPnl": -52.7
+   "paperPnl": -52.7,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2193,7 +3141,10 @@
    "pMarket": 0.634,
    "brier": 0.535,
    "marketBrier": 0.19,
-   "paperPnl": -67.0
+   "paperPnl": -67.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2209,7 +3160,10 @@
    "pMarket": 0.632,
    "brier": 0.408,
    "marketBrier": 0.201,
-   "paperPnl": -61.9
+   "paperPnl": -61.9,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-04",
@@ -2225,7 +3179,10 @@
    "pMarket": 0.729,
    "brier": 0.491,
    "marketBrier": 0.103,
-   "paperPnl": -41.2
+   "paperPnl": -41.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2241,7 +3198,10 @@
    "pMarket": 0.817,
    "brier": 0.29,
    "marketBrier": 0.047,
-   "paperPnl": -39.2
+   "paperPnl": -39.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2257,7 +3217,10 @@
    "pMarket": 0.005,
    "brier": 0.912,
    "marketBrier": 1.325,
-   "paperPnl": 135.7
+   "paperPnl": 135.7,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2273,7 +3236,10 @@
    "pMarket": 0.005,
    "brier": 1.043,
    "marketBrier": 1.458,
-   "paperPnl": 132.8
+   "paperPnl": 132.8,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2289,7 +3255,10 @@
    "pMarket": 0.336,
    "brier": 0.673,
    "marketBrier": 0.688,
-   "paperPnl": 38.7
+   "paperPnl": 38.7,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-04",
@@ -2305,7 +3274,10 @@
    "pMarket": 0.475,
    "brier": 0.726,
    "marketBrier": 0.452,
-   "paperPnl": -30.1
+   "paperPnl": -30.1,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2321,7 +3293,10 @@
    "pMarket": 0.135,
    "brier": 0.806,
    "marketBrier": 1.048,
-   "paperPnl": 46.2
+   "paperPnl": 46.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 1
   },
   {
    "date": "2026-12-04",
@@ -2337,7 +3312,10 @@
    "pMarket": 0.32,
    "brier": 0.751,
    "marketBrier": 0.706,
-   "paperPnl": -53.5
+   "paperPnl": -53.5,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 5
   },
   {
    "date": "2026-12-04",
@@ -2353,7 +3331,10 @@
    "pMarket": 0.335,
    "brier": 0.636,
    "marketBrier": 0.623,
-   "paperPnl": 0.0
+   "paperPnl": 0.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 0
   },
   {
    "date": "2026-12-04",
@@ -2369,7 +3350,10 @@
    "pMarket": 0.5,
    "brier": 0.947,
    "marketBrier": 0.35,
-   "paperPnl": -79.4
+   "paperPnl": -79.4,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2385,7 +3369,10 @@
    "pMarket": 0.286,
    "brier": 0.77,
    "marketBrier": 0.814,
-   "paperPnl": -47.4
+   "paperPnl": -47.4,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 5
   },
   {
    "date": "2026-12-04",
@@ -2401,7 +3388,10 @@
    "pMarket": 0.282,
    "brier": 0.845,
    "marketBrier": 0.835,
-   "paperPnl": -39.2
+   "paperPnl": -39.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2417,7 +3407,10 @@
    "pMarket": 0.435,
    "brier": 0.905,
    "marketBrier": 0.504,
-   "paperPnl": -32.2
+   "paperPnl": -32.2,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2433,7 +3426,10 @@
    "pMarket": 0.919,
    "brier": 0.39,
    "marketBrier": 0.01,
-   "paperPnl": -20.2
+   "paperPnl": -20.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2449,7 +3445,10 @@
    "pMarket": 0.566,
    "brier": 0.561,
    "marketBrier": 0.293,
-   "paperPnl": -59.5
+   "paperPnl": -59.5,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-04",
@@ -2465,7 +3464,10 @@
    "pMarket": 0.454,
    "brier": 0.59,
    "marketBrier": 0.561,
-   "paperPnl": -9.8
+   "paperPnl": -9.8,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-04",
@@ -2481,7 +3483,10 @@
    "pMarket": 0.533,
    "brier": 0.993,
    "marketBrier": 0.31,
-   "paperPnl": -56.5
+   "paperPnl": -56.5,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 6
   },
   {
    "date": "2026-12-04",
@@ -2497,7 +3502,10 @@
    "pMarket": 0.748,
    "brier": 0.963,
    "marketBrier": 0.101,
-   "paperPnl": -38.0
+   "paperPnl": -38.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-03",
@@ -2513,7 +3521,10 @@
    "pMarket": 0.599,
    "brier": 0.461,
    "marketBrier": 0.236,
-   "paperPnl": -59.6
+   "paperPnl": -59.6,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2529,7 +3540,10 @@
    "pMarket": 0.595,
    "brier": 0.313,
    "marketBrier": 0.261,
-   "paperPnl": -24.8
+   "paperPnl": -24.8,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2545,7 +3559,10 @@
    "pMarket": 0.373,
    "brier": 0.501,
    "marketBrier": 0.629,
-   "paperPnl": 39.7
+   "paperPnl": 39.7,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2561,7 +3578,10 @@
    "pMarket": 0.299,
    "brier": 0.424,
    "marketBrier": 0.882,
-   "paperPnl": 125.7
+   "paperPnl": 125.7,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2577,7 +3597,10 @@
    "pMarket": 0.074,
    "brier": 0.784,
    "marketBrier": 1.19,
-   "paperPnl": 131.6
+   "paperPnl": 131.6,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2593,7 +3616,10 @@
    "pMarket": 0.181,
    "brier": 0.75,
    "marketBrier": 1.09,
-   "paperPnl": 55.2
+   "paperPnl": 55.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2609,7 +3635,10 @@
    "pMarket": 0.473,
    "brier": 0.644,
    "marketBrier": 0.465,
-   "paperPnl": -25.1
+   "paperPnl": -25.1,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-03",
@@ -2625,7 +3654,10 @@
    "pMarket": 0.547,
    "brier": 0.378,
    "marketBrier": 0.303,
-   "paperPnl": 0.0
+   "paperPnl": 0.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 0
   },
   {
    "date": "2026-12-03",
@@ -2641,7 +3673,10 @@
    "pMarket": 0.555,
    "brier": 0.458,
    "marketBrier": 0.282,
-   "paperPnl": -45.7
+   "paperPnl": -45.7,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 1
   },
   {
    "date": "2026-12-03",
@@ -2657,7 +3692,10 @@
    "pMarket": 0.728,
    "brier": 0.45,
    "marketBrier": 0.111,
-   "paperPnl": -39.0
+   "paperPnl": -39.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2673,7 +3711,10 @@
    "pMarket": 0.351,
    "brier": 0.71,
    "marketBrier": 0.577,
-   "paperPnl": -77.2
+   "paperPnl": -77.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2689,7 +3730,10 @@
    "pMarket": 0.854,
    "brier": 0.89,
    "marketBrier": 0.031,
-   "paperPnl": -33.0
+   "paperPnl": -33.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-03",
@@ -2705,7 +3749,10 @@
    "pMarket": 0.495,
    "brier": 0.724,
    "marketBrier": 0.357,
-   "paperPnl": -92.8
+   "paperPnl": -92.8,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2721,7 +3768,10 @@
    "pMarket": 0.857,
    "brier": 0.718,
    "marketBrier": 0.03,
-   "paperPnl": -22.3
+   "paperPnl": -22.3,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2737,7 +3787,10 @@
    "pMarket": 0.716,
    "brier": 0.462,
    "marketBrier": 0.12,
-   "paperPnl": -61.1
+   "paperPnl": -61.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2753,7 +3806,10 @@
    "pMarket": 0.422,
    "brier": 0.298,
    "marketBrier": 0.625,
-   "paperPnl": 104.3
+   "paperPnl": 104.3,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2769,7 +3825,10 @@
    "pMarket": 0.179,
    "brier": 0.766,
    "marketBrier": 1.04,
-   "paperPnl": 132.1
+   "paperPnl": 132.1,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2785,7 +3844,10 @@
    "pMarket": 0.083,
    "brier": 0.838,
    "marketBrier": 1.242,
-   "paperPnl": 128.7
+   "paperPnl": 128.7,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2801,7 +3863,10 @@
    "pMarket": 0.411,
    "brier": 0.698,
    "marketBrier": 0.538,
-   "paperPnl": -69.0
+   "paperPnl": -69.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2817,7 +3882,10 @@
    "pMarket": 0.525,
    "brier": 0.99,
    "marketBrier": 0.384,
-   "paperPnl": -54.0
+   "paperPnl": -54.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2833,7 +3901,10 @@
    "pMarket": 0.203,
    "brier": 0.74,
    "marketBrier": 0.913,
-   "paperPnl": 36.7
+   "paperPnl": 36.7,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2849,7 +3920,10 @@
    "pMarket": 0.567,
    "brier": 0.574,
    "marketBrier": 0.337,
-   "paperPnl": -49.0
+   "paperPnl": -49.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2865,7 +3939,10 @@
    "pMarket": 0.755,
    "brier": 0.574,
    "marketBrier": 0.088,
-   "paperPnl": -38.1
+   "paperPnl": -38.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-03",
@@ -2881,7 +3958,10 @@
    "pMarket": 0.932,
    "brier": 0.652,
    "marketBrier": 0.007,
-   "paperPnl": -14.9
+   "paperPnl": -14.9,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-03",
@@ -2897,7 +3977,10 @@
    "pMarket": 0.391,
    "brier": 0.913,
    "marketBrier": 0.531,
-   "paperPnl": -49.4
+   "paperPnl": -49.4,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-03",
@@ -2913,7 +3996,10 @@
    "pMarket": 0.863,
    "brier": 0.683,
    "marketBrier": 0.03,
-   "paperPnl": -32.9
+   "paperPnl": -32.9,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-03",
@@ -2929,7 +4015,10 @@
    "pMarket": 0.216,
    "brier": 0.755,
    "marketBrier": 0.866,
-   "paperPnl": 43.3
+   "paperPnl": 43.3,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 1
   },
   {
    "date": "2026-12-03",
@@ -2945,7 +4034,10 @@
    "pMarket": 0.184,
    "brier": 0.827,
    "marketBrier": 1.134,
-   "paperPnl": 40.2
+   "paperPnl": 40.2,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2961,7 +4053,10 @@
    "pMarket": 0.285,
    "brier": 0.729,
    "marketBrier": 0.757,
-   "paperPnl": 38.0
+   "paperPnl": 38.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -2977,7 +4072,10 @@
    "pMarket": 0.297,
    "brier": 0.482,
    "marketBrier": 0.864,
-   "paperPnl": 122.6
+   "paperPnl": 122.6,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -2993,7 +4091,10 @@
    "pMarket": 0.567,
    "brier": 0.643,
    "marketBrier": 0.26,
-   "paperPnl": -54.1
+   "paperPnl": -54.1,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-03",
@@ -3009,7 +4110,10 @@
    "pMarket": 0.897,
    "brier": 0.489,
    "marketBrier": 0.015,
-   "paperPnl": -21.3
+   "paperPnl": -21.3,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-03",
@@ -3025,7 +4129,10 @@
    "pMarket": 0.073,
    "brier": 0.915,
    "marketBrier": 1.127,
-   "paperPnl": 23.1
+   "paperPnl": 23.1,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -3041,7 +4148,10 @@
    "pMarket": 0.036,
    "brier": 1.007,
    "marketBrier": 1.387,
-   "paperPnl": 143.7
+   "paperPnl": 143.7,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-03",
@@ -3057,7 +4167,10 @@
    "pMarket": 0.422,
    "brier": 0.688,
    "marketBrier": 0.442,
-   "paperPnl": -83.0
+   "paperPnl": -83.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-03",
@@ -3073,7 +4186,10 @@
    "pMarket": 0.824,
    "brier": 0.642,
    "marketBrier": 0.046,
-   "paperPnl": -28.6
+   "paperPnl": -28.6,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3089,7 +4205,10 @@
    "pMarket": 0.579,
    "brier": 0.812,
    "marketBrier": 0.264,
-   "paperPnl": -82.5
+   "paperPnl": -82.5,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3105,7 +4224,10 @@
    "pMarket": 0.555,
    "brier": 0.469,
    "marketBrier": 0.328,
-   "paperPnl": -85.4
+   "paperPnl": -85.4,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-02",
@@ -3121,7 +4243,10 @@
    "pMarket": 0.444,
    "brier": 0.909,
    "marketBrier": 0.502,
-   "paperPnl": -65.3
+   "paperPnl": -65.3,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3137,7 +4262,10 @@
    "pMarket": 0.347,
    "brier": 0.569,
    "marketBrier": 0.778,
-   "paperPnl": 50.1
+   "paperPnl": 50.1,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-02",
@@ -3153,7 +4281,10 @@
    "pMarket": 0.436,
    "brier": 0.641,
    "marketBrier": 0.482,
-   "paperPnl": -34.3
+   "paperPnl": -34.3,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3169,7 +4300,10 @@
    "pMarket": 0.51,
    "brier": 0.77,
    "marketBrier": 0.353,
-   "paperPnl": -57.0
+   "paperPnl": -57.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3185,7 +4319,10 @@
    "pMarket": 0.072,
    "brier": 1.082,
    "marketBrier": 1.099,
-   "paperPnl": 10.0
+   "paperPnl": 10.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 2
   },
   {
    "date": "2026-12-02",
@@ -3201,7 +4338,10 @@
    "pMarket": 0.065,
    "brier": 0.863,
    "marketBrier": 1.686,
-   "paperPnl": 173.4
+   "paperPnl": 173.4,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3217,7 +4357,10 @@
    "pMarket": 0.589,
    "brier": 0.503,
    "marketBrier": 0.245,
-   "paperPnl": -37.0
+   "paperPnl": -37.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3233,7 +4376,10 @@
    "pMarket": 0.856,
    "brier": 0.319,
    "marketBrier": 0.03,
-   "paperPnl": -31.9
+   "paperPnl": -31.9,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3249,7 +4395,10 @@
    "pMarket": 0.51,
    "brier": 0.652,
    "marketBrier": 0.337,
-   "paperPnl": -86.6
+   "paperPnl": -86.6,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3265,7 +4414,10 @@
    "pMarket": 0.589,
    "brier": 0.476,
    "marketBrier": 0.25,
-   "paperPnl": -42.7
+   "paperPnl": -42.7,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 1
   },
   {
    "date": "2026-12-02",
@@ -3281,7 +4433,10 @@
    "pMarket": 0.493,
    "brier": 0.498,
    "marketBrier": 0.443,
-   "paperPnl": -14.6
+   "paperPnl": -14.6,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3297,7 +4452,10 @@
    "pMarket": 0.615,
    "brier": 0.631,
    "marketBrier": 0.271,
-   "paperPnl": -45.0
+   "paperPnl": -45.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3313,7 +4471,10 @@
    "pMarket": 0.567,
    "brier": 0.757,
    "marketBrier": 0.271,
-   "paperPnl": -44.1
+   "paperPnl": -44.1,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3329,7 +4490,10 @@
    "pMarket": 0.724,
    "brier": 0.34,
    "marketBrier": 0.142,
-   "paperPnl": -9.8
+   "paperPnl": -9.8,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3345,7 +4509,10 @@
    "pMarket": 0.611,
    "brier": 0.667,
    "marketBrier": 0.232,
-   "paperPnl": -74.4
+   "paperPnl": -74.4,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3361,7 +4528,10 @@
    "pMarket": 0.323,
    "brier": 0.46,
    "marketBrier": 0.803,
-   "paperPnl": 118.6
+   "paperPnl": 118.6,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3377,7 +4547,10 @@
    "pMarket": 0.048,
    "brier": 1.056,
    "marketBrier": 1.226,
-   "paperPnl": 137.4
+   "paperPnl": 137.4,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3393,7 +4566,10 @@
    "pMarket": 0.072,
    "brier": 0.753,
    "marketBrier": 1.334,
-   "paperPnl": 144.6
+   "paperPnl": 144.6,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3409,7 +4585,10 @@
    "pMarket": 0.417,
    "brier": 0.814,
    "marketBrier": 0.571,
-   "paperPnl": -29.1
+   "paperPnl": -29.1,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3425,7 +4604,10 @@
    "pMarket": 0.563,
    "brier": 0.419,
    "marketBrier": 0.348,
-   "paperPnl": -13.5
+   "paperPnl": -13.5,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3441,7 +4623,10 @@
    "pMarket": 0.444,
    "brier": 0.953,
    "marketBrier": 0.427,
-   "paperPnl": -44.0
+   "paperPnl": -44.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3457,7 +4642,10 @@
    "pMarket": 0.513,
    "brier": 0.62,
    "marketBrier": 0.381,
-   "paperPnl": -34.3
+   "paperPnl": -34.3,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-02",
@@ -3473,7 +4661,10 @@
    "pMarket": 0.347,
    "brier": 0.794,
    "marketBrier": 0.549,
-   "paperPnl": -81.3
+   "paperPnl": -81.3,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3489,7 +4680,10 @@
    "pMarket": 0.434,
    "brier": 0.808,
    "marketBrier": 0.45,
-   "paperPnl": -42.0
+   "paperPnl": -42.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-02",
@@ -3505,7 +4699,10 @@
    "pMarket": 0.516,
    "brier": 0.488,
    "marketBrier": 0.331,
-   "paperPnl": -39.0
+   "paperPnl": -39.0,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3521,7 +4718,10 @@
    "pMarket": 0.834,
    "brier": 0.344,
    "marketBrier": 0.04,
-   "paperPnl": -40.3
+   "paperPnl": -40.3,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3537,7 +4737,10 @@
    "pMarket": 0.376,
    "brier": 1.229,
    "marketBrier": 0.591,
-   "paperPnl": -40.4
+   "paperPnl": -40.4,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3553,7 +4756,10 @@
    "pMarket": 0.649,
    "brier": 0.588,
    "marketBrier": 0.213,
-   "paperPnl": -75.4
+   "paperPnl": -75.4,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3569,7 +4775,10 @@
    "pMarket": 0.485,
    "brier": 0.864,
    "marketBrier": 0.404,
-   "paperPnl": -67.5
+   "paperPnl": -67.5,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-02",
@@ -3585,7 +4794,10 @@
    "pMarket": 0.512,
    "brier": 0.586,
    "marketBrier": 0.439,
-   "paperPnl": -13.8
+   "paperPnl": -13.8,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3601,7 +4813,10 @@
    "pMarket": 0.533,
    "brier": 0.565,
    "marketBrier": 0.305,
-   "paperPnl": -53.5
+   "paperPnl": -53.5,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3617,7 +4832,10 @@
    "pMarket": 0.564,
    "brier": 0.662,
    "marketBrier": 0.313,
-   "paperPnl": -46.8
+   "paperPnl": -46.8,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-02",
@@ -3633,7 +4851,10 @@
    "pMarket": 0.606,
    "brier": 0.664,
    "marketBrier": 0.226,
-   "paperPnl": -36.8
+   "paperPnl": -36.8,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-02",
@@ -3649,7 +4870,10 @@
    "pMarket": 0.62,
    "brier": 0.453,
    "marketBrier": 0.256,
-   "paperPnl": -42.8
+   "paperPnl": -42.8,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-01",
@@ -3665,7 +4889,10 @@
    "pMarket": 0.663,
    "brier": 0.562,
    "marketBrier": 0.165,
-   "paperPnl": -35.4
+   "paperPnl": -35.4,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -3681,7 +4908,10 @@
    "pMarket": 0.82,
    "brier": 0.254,
    "marketBrier": 0.058,
-   "paperPnl": -20.1
+   "paperPnl": -20.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-01",
@@ -3697,7 +4927,10 @@
    "pMarket": 0.722,
    "brier": 0.837,
    "marketBrier": 0.139,
-   "paperPnl": -33.7
+   "paperPnl": -33.7,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -3713,7 +4946,10 @@
    "pMarket": 0.58,
    "brier": 0.746,
    "marketBrier": 0.235,
-   "paperPnl": -66.4
+   "paperPnl": -66.4,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -3729,7 +4965,10 @@
    "pMarket": 0.355,
    "brier": 0.7,
    "marketBrier": 0.664,
-   "paperPnl": 33.4
+   "paperPnl": 33.4,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-01",
@@ -3745,7 +4984,10 @@
    "pMarket": 0.595,
    "brier": 0.338,
    "marketBrier": 0.313,
-   "paperPnl": -6.4
+   "paperPnl": -6.4,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-01",
@@ -3761,7 +5003,10 @@
    "pMarket": 0.627,
    "brier": 0.417,
    "marketBrier": 0.237,
-   "paperPnl": -48.1
+   "paperPnl": -48.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-01",
@@ -3777,7 +5022,10 @@
    "pMarket": 0.429,
    "brier": 0.708,
    "marketBrier": 0.533,
-   "paperPnl": -26.0
+   "paperPnl": -26.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -3793,7 +5041,10 @@
    "pMarket": 0.823,
    "brier": 0.291,
    "marketBrier": 0.046,
-   "paperPnl": -38.2
+   "paperPnl": -38.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-01",
@@ -3809,7 +5060,10 @@
    "pMarket": 0.189,
    "brier": 1.218,
    "marketBrier": 1.068,
-   "paperPnl": -47.0
+   "paperPnl": -47.0,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -3825,7 +5079,10 @@
    "pMarket": 0.899,
    "brier": 1.374,
    "marketBrier": 0.017,
-   "paperPnl": -3.2
+   "paperPnl": -3.2,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -3841,7 +5098,10 @@
    "pMarket": 0.956,
    "brier": 0.859,
    "marketBrier": 0.003,
-   "paperPnl": -5.3
+   "paperPnl": -5.3,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-01",
@@ -3857,7 +5117,10 @@
    "pMarket": 0.529,
    "brier": 0.366,
    "marketBrier": 0.358,
-   "paperPnl": 22.7
+   "paperPnl": 22.7,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-01",
@@ -3873,7 +5136,10 @@
    "pMarket": 0.746,
    "brier": 0.56,
    "marketBrier": 0.095,
-   "paperPnl": -58.1
+   "paperPnl": -58.1,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -3889,7 +5155,10 @@
    "pMarket": 0.33,
    "brier": 1.07,
    "marketBrier": 0.822,
-   "paperPnl": -20.5
+   "paperPnl": -20.5,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-01",
@@ -3905,7 +5174,10 @@
    "pMarket": 0.322,
    "brier": 0.674,
    "marketBrier": 0.631,
-   "paperPnl": -5.3
+   "paperPnl": -5.3,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 1
   },
   {
    "date": "2026-12-01",
@@ -3921,7 +5193,10 @@
    "pMarket": 0.393,
    "brier": 0.676,
    "marketBrier": 0.503,
-   "paperPnl": -52.4
+   "paperPnl": -52.4,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 5
   },
   {
    "date": "2026-12-01",
@@ -3937,7 +5212,10 @@
    "pMarket": 0.468,
    "brier": 0.274,
    "marketBrier": 0.536,
-   "paperPnl": 96.4
+   "paperPnl": 96.4,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-01",
@@ -3953,7 +5231,10 @@
    "pMarket": 0.438,
    "brier": 0.869,
    "marketBrier": 0.455,
-   "paperPnl": -38.5
+   "paperPnl": -38.5,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-12-01",
@@ -3969,7 +5250,10 @@
    "pMarket": 0.599,
    "brier": 0.839,
    "marketBrier": 0.282,
-   "paperPnl": -45.9
+   "paperPnl": -45.9,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-12-01",
@@ -3985,7 +5269,10 @@
    "pMarket": 0.856,
    "brier": 1.156,
    "marketBrier": 0.029,
-   "paperPnl": -21.0
+   "paperPnl": -21.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -4001,7 +5288,10 @@
    "pMarket": 0.374,
    "brier": 0.983,
    "marketBrier": 0.581,
-   "paperPnl": -88.7
+   "paperPnl": -88.7,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-12-01",
@@ -4017,7 +5307,10 @@
    "pMarket": 0.55,
    "brier": 0.946,
    "marketBrier": 0.384,
-   "paperPnl": -4.6
+   "paperPnl": -4.6,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-12-01",
@@ -4033,7 +5326,10 @@
    "pMarket": 0.875,
    "brier": 1.184,
    "marketBrier": 0.025,
-   "paperPnl": -32.9
+   "paperPnl": -32.9,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-11-30",
@@ -4049,7 +5345,10 @@
    "pMarket": 0.698,
    "brier": 0.288,
    "marketBrier": 0.14,
-   "paperPnl": -43.2
+   "paperPnl": -43.2,
+   "ourTop": true,
+   "mktTop": true,
+   "trades": 2
   },
   {
    "date": "2026-11-30",
@@ -4065,7 +5364,10 @@
    "pMarket": 0.395,
    "brier": 0.919,
    "marketBrier": 0.599,
-   "paperPnl": -120.9
+   "paperPnl": -120.9,
+   "ourTop": false,
+   "mktTop": false,
+   "trades": 3
   },
   {
    "date": "2026-11-30",
@@ -4081,7 +5383,10 @@
    "pMarket": 0.485,
    "brier": 1.194,
    "marketBrier": 0.447,
-   "paperPnl": -106.8
+   "paperPnl": -106.8,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 3
   },
   {
    "date": "2026-11-30",
@@ -4097,7 +5402,10 @@
    "pMarket": 0.49,
    "brier": 0.607,
    "marketBrier": 0.383,
-   "paperPnl": -46.2
+   "paperPnl": -46.2,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   },
   {
    "date": "2026-11-30",
@@ -4113,7 +5421,10 @@
    "pMarket": 0.47,
    "brier": 0.549,
    "marketBrier": 0.521,
-   "paperPnl": -13.8
+   "paperPnl": -13.8,
+   "ourTop": true,
+   "mktTop": false,
+   "trades": 4
   },
   {
    "date": "2026-11-30",
@@ -4129,7 +5440,10 @@
    "pMarket": 0.745,
    "brier": 0.583,
    "marketBrier": 0.102,
-   "paperPnl": -23.0
+   "paperPnl": -23.0,
+   "ourTop": false,
+   "mktTop": true,
+   "trades": 4
   }
  ],
  "from": "2026-11-30"
