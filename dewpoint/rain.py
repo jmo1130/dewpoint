@@ -25,6 +25,8 @@ from .config import KALSHI_BASE
 from .db import connect, ROOT
 
 SERIES = "KXRAIN"
+BACKTEST_BY_CITY = os.path.join(ROOT, "data", "rain", "backtest_by_city.json")
+LIVE_MIN_N = 40               # live city-days before a city's edge call counts
 REPORTS = os.environ.get("DEWPOINT_REPORTS", os.path.join(ROOT, "reports"))
 MODELS = ["gfs_seamless", "ecmwf_ifs025", "icon_seamless", "gem_seamless", "ukmo_seamless"]
 WET_IN = 0.01
@@ -210,32 +212,76 @@ def fee(p):
     return math.ceil(7 * p * (1 - p) * 100 - 1e-9) / 10000  # dollars per contract, rounded up to 0.01c
 
 
+def _status(bt, lv):
+    """Edge call for one city: backtest lead first, then live evidence once there is enough of it."""
+    bt_lead = bool(bt and bt["n"] >= 50 and min(bt["model"], bt["blend"]) <= bt["market"] - 0.005)
+    if lv["nk"] >= LIVE_MIN_N:
+        beat = min(lv["bm"], lv["bb"]) / lv["nk"] < lv["bk"] / lv["nk"]
+        pnl = sum(lv["trades"])
+        if beat and pnl > 0:
+            return "EDGE (live)"
+        return "no edge live" if not bt_lead else "fading"
+    return "watch: backtest lead" if bt_lead else "no edge in backtest"
+
+
 def score(write=True):
     con = _con()
     q = con.execute("""SELECT f.city, f.target_date, f.model_p, f.yes_bid, f.yes_ask, s.rained, f.blend_p
                        FROM rain_forecasts f JOIN rain_settlements s ON s.city=f.city AND s.date=f.target_date
                        WHERE f.lead=1 AND f.id IN (SELECT MIN(id) FROM rain_forecasts WHERE lead=1 GROUP BY city, target_date)
                        ORDER BY f.target_date""").fetchall()
-    n, bm, bk, bb, nk, trades, days = 0, 0.0, 0.0, 0.0, 0, [], set()
+    tot = dict(n=0, bm=0.0, nk=0, bk=0.0, bb=0.0, trades=[])
+    per = {c: dict(n=0, bm=0.0, nk=0, bk=0.0, bb=0.0, trades=[]) for c in CITIES}
+    days = set()
     for city, d, p, b, a, y, pb in q:
-        n += 1; days.add(d); bm += (p - y) ** 2
-        if b is not None and a is not None and 0 <= b <= a <= 100 and a > 0 and pb is not None:
-            nk += 1; bk += ((b + a) / 200 - y) ** 2; bb += (pb - y) ** 2
-            ask, bid = a / 100, b / 100
-            if ask < 1 and pb - ask - fee(ask) > EDGE_MIN:
-                trades.append(y - ask - fee(ask))
-            elif bid > 0 and bid - pb - fee(bid) > EDGE_MIN:
-                trades.append(bid - y - fee(bid))
+        days.add(d)
+        for acc in (tot, per.setdefault(city, dict(n=0, bm=0.0, nk=0, bk=0.0, bb=0.0, trades=[]))):
+            acc["n"] += 1; acc["bm"] += (p - y) ** 2
+            if b is not None and a is not None and 0 <= b <= a <= 100 and a > 0 and pb is not None:
+                acc["nk"] += 1; acc["bk"] += ((b + a) / 200 - y) ** 2; acc["bb"] += (pb - y) ** 2
+                ask, bid = a / 100, b / 100
+                if ask < 1 and pb - ask - fee(ask) > EDGE_MIN:
+                    acc["trades"].append(y - ask - fee(ask))
+                elif bid > 0 and bid - pb - fee(bid) > EDGE_MIN:
+                    acc["trades"].append(bid - y - fee(bid))
+    try:
+        bt = json.load(open(BACKTEST_BY_CITY))
+    except Exception:
+        bt = {"cities": {}}
+    btc = bt.get("cities", {})
     lines = ["# Rain desk scorecard: Kalshi daily rain (research, not public)", "",
-             f"City-days scored: {n} over {len(days)} days.", ""]
-    if n:
-        lines.append(f"- Model Brier (logged 11 AM ET the day before): {bm / n:.4f}")
-    if nk:
-        lines.append(f"- Market Brier at the same moment (mid): {bk / nk:.4f} on {nk} city-days")
-        lines.append(f"- Blend (model + market price) Brier: {bb / nk:.4f}")
-    if trades:
-        lines.append(f"- Blend paper trades with edge > {EDGE_MIN:.2f} after the taker fee: {len(trades)}, "
-                     f"average {sum(trades) / len(trades) * 100:+.1f} cents per contract, total {sum(trades):+.2f} dollars per 1-lot")
+             f"City-days scored live: {tot['n']} over {len(days)} days.", ""]
+    if tot["n"]:
+        lines.append(f"- Model Brier (logged 11 AM ET the day before): {tot['bm'] / tot['n']:.4f}")
+    if tot["nk"]:
+        lines.append(f"- Market Brier at the same moment (mid): {tot['bk'] / tot['nk']:.4f} on {tot['nk']} city-days")
+        lines.append(f"- Blend (model + market price) Brier: {tot['bb'] / tot['nk']:.4f}")
+    if tot["trades"]:
+        tr = tot["trades"]
+        lines.append(f"- Blend paper trades with edge > {EDGE_MIN:.2f} after the taker fee: {len(tr)}, "
+                     f"average {sum(tr) / len(tr) * 100:+.1f} cents per contract, total {sum(tr):+.2f} dollars per 1-lot")
+    lines += ["", "## Where we may have an edge, by city", "",
+              f"Backtest = {bt.get('source', 'n/a')}, {' to '.join(bt.get('days', []))}. Brier, lower is better. "
+              f"Trades = blend vs market with > {EDGE_MIN:.2f} edge after fees, P&L in cents per contract. "
+              f"A live call needs {LIVE_MIN_N}+ city-days; one city's backtest lead can be luck (38 cities tested).", "",
+              "| City | Status | Backtest n | BT market | BT model | BT blend | BT trades | BT P&L | Live n | Live market | Live model | Live blend | Live trades | Live P&L |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+
+    def f4(x):
+        return f"{x:.3f}" if x is not None else ""
+    rows = []
+    for c in CITIES:
+        b, lv = btc.get(c), per[c]
+        st = _status(b, lv)
+        live = [lv["nk"], f4(lv["bk"] / lv["nk"]) if lv["nk"] else "", f4(lv["bm"] / lv["n"]) if lv["n"] else "",
+                f4(lv["bb"] / lv["nk"]) if lv["nk"] else "", len(lv["trades"]),
+                f"{sum(lv['trades']) / len(lv['trades']) * 100:+.1f}" if lv["trades"] else ""]
+        bts = [b["n"], f4(b["market"]), f4(b["model"]), f4(b["blend"]), b["trades"],
+               f"{b['pnl_c']:+.1f}" if b.get("pnl_c") is not None else ""] if b else [""] * 6
+        gap = (min(b["model"], b["blend"]) - b["market"]) if b else 0
+        order = {"EDGE (live)": 0, "watch: backtest lead": 1, "fading": 2}.get(st, 3)
+        rows.append((order, gap, f"| {c} ({CITIES[c][4]}) | {st} | " + " | ".join(str(x) for x in bts + live) + " |"))
+    lines += [r[2] for r in sorted(rows)]
     text = "\n".join(lines) + "\n"
     print(text)
     if write:
