@@ -25,5 +25,5 @@ for code, y in (("SEA", 1), ("LAX", 0)):
     con.execute("INSERT INTO rain_settlements VALUES (?,?,?,?,?,?)", (code, d, y, None, "kalshi", ""))
 con.commit()
 txt = rain.score()
-assert "City-days scored: 2" in txt and "paper trades" in txt, txt
+assert "City-days scored live: 2" in txt and "paper trades" in txt and "| CHI " in txt, txt
 print("rain test OK")
