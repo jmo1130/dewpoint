@@ -12,7 +12,9 @@ def det(c, dates, rest_from=None, rest_day=None):
             "low": {"gfs_seamless": {d: 41.0 for d in dates}, "ncep_nbm_conus": {d: 42.0 for d in dates}}}
 def ens(c, dates):
     return {"high": {d: [57 + (i % 5) for i in range(40)] for d in dates},
-            "low": {d: [40 + (i % 5) for i in range(40)] for d in dates}}
+            "low": {d: [40 + (i % 5) for i in range(40)] for d in dates},
+            "paths": {d: [[44 + (i % 5) + 14 * (h > 6 and h < 18) for h in range(24)] for i in range(40)]
+                      for d in dates}}
 def brackets(series, d):
     if "LOW" in series:
         rows, ev = [(None, 38, 4), (39, 40, 30), (41, 42, 55), (43, 44, 12), (45, None, 2)], "41.00"
@@ -90,6 +92,11 @@ scores = json.load(open(os.path.join(mdir, "scores.json"), encoding="utf-8"))
 index = json.load(open(os.path.join(mdir, "archive", "index.json"), encoding="utf-8"))
 assert scores["leads"] and scores["log"], scores
 assert index["days"] and os.path.exists(os.path.join(mdir, "archive", index["days"][0]["date"] + ".json")), index
+fan = json.load(open(os.path.join(os.environ["DEWPOINT_SITE"], "_members", "fan.json")))
+assert set(fan["cities"]) == {"NYC", "CHI"}, fan.keys()
+day = next(iter(fan["cities"]["NYC"].values()))
+assert len(day["paths"][0]) == 24 and set(day["shift"]) == {"high", "low"}, day.keys()
+assert all("sources" in c and "kind" in c for b in desk["boards"] for c in b["cities"])
 print("members feed ok:", len(desk["boards"]), "boards,", len(index["days"]), "archived days")
 # Same-day low: morning low already in -> mass sits at or just under the observed ceiling
 from dewpoint.model import sameday_low_pmf
