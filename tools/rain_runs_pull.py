@@ -12,6 +12,9 @@ import time
 
 import requests
 
+START = time.time()
+BUDGET = 95 * 60  # whole job, so the commit step always runs
+
 sys.path.insert(0, os.path.dirname(__file__))
 from rain_pull import CITIES, OUT
 
@@ -61,7 +64,7 @@ def pull(hour, days):
             got.update(fetch(run, ch))
         data[run] = got
         print(f"  run {run}: {len(got)} cities ({time.time() - t0:.0f}s)")
-        if time.time() - t0 > 75 * 60:
+        if time.time() - START > BUDGET:
             print("  time budget hit; saving partial")
             break
     with gzip.open(path, "wt") as f:
