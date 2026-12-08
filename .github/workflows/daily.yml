@@ -27,6 +27,8 @@ jobs:
       - run: python tests/smoke_test.py
       - run: python tests/grid_test.py
         continue-on-error: true
+      - run: python tests/rain_test.py
+        continue-on-error: true
       - name: Dry run (test only)
         if: ${{ inputs.dry }}
         run: python -m dewpoint run --dry; python -m dewpoint grid --dry || true
@@ -37,6 +39,10 @@ jobs:
         if: ${{ !inputs.dry }}
         continue-on-error: true
         run: python -m dewpoint grid >> logs/$(date +%F).log 2>&1; tail -n 60 logs/$(date +%F).log
+      - name: Rain desk (research, Kalshi daily rain)
+        if: ${{ !inputs.dry }}
+        continue-on-error: true
+        run: python -m dewpoint rain >> logs/$(date +%F).log 2>&1; tail -n 60 logs/$(date +%F).log
       - name: Commit the track record
         if: ${{ !inputs.dry }}
         run: |
