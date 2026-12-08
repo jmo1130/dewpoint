@@ -5,11 +5,12 @@ import os
 from collections import defaultdict
 
 from . import sources as src
-from .config import CITIES, KINDS, BIAS_WINDOW_DAYS, BIAS_PRIOR_N, BIAS_POOL_PRIOR_N, BIAS_CAP_F
+from .config import (CITIES, KINDS, BIAS_WINDOW_DAYS, BIAS_PRIOR_N, BIAS_POOL_PRIOR_N, BIAS_CAP_F,
+                     SAMEDAY_LOW_OFFSET_PMF, SAMEDAY_LOW_REST_SHIFT_F, HOURLY_ADJ_F)
 from .db import connect, insert_forecast, ROOT
 
 REPORTS = os.environ.get("DEWPOINT_REPORTS") or os.path.join(ROOT, "reports")
-from .model import blend, spread, integer_pmf, bracket_prob, in_bracket
+from .model import blend, spread, integer_pmf, sameday_low_pmf, bracket_prob, in_bracket
 
 
 def local_today(city, now=None):
@@ -74,7 +75,8 @@ def run(cities=None, leads=(0, 1), dry=False, kinds=KINDS):
         today = local_today(c, now)
         dates = [today + dt.timedelta(days=l) for l in leads]
         print(f"\n== {key} {c['name']}  (local day {today})")
-        det = src.openmeteo_deterministic(c, dates)
+        det = src.openmeteo_deterministic(c, dates, rest_from=now if 0 in leads else None,
+                                          rest_day=today)
         ens = src.openmeteo_ensemble(c, dates)
         try:
             nws = src.nws_forecast(c)
@@ -91,15 +93,27 @@ def run(cities=None, leads=(0, 1), dry=False, kinds=KINDS):
             series = c.get(SERIES_KEY[kind])
             if not series:
                 continue
+            rest = _rest_extreme(det.get("rest") or {}, kind)
             for lead, d in zip(leads, dates):
                 row = _forecast_one(con, key, c, kind, series, lead, d, run_ts,
-                                    det[kind], ens[kind], nws[kind], obs if lead == 0 else {}, dry)
+                                    det[kind], ens[kind], nws[kind], obs if lead == 0 else {}, dry,
+                                    rest if lead == 0 else None)
                 if row:
                     summary.append(row)
     return summary
 
 
-def _forecast_one(con, key, c, kind, series, lead, d, run_ts, det, ens, nws, obs, dry):
+def _rest_extreme(rest, kind):
+    """Median across models of the rest-of-today max (high) or min (low), hourly-adjusted."""
+    vals = sorted(v[0] if kind == "high" else v[1] for v in rest.values())
+    if not vals:
+        return None
+    n = len(vals)
+    med = vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2
+    return round(med + HOURLY_ADJ_F[kind], 2)
+
+
+def _forecast_one(con, key, c, kind, series, lead, d, run_ts, det, ens, nws, obs, dry, rest=None):
     det_d = {m: v[d] for m, v in det.items() if d in v}
     members = ens.get(d, [])
     mu_raw, comps = blend(det_d, nws.get(d), members, kind)
@@ -110,8 +124,10 @@ def _forecast_one(con, key, c, kind, series, lead, d, run_ts, det, ens, nws, obs
     bias = learned_bias(con, key, kind, lead, d)
     mu = mu_raw + bias
     sigma = spread(comps, members, lead)
-    pmf = integer_pmf(mu, sigma, obs_floor=bound if kind == "high" else None,
-                      obs_ceiling=bound if kind == "low" else None)
+    if kind == "low" and bound is not None:
+        pmf = sameday_low_pmf(mu, sigma, bound, SAMEDAY_LOW_OFFSET_PMF, SAMEDAY_LOW_REST_SHIFT_F)
+    else:
+        pmf = integer_pmf(mu, sigma, obs_floor=bound if kind == "high" else None)
     try:
         ev, brs = src.kalshi_brackets(series, d)
     except RuntimeError as e:
@@ -125,7 +141,7 @@ def _forecast_one(con, key, c, kind, series, lead, d, run_ts, det, ens, nws, obs
         b["market_p"] = m / tot if live else None
     row = dict(run_ts=run_ts, city=key, kind=kind, target_date=d.isoformat(), lead=lead,
                event_ticker=ev, mu_raw=mu_raw, bias=bias, mu=mu, sigma=sigma,
-               obs_bound=bound, n_obs=obs.get("n", 0), n_models=len(comps),
+               obs_bound=bound, n_obs=obs.get("n", 0), rest_extreme=rest, n_models=len(comps),
                n_ens=len(members), components={k: round(v, 2) for k, v in comps.items()})
     if not dry:
         insert_forecast(con, row, brs)
