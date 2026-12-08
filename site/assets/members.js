@@ -605,6 +605,76 @@
     }).catch(fail);
   }
 
+  /* ---------- Rain desk ---------- */
+  if (page === "rain") {
+    var STATUS = {
+      "EDGE (live)": ['<span class="badge" style="background:#E6F4EC;color:#0E6346">Edge</span>', 0],
+      "watch: backtest lead": ['<span class="badge" style="background:#EEF5F7;color:#16303A">Watch</span>', 1],
+      "fading": ['<span class="badge">Fading</span>', 2],
+      "no edge live": ['<span class="note">No edge</span>', 3],
+      "no edge in backtest": ['<span class="note">No edge yet</span>', 4]
+    };
+    var stat = function (s) { return (STATUS[s] || ['<span class="note">' + esc(s) + "</span>", 5]); };
+    var cents = function (x) { return x == null ? "–" : Math.round(x * 100) + "¢"; };
+    var sigCell = function (s) {
+      if (s === "yes") return '<span class="badge" style="background:#E6F4EC;color:#0E6346">Lean Yes</span>';
+      if (s === "no") return '<span class="badge" style="background:#FBE9E7;color:#9A2A22">Lean No</span>';
+      return '<span class="note">No trade</span>';
+    };
+    var gapCell = function (c) {
+      if (c.market == null) return "–";
+      var g = Math.round((c.dewpoint - c.market) * 100);
+      return '<span style="color:' + (g > 0 ? "#127A55" : g < 0 ? "#C8372D" : "inherit") + '">' + (g ? sg(g) : "0") + "</span>";
+    };
+    Promise.all([mePromise, api("rain")]).then(function (r) {
+      var d = r[1], byKey = {};
+      (d.cities || []).forEach(function (c) { byKey[c.key] = c; });
+      gate("content");
+      var s = d.summary || {}, bt = s.backtestDays || [];
+      var watch = (d.cities || []).filter(function (c) { return /watch|EDGE/.test(c.status); }).length;
+      var sigs = d.board ? d.board.cities.filter(function (c) { return c.signal; }).length : 0;
+      $("[data-rain-kpis]").innerHTML = [
+        { l: "Signals on tomorrow’s board", v: sigs, s: "Gap beats fees by " + Math.round((d.edgeMin || 0.06) * 100) + "¢+" },
+        { l: "Cities on the watch list", v: watch, s: "7%+ sharper than the market in the backtest" },
+        { l: "Live Brier, Dewpoint vs market", v: s.dewpoint == null ? "–" : num(s.dewpoint), s: s.market == null ? "First grades after the first settled day" : "Market " + num(s.market) + " · " + s.liveCityDays + " city-days" },
+        { l: "Live paper P&L per signal", v: s.pnlCents == null ? "–" : sg(Math.round(s.pnlCents)) + "¢", s: s.trades + " signals graded" }
+      ].map(function (k) { return '<div class="kpi"><span class="l">' + esc(k.l) + '</span><span class="v">' + esc(k.v) + '</span><span class="s">' + esc(k.s) + "</span></div>"; }).join("");
+      var order = function (a, b) { return stat(a.status)[1] - stat(b.status)[1] || ((b.backtest && b.backtest.skill) || -9) - ((a.backtest && a.backtest.skill) || -9); };
+      if (d.board) {
+        $("[data-rain-board-title]").textContent = "Board for " + dayLabel(d.board.targetDate);
+        var pub = d.board.cities[0] && d.board.cities[0].publishedAt;
+        $("[data-rain-board-note]").textContent = (pub ? "Published " + new Date(pub).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }) + ". " : "") +
+          "Market = mid of bid and ask at the snapshot. Watch-list cities first.";
+        $("[data-rain-board]").innerHTML = d.board.cities.map(function (c) { return Object.assign({ status: (byKey[c.key] || {}).status, backtest: (byKey[c.key] || {}).backtest }, c); })
+          .sort(order).map(function (c) {
+            return "<tr><td>" + esc(c.name) + "</td><td>" + stat(c.status)[0] + '</td><td class="r num">' + cents(c.market) + '</td><td class="r num"><strong>' + pct(c.dewpoint) +
+              '</strong></td><td class="r num">' + gapCell(c) + "</td><td>" + sigCell(c.signal) + "</td></tr>";
+          }).join("");
+      } else {
+        $("[data-rain-board]").innerHTML = '<tr><td colspan="6" class="note">The first rain board appears after the daily 11:00 a.m. ET run.</td></tr>';
+      }
+      if (d.results) {
+        $("[data-rain-results-wrap]").hidden = false;
+        $("[data-rain-results-title]").textContent = "Last settled board: " + dayLabel(d.results.targetDate);
+        $("[data-rain-results]").innerHTML = d.results.cities.slice().sort(function (a, b) { return (b.signal ? 1 : 0) - (a.signal ? 1 : 0); }).map(function (c) {
+          var res = c.rained == null ? '<span class="note">Pending</span>' : c.rained ? '<strong style="color:#127A55">Rained</strong>' : '<span class="note">Dry</span>';
+          return "<tr><td>" + esc(c.name) + '</td><td class="r num">' + cents(c.market) + '</td><td class="r num">' + pct(c.dewpoint) + "</td><td>" + sigCell(c.signal) + "</td><td>" + res + "</td></tr>";
+        }).join("");
+      }
+      $("[data-rain-edge-note]").textContent = "Skill = how much lower our Brier score was than the market’s in the backtest (" +
+        (bt.length ? dayLabel(bt[0]) + " to " + dayLabel(bt[1]) : "Jul to Dec") + "). A city earns an edge call after " + (d.liveMinDays || 40) +
+        "+ graded live days that beat the market and make money on paper. With 38 cities tested, some backtest leads will be luck.";
+      $("[data-rain-edge]").innerHTML = (d.cities || []).slice().sort(order).map(function (c) {
+        var b = c.backtest || {}, lv = c.live || {}, sk = b.skill == null ? null : b.skill * 100, w = sk == null ? 0 : Math.max(-30, Math.min(30, sk));
+        var bar = '<div style="position:relative;height:10px;background:#EEF5F7;border-radius:5px"><div style="position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#9FB6BE"></div>' +
+          '<div style="position:absolute;' + (w >= 0 ? "left:50%" : "right:50%") + ";width:" + (Math.abs(w) / 30 * 50).toFixed(1) + "%;height:10px;border-radius:5px;background:" + (w >= 0 ? "#127A55" : "#C8372D") + '"></div></div>';
+        return "<tr><td>" + esc(c.name) + "</td><td>" + stat(c.status)[0] + '</td><td class="r num">' + (b.days || "–") + "</td><td>" + bar + '</td><td class="r num">' +
+          (sk == null ? "–" : Math.round(sk) ? sg(Math.round(sk)) + "%" : "0%") + '</td><td class="r num">' + (lv.days || 0) + '</td><td class="r num">' + num(lv.dewpoint) +
+          '</td><td class="r num">' + num(lv.market) + '</td><td class="r num">' + (lv.trades || 0) + '</td><td class="r num">' + (lv.pnlCents == null ? "–" : sg(Math.round(lv.pnlCents)) + "¢") + "</td></tr>";
+      }).join("");
+    }).catch(fail);
+  }
+
   /* ---------- Account (works for signed-in non-members too) ---------- */
   if (page === "account") {
     var drawMe = function (me) {

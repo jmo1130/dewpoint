@@ -27,3 +27,9 @@ con.commit()
 txt = rain.score()
 assert "City-days scored live: 2" in txt and "paper trades" in txt and "| CHI " in txt, txt
 print("rain test OK")
+
+# members feed
+out = rain.export_members(os.path.join(_tmp, "_members"))
+assert out["board"]["cities"] and out["results"] is None and len(out["cities"]) == len(rain.CITIES), out
+assert os.path.exists(os.path.join(_tmp, "_members", "rain.json"))
+print("rain members feed OK")
