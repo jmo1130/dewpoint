@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from rain_pull import CITIES, MODELS
 
 RAW = os.path.join(os.path.dirname(__file__), "..", "data", "rain", "raw")
+BY_CITY = os.path.join(os.path.dirname(__file__), "..", "data", "rain", "backtest_by_city.json")
 REPORT = os.path.join(os.path.dirname(__file__), "..", "reports", "rain_backtest.md")
 MON = {m: i + 1 for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
 
@@ -203,6 +204,23 @@ def main():
         L.append("\nBy city (model minus market Brier; negative = model better):\n")
         L.append("| City | n | Market | Model | Blend |\n|---|---|---|---|---|")
         cities = sorted({r["city"] for r in R})
+        by_city = {}
+        for c in cities:
+            ix = np.array([r["city"] == c for r in R])
+            tr = []
+            for i in np.where(ix)[0]:
+                if pb[i] - ask[i] - fee(ask[i]) > 0.06:
+                    tr.append(y[i] - ask[i] - fee(ask[i]))
+                elif bid[i] - pb[i] - fee(bid[i]) > 0.06:
+                    tr.append(bid[i] - y[i] - fee(bid[i]))
+            by_city[c] = dict(n=int(ix.sum()), market=round(float(np.mean((mid[ix] - y[ix]) ** 2)), 4),
+                              model=round(float(np.mean((p[ix] - y[ix]) ** 2)), 4),
+                              blend=round(float(np.mean((pb[ix] - y[ix]) ** 2)), 4),
+                              trades=len(tr), pnl_c=round(float(np.mean(tr)) * 100, 2) if tr else None)
+        if lag == 3:
+            with open(BY_CITY, "w") as f:
+                json.dump(dict(source="tools/rain_backtest.py clean hybrid, 11 AM ET D-1", days=[str(days[0]), str(days[-1])],
+                               cities=by_city), f, indent=1)
         for c in cities:
             ix = np.array([r["city"] == c for r in R])
             L.append(f"| {c} | {ix.sum()} | {np.mean((mid[ix] - y[ix]) ** 2):.3f} | {np.mean((p[ix] - y[ix]) ** 2):.3f} | {np.mean((pb[ix] - y[ix]) ** 2):.3f} |")

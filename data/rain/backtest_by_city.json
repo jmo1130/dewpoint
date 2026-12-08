@@ -1,0 +1,313 @@
+{
+ "source": "tools/rain_backtest.py clean hybrid, 11 AM ET D-1",
+ "days": [
+  "2026-07-15",
+  "2026-12-06"
+ ],
+ "cities": {
+  "ABQ": {
+   "n": 62,
+   "market": 0.0937,
+   "model": 0.0958,
+   "blend": 0.0926,
+   "trades": 3,
+   "pnl_c": 4.12
+  },
+  "ATL": {
+   "n": 135,
+   "market": 0.0984,
+   "model": 0.119,
+   "blend": 0.1007,
+   "trades": 14,
+   "pnl_c": -26.53
+  },
+  "AUS": {
+   "n": 134,
+   "market": 0.0668,
+   "model": 0.0681,
+   "blend": 0.0643,
+   "trades": 5,
+   "pnl_c": 20.25
+  },
+  "BOS": {
+   "n": 130,
+   "market": 0.0643,
+   "model": 0.0714,
+   "blend": 0.0596,
+   "trades": 11,
+   "pnl_c": -1.82
+  },
+  "CHI": {
+   "n": 135,
+   "market": 0.0764,
+   "model": 0.0605,
+   "blend": 0.0655,
+   "trades": 14,
+   "pnl_c": 18.07
+  },
+  "CLE": {
+   "n": 14,
+   "market": 0.0499,
+   "model": 0.064,
+   "blend": 0.0534,
+   "trades": 0,
+   "pnl_c": null
+  },
+  "CLL": {
+   "n": 78,
+   "market": 0.0789,
+   "model": 0.0678,
+   "blend": 0.0775,
+   "trades": 3,
+   "pnl_c": -5.67
+  },
+  "CMH": {
+   "n": 77,
+   "market": 0.0578,
+   "model": 0.0644,
+   "blend": 0.0594,
+   "trades": 4,
+   "pnl_c": -22.15
+  },
+  "DAL": {
+   "n": 136,
+   "market": 0.049,
+   "model": 0.047,
+   "blend": 0.0445,
+   "trades": 4,
+   "pnl_c": 34.52
+  },
+  "DC": {
+   "n": 134,
+   "market": 0.0911,
+   "model": 0.1178,
+   "blend": 0.0954,
+   "trades": 18,
+   "pnl_c": -19.22
+  },
+  "DEN": {
+   "n": 133,
+   "market": 0.107,
+   "model": 0.0988,
+   "blend": 0.102,
+   "trades": 9,
+   "pnl_c": -2.76
+  },
+  "DTW": {
+   "n": 53,
+   "market": 0.0413,
+   "model": 0.0293,
+   "blend": 0.0315,
+   "trades": 3,
+   "pnl_c": 29.9
+  },
+  "EWR": {
+   "n": 99,
+   "market": 0.0529,
+   "model": 0.0438,
+   "blend": 0.0453,
+   "trades": 5,
+   "pnl_c": 39.05
+  },
+  "HOU": {
+   "n": 133,
+   "market": 0.1176,
+   "model": 0.1221,
+   "blend": 0.1176,
+   "trades": 21,
+   "pnl_c": -4.57
+  },
+  "IND": {
+   "n": 60,
+   "market": 0.0635,
+   "model": 0.0614,
+   "blend": 0.061,
+   "trades": 4,
+   "pnl_c": 3.13
+  },
+  "LAX": {
+   "n": 132,
+   "market": 0.0463,
+   "model": 0.0324,
+   "blend": 0.0391,
+   "trades": 8,
+   "pnl_c": 30.39
+  },
+  "LEX": {
+   "n": 79,
+   "market": 0.0468,
+   "model": 0.0518,
+   "blend": 0.0467,
+   "trades": 2,
+   "pnl_c": 22.27
+  },
+  "LV": {
+   "n": 133,
+   "market": 0.0454,
+   "model": 0.0511,
+   "blend": 0.0458,
+   "trades": 2,
+   "pnl_c": -2.66
+  },
+  "MIA": {
+   "n": 136,
+   "market": 0.1605,
+   "model": 0.1643,
+   "blend": 0.1587,
+   "trades": 23,
+   "pnl_c": 7.67
+  },
+  "MIN": {
+   "n": 135,
+   "market": 0.0735,
+   "model": 0.1071,
+   "blend": 0.0772,
+   "trades": 11,
+   "pnl_c": 1.91
+  },
+  "MKE": {
+   "n": 77,
+   "market": 0.0604,
+   "model": 0.0715,
+   "blend": 0.0597,
+   "trades": 4,
+   "pnl_c": 7.88
+  },
+  "NOLA": {
+   "n": 134,
+   "market": 0.1129,
+   "model": 0.113,
+   "blend": 0.1075,
+   "trades": 21,
+   "pnl_c": 4.78
+  },
+  "NYC": {
+   "n": 133,
+   "market": 0.081,
+   "model": 0.0804,
+   "blend": 0.0748,
+   "trades": 8,
+   "pnl_c": 4.04
+  },
+  "OKC": {
+   "n": 136,
+   "market": 0.0699,
+   "model": 0.079,
+   "blend": 0.0707,
+   "trades": 7,
+   "pnl_c": -18.26
+  },
+  "ORL": {
+   "n": 3,
+   "market": 0.1407,
+   "model": 0.2013,
+   "blend": 0.1597,
+   "trades": 0,
+   "pnl_c": null
+  },
+  "PHIL": {
+   "n": 134,
+   "market": 0.0841,
+   "model": 0.0883,
+   "blend": 0.0809,
+   "trades": 11,
+   "pnl_c": 8.97
+  },
+  "PIT": {
+   "n": 74,
+   "market": 0.0577,
+   "model": 0.0757,
+   "blend": 0.06,
+   "trades": 5,
+   "pnl_c": -2.96
+  },
+  "PVD": {
+   "n": 77,
+   "market": 0.0231,
+   "model": 0.0371,
+   "blend": 0.0232,
+   "trades": 5,
+   "pnl_c": 3.8
+  },
+  "SAN": {
+   "n": 19,
+   "market": 0.0673,
+   "model": 0.0987,
+   "blend": 0.0756,
+   "trades": 3,
+   "pnl_c": -29.21
+  },
+  "SATX": {
+   "n": 135,
+   "market": 0.0601,
+   "model": 0.0566,
+   "blend": 0.0556,
+   "trades": 6,
+   "pnl_c": 15.72
+  },
+  "SDF": {
+   "n": 22,
+   "market": 0.0253,
+   "model": 0.0208,
+   "blend": 0.0163,
+   "trades": 3,
+   "pnl_c": 35.2
+  },
+  "SEA": {
+   "n": 136,
+   "market": 0.0671,
+   "model": 0.062,
+   "blend": 0.0624,
+   "trades": 10,
+   "pnl_c": 18.65
+  },
+  "SFO": {
+   "n": 134,
+   "market": 0.0389,
+   "model": 0.045,
+   "blend": 0.0368,
+   "trades": 6,
+   "pnl_c": -26.66
+  },
+  "SGF": {
+   "n": 63,
+   "market": 0.0455,
+   "model": 0.0486,
+   "blend": 0.0459,
+   "trades": 1,
+   "pnl_c": 34.39
+  },
+  "STL": {
+   "n": 57,
+   "market": 0.0641,
+   "model": 0.0806,
+   "blend": 0.0724,
+   "trades": 2,
+   "pnl_c": -71.81
+  },
+  "TPA": {
+   "n": 55,
+   "market": 0.0612,
+   "model": 0.0696,
+   "blend": 0.059,
+   "trades": 6,
+   "pnl_c": 7.37
+  },
+  "TTN": {
+   "n": 99,
+   "market": 0.0482,
+   "model": 0.0561,
+   "blend": 0.0472,
+   "trades": 4,
+   "pnl_c": 1.13
+  },
+  "WPB": {
+   "n": 51,
+   "market": 0.1327,
+   "model": 0.1879,
+   "blend": 0.148,
+   "trades": 6,
+   "pnl_c": -60.44
+  }
+ }
+}
