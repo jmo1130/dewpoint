@@ -14,7 +14,9 @@ track record that runs for 4 to 6 weeks before launch.
    - Open-Meteo ensembles: GFS (31 members) and ECMWF (51 members)
    - The official NWS point forecast (daytime high; overnight low for the morning low)
    - Station observations so far today (the high can't finish below, and the low can't
-     finish above, what's already been seen)
+     finish above, what's already been seen). For a same-day low the morning low is
+     usually already in, so the day's low is modelled as the lower of the observed
+     morning low and the rest of the day's minimum.
 
    Each model's max is taken over the climate day, which is midnight to midnight
    **local standard time** (as the CLI uses), not the clock day. The models are blended
@@ -115,6 +117,10 @@ python tests/smoke_test.py    offline test of the whole pipeline
 
 - Blend weights and the spread floor are starting guesses. Re-fit them after
   about 3 weeks of settled data (the `components` column keeps every model's value).
-- Same-day (lead 0) runs use observations only as a floor. After mid-afternoon
-  the high is mostly known and the market will be sharper than the model.
+- Same-day (lead 0) highs use observations only as a floor. After mid-afternoon
+  the high is mostly known and the market will be sharper than the model. Each
+  same-day row logs the models' rest-of-day max/min (`rest_extreme`) so a
+  rest-of-day model can be backtested once a few weeks have settled.
+- `python tools/calib_backtest.py` replays the settled history walk-forward to
+  compare bias-correction and spread settings before changing them.
 - Paper P&L assumes you fill one contract at the quoted ask with no slippage.

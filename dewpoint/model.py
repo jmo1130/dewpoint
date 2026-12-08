@@ -63,6 +63,26 @@ def integer_pmf(mu, sigma, obs_floor=None, obs_ceiling=None):
     return {k: p / tot for k, p in pmf.items()}
 
 
+def sameday_low_pmf(mu, sigma, ceiling, offset_pmf, rest_shift):
+    """P(low == k) when the morning low is already in.
+    low = min(M, R): M = ceiling - U, U ~ offset_pmf (the already-observed morning low);
+    R ~ Normal(mu + rest_shift, sigma) (the minimum over the rest of the day)."""
+    b = int(ceiling)
+    lo = int(math.floor(mu + rest_shift - 7 * sigma)) - max(offset_pmf) - 1
+
+    def p_ge(k):  # P(min(M, R) >= k) = P(M >= k) * P(R >= k)
+        pm = sum(p for u, p in offset_pmf.items() if b - u >= k)
+        pr = 1 - norm_cdf((k - 0.5 - mu - rest_shift) / sigma)
+        return pm * pr
+
+    pmf = {k: p_ge(k) - p_ge(k + 1) for k in range(lo, b + 1)}
+    pmf = {k: p for k, p in pmf.items() if p > 0}
+    tot = sum(pmf.values())
+    if tot <= 0:
+        return {b: 1.0}
+    return {k: p / tot for k, p in pmf.items()}
+
+
 def bracket_prob(pmf, lo, hi):
     return sum(p for k, p in pmf.items()
                if (lo is None or k >= lo) and (hi is None or k <= hi))
