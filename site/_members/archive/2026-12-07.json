@@ -1,0 +1,1411 @@
+{
+ "date": "2026-12-07",
+ "dateLabel": "Mon Dec 7",
+ "quotedAt": "11:30 a.m. ET",
+ "cities": [
+  {
+   "key": "ATL",
+   "station": "KATL",
+   "city": "Atlanta",
+   "name": "Atlanta (Hartsfield)",
+   "series": "KXHIGHTATL",
+   "lst": -5,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 68.8,
+   "sigma": 1.8,
+   "ourHigh": "69°",
+   "obsMaxSoFar": null,
+   "bestBracket": "68–69°",
+   "bestEdge": -15,
+   "brackets": [
+    {
+     "bracket": "≤65°",
+     "ticker": "KXHIGHTATL-26DEC07-T66",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 3,
+     "edge": 1,
+     "volume": 4
+    },
+    {
+     "bracket": "66–67°",
+     "ticker": "KXHIGHTATL-26DEC07-B66.5",
+     "bid": 18,
+     "ask": 20,
+     "market": 19,
+     "fair": 20,
+     "edge": 1,
+     "volume": 30
+    },
+    {
+     "bracket": "68–69°",
+     "ticker": "KXHIGHTATL-26DEC07-B68.5",
+     "bid": 54,
+     "ask": 58,
+     "market": 56,
+     "fair": 41,
+     "edge": -15,
+     "volume": 77
+    },
+    {
+     "bracket": "70–71°",
+     "ticker": "KXHIGHTATL-26DEC07-B70.5",
+     "bid": 19,
+     "ask": 21,
+     "market": 20,
+     "fair": 28,
+     "edge": 8,
+     "volume": 112
+    },
+    {
+     "bracket": "72–73°",
+     "ticker": "KXHIGHTATL-26DEC07-B72.5",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 7,
+     "edge": 5,
+     "volume": 3
+    },
+    {
+     "bracket": "≥74°",
+     "ticker": "KXHIGHTATL-26DEC07-T73",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 1,
+     "edge": 1,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "AUS",
+   "station": "KAUS",
+   "city": "Austin",
+   "name": "Austin (Bergstrom)",
+   "series": "KXHIGHAUS",
+   "lst": -6,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 61.7,
+   "sigma": 2.0,
+   "ourHigh": "62°",
+   "obsMaxSoFar": null,
+   "bestBracket": "60–61°",
+   "bestEdge": -30,
+   "brackets": [
+    {
+     "bracket": "≤57°",
+     "ticker": "KXHIGHAUS-26DEC07-T58",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 2,
+     "edge": 0,
+     "volume": 228
+    },
+    {
+     "bracket": "58–59°",
+     "ticker": "KXHIGHAUS-26DEC07-B58.5",
+     "bid": 18,
+     "ask": 19,
+     "market": 18,
+     "fair": 12,
+     "edge": -6,
+     "volume": 49
+    },
+    {
+     "bracket": "60–61°",
+     "ticker": "KXHIGHAUS-26DEC07-B60.5",
+     "bid": 62,
+     "ask": 64,
+     "market": 63,
+     "fair": 33,
+     "edge": -30,
+     "volume": 364
+    },
+    {
+     "bracket": "62–63°",
+     "ticker": "KXHIGHAUS-26DEC07-B62.5",
+     "bid": 13,
+     "ask": 14,
+     "market": 14,
+     "fair": 36,
+     "edge": 22,
+     "volume": 25
+    },
+    {
+     "bracket": "64–65°",
+     "ticker": "KXHIGHAUS-26DEC07-B64.5",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 15,
+     "edge": 13,
+     "volume": 10
+    },
+    {
+     "bracket": "≥66°",
+     "ticker": "KXHIGHAUS-26DEC07-T65",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 2,
+     "edge": 0,
+     "volume": 3
+    }
+   ]
+  },
+  {
+   "key": "BOS",
+   "station": "KBOS",
+   "city": "Boston",
+   "name": "Boston (Logan)",
+   "series": "KXHIGHTBOS",
+   "lst": -5,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 67.5,
+   "sigma": 2.2,
+   "ourHigh": "67°",
+   "obsMaxSoFar": null,
+   "bestBracket": "65–66°",
+   "bestEdge": -18,
+   "brackets": [
+    {
+     "bracket": "≤62°",
+     "ticker": "KXHIGHTBOS-26DEC07-T63",
+     "bid": 3,
+     "ask": 5,
+     "market": 4,
+     "fair": 1,
+     "edge": -3,
+     "volume": 135
+    },
+    {
+     "bracket": "63–64°",
+     "ticker": "KXHIGHTBOS-26DEC07-B63.5",
+     "bid": 10,
+     "ask": 16,
+     "market": 13,
+     "fair": 8,
+     "edge": -5,
+     "volume": 0
+    },
+    {
+     "bracket": "65–66°",
+     "ticker": "KXHIGHTBOS-26DEC07-B65.5",
+     "bid": 38,
+     "ask": 45,
+     "market": 42,
+     "fair": 24,
+     "edge": -18,
+     "volume": 28
+    },
+    {
+     "bracket": "67–68°",
+     "ticker": "KXHIGHTBOS-26DEC07-B67.5",
+     "bid": 32,
+     "ask": 40,
+     "market": 36,
+     "fair": 35,
+     "edge": -1,
+     "volume": 0
+    },
+    {
+     "bracket": "69–70°",
+     "ticker": "KXHIGHTBOS-26DEC07-B69.5",
+     "bid": 5,
+     "ask": 6,
+     "market": 6,
+     "fair": 24,
+     "edge": 18,
+     "volume": 3
+    },
+    {
+     "bracket": "≥71°",
+     "ticker": "KXHIGHTBOS-26DEC07-T70",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 9,
+     "edge": 7,
+     "volume": 3
+    }
+   ]
+  },
+  {
+   "key": "CHI",
+   "station": "KMDW",
+   "city": "Chicago",
+   "name": "Chicago (Midway)",
+   "series": "KXHIGHCHI",
+   "lst": -6,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 41.9,
+   "sigma": 2.4,
+   "ourHigh": "42°",
+   "obsMaxSoFar": null,
+   "bestBracket": "43–44°",
+   "bestEdge": -22,
+   "brackets": [
+    {
+     "bracket": "≤38°",
+     "ticker": "KXHIGHCHI-26DEC07-T39",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 8,
+     "edge": 6,
+     "volume": 23
+    },
+    {
+     "bracket": "39–40°",
+     "ticker": "KXHIGHCHI-26DEC07-B39.5",
+     "bid": 3,
+     "ask": 4,
+     "market": 4,
+     "fair": 20,
+     "edge": 16,
+     "volume": 60
+    },
+    {
+     "bracket": "41–42°",
+     "ticker": "KXHIGHCHI-26DEC07-B41.5",
+     "bid": 34,
+     "ask": 37,
+     "market": 36,
+     "fair": 32,
+     "edge": -4,
+     "volume": 52
+    },
+    {
+     "bracket": "43–44°",
+     "ticker": "KXHIGHCHI-26DEC07-B43.5",
+     "bid": 48,
+     "ask": 49,
+     "market": 48,
+     "fair": 26,
+     "edge": -22,
+     "volume": 173
+    },
+    {
+     "bracket": "45–46°",
+     "ticker": "KXHIGHCHI-26DEC07-B45.5",
+     "bid": 4,
+     "ask": 5,
+     "market": 4,
+     "fair": 11,
+     "edge": 7,
+     "volume": 14
+    },
+    {
+     "bracket": "≥47°",
+     "ticker": "KXHIGHCHI-26DEC07-T46",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 3,
+     "edge": 3,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "DC",
+   "station": "KDCA",
+   "city": "Washington",
+   "name": "Washington (Reagan National)",
+   "series": "KXHIGHTDC",
+   "lst": -5,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 68.2,
+   "sigma": 2.5,
+   "ourHigh": "68°",
+   "obsMaxSoFar": null,
+   "bestBracket": "66–67°",
+   "bestEdge": -15,
+   "brackets": [
+    {
+     "bracket": "≤65°",
+     "ticker": "KXHIGHTDC-26DEC07-T66",
+     "bid": 15,
+     "ask": 22,
+     "market": 18,
+     "fair": 14,
+     "edge": -4,
+     "volume": 47
+    },
+    {
+     "bracket": "66–67°",
+     "ticker": "KXHIGHTDC-26DEC07-B66.5",
+     "bid": 36,
+     "ask": 43,
+     "market": 40,
+     "fair": 25,
+     "edge": -15,
+     "volume": 26
+    },
+    {
+     "bracket": "68–69°",
+     "ticker": "KXHIGHTDC-26DEC07-B68.5",
+     "bid": 27,
+     "ask": 36,
+     "market": 32,
+     "fair": 31,
+     "edge": -1,
+     "volume": 48
+    },
+    {
+     "bracket": "70–71°",
+     "ticker": "KXHIGHTDC-26DEC07-B70.5",
+     "bid": 4,
+     "ask": 10,
+     "market": 7,
+     "fair": 21,
+     "edge": 14,
+     "volume": 12
+    },
+    {
+     "bracket": "72–73°",
+     "ticker": "KXHIGHTDC-26DEC07-B72.5",
+     "bid": 2,
+     "ask": 6,
+     "market": 4,
+     "fair": 8,
+     "edge": 4,
+     "volume": 4
+    },
+    {
+     "bracket": "≥74°",
+     "ticker": "KXHIGHTDC-26DEC07-T73",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 2,
+     "edge": 2,
+     "volume": 2
+    }
+   ]
+  },
+  {
+   "key": "DEN",
+   "station": "KDEN",
+   "city": "Denver",
+   "name": "Denver (DEN)",
+   "series": "KXHIGHDEN",
+   "lst": -7,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 41.5,
+   "sigma": 2.9,
+   "ourHigh": "42°",
+   "obsMaxSoFar": null,
+   "bestBracket": "39–40°",
+   "bestEdge": 15,
+   "brackets": [
+    {
+     "bracket": "≤36°",
+     "ticker": "KXHIGHDEN-26DEC07-T37",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 4,
+     "edge": 2,
+     "volume": 107
+    },
+    {
+     "bracket": "37–38°",
+     "ticker": "KXHIGHDEN-26DEC07-B37.5",
+     "bid": 2,
+     "ask": 4,
+     "market": 3,
+     "fair": 11,
+     "edge": 8,
+     "volume": 170
+    },
+    {
+     "bracket": "39–40°",
+     "ticker": "KXHIGHDEN-26DEC07-B39.5",
+     "bid": 4,
+     "ask": 9,
+     "market": 6,
+     "fair": 21,
+     "edge": 15,
+     "volume": 55
+    },
+    {
+     "bracket": "41–42°",
+     "ticker": "KXHIGHDEN-26DEC07-B41.5",
+     "bid": 32,
+     "ask": 33,
+     "market": 32,
+     "fair": 27,
+     "edge": -5,
+     "volume": 151
+    },
+    {
+     "bracket": "43–44°",
+     "ticker": "KXHIGHDEN-26DEC07-B43.5",
+     "bid": 35,
+     "ask": 38,
+     "market": 36,
+     "fair": 22,
+     "edge": -14,
+     "volume": 66
+    },
+    {
+     "bracket": "≥45°",
+     "ticker": "KXHIGHDEN-26DEC07-T44",
+     "bid": 11,
+     "ask": 17,
+     "market": 14,
+     "fair": 15,
+     "edge": 1,
+     "volume": 49
+    }
+   ]
+  },
+  {
+   "key": "DFW",
+   "station": "KDFW",
+   "city": "Dallas",
+   "name": "Dallas (DFW)",
+   "series": "KXHIGHTDAL",
+   "lst": -6,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 54.5,
+   "sigma": 2.0,
+   "ourHigh": "54°",
+   "obsMaxSoFar": null,
+   "bestBracket": "56–57°",
+   "bestEdge": -18,
+   "brackets": [
+    {
+     "bracket": "≤49°",
+     "ticker": "KXHIGHTDAL-26DEC07-T50",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 1,
+     "edge": 1,
+     "volume": 1
+    },
+    {
+     "bracket": "50–51°",
+     "ticker": "KXHIGHTDAL-26DEC07-B50.5",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 6,
+     "edge": 4,
+     "volume": 3
+    },
+    {
+     "bracket": "52–53°",
+     "ticker": "KXHIGHTDAL-26DEC07-B52.5",
+     "bid": 7,
+     "ask": 9,
+     "market": 8,
+     "fair": 24,
+     "edge": 16,
+     "volume": 91
+    },
+    {
+     "bracket": "54–55°",
+     "ticker": "KXHIGHTDAL-26DEC07-B54.5",
+     "bid": 35,
+     "ask": 43,
+     "market": 39,
+     "fair": 38,
+     "edge": -1,
+     "volume": 235
+    },
+    {
+     "bracket": "56–57°",
+     "ticker": "KXHIGHTDAL-26DEC07-B56.5",
+     "bid": 40,
+     "ask": 44,
+     "market": 42,
+     "fair": 24,
+     "edge": -18,
+     "volume": 396
+    },
+    {
+     "bracket": "≥58°",
+     "ticker": "KXHIGHTDAL-26DEC07-T57",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 7,
+     "edge": 5,
+     "volume": 147
+    }
+   ]
+  },
+  {
+   "key": "HOU",
+   "station": "KHOU",
+   "city": "Houston",
+   "name": "Houston (Hobby)",
+   "series": "KXHIGHTHOU",
+   "lst": -6,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 62.3,
+   "sigma": 3.4,
+   "ourHigh": "62°",
+   "obsMaxSoFar": null,
+   "bestBracket": "62–63°",
+   "bestEdge": -13,
+   "brackets": [
+    {
+     "bracket": "≤59°",
+     "ticker": "KXHIGHTHOU-26DEC07-T60",
+     "bid": 5,
+     "ask": 13,
+     "market": 9,
+     "fair": 21,
+     "edge": 12,
+     "volume": 7
+    },
+    {
+     "bracket": "60–61°",
+     "ticker": "KXHIGHTHOU-26DEC07-B60.5",
+     "bid": 29,
+     "ask": 34,
+     "market": 32,
+     "fair": 20,
+     "edge": -12,
+     "volume": 12
+    },
+    {
+     "bracket": "62–63°",
+     "ticker": "KXHIGHTHOU-26DEC07-B62.5",
+     "bid": 34,
+     "ask": 38,
+     "market": 36,
+     "fair": 23,
+     "edge": -13,
+     "volume": 7
+    },
+    {
+     "bracket": "64–65°",
+     "ticker": "KXHIGHTHOU-26DEC07-B64.5",
+     "bid": 8,
+     "ask": 17,
+     "market": 12,
+     "fair": 19,
+     "edge": 7,
+     "volume": 25
+    },
+    {
+     "bracket": "66–67°",
+     "ticker": "KXHIGHTHOU-26DEC07-B66.5",
+     "bid": 2,
+     "ask": 4,
+     "market": 3,
+     "fair": 11,
+     "edge": 8,
+     "volume": 41
+    },
+    {
+     "bracket": "≥68°",
+     "ticker": "KXHIGHTHOU-26DEC07-T67",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 6,
+     "edge": 6,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "LAS",
+   "station": "KLAS",
+   "city": "Las Vegas",
+   "name": "Las Vegas (Harry Reid)",
+   "series": "KXHIGHTLV",
+   "lst": -8,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 58.9,
+   "sigma": 1.8,
+   "ourHigh": "59°",
+   "obsMaxSoFar": null,
+   "bestBracket": "57–58°",
+   "bestEdge": -45,
+   "brackets": [
+    {
+     "bracket": "≤56°",
+     "ticker": "KXHIGHTLV-26DEC07-T57",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 9,
+     "edge": 9,
+     "volume": 53
+    },
+    {
+     "bracket": "57–58°",
+     "ticker": "KXHIGHTLV-26DEC07-B57.5",
+     "bid": 76,
+     "ask": 78,
+     "market": 77,
+     "fair": 32,
+     "edge": -45,
+     "volume": 56
+    },
+    {
+     "bracket": "59–60°",
+     "ticker": "KXHIGHTLV-26DEC07-B59.5",
+     "bid": 15,
+     "ask": 22,
+     "market": 18,
+     "fair": 40,
+     "edge": 22,
+     "volume": 16
+    },
+    {
+     "bracket": "61–62°",
+     "ticker": "KXHIGHTLV-26DEC07-B61.5",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 17,
+     "edge": 15,
+     "volume": 9
+    },
+    {
+     "bracket": "63–64°",
+     "ticker": "KXHIGHTLV-26DEC07-B63.5",
+     "bid": 1,
+     "ask": 3,
+     "market": 2,
+     "fair": 2,
+     "edge": 0,
+     "volume": 0
+    },
+    {
+     "bracket": "≥65°",
+     "ticker": "KXHIGHTLV-26DEC07-T64",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 0,
+     "edge": 0,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "LAX",
+   "station": "KLAX",
+   "city": "Los Angeles",
+   "name": "Los Angeles (LAX)",
+   "series": "KXHIGHLAX",
+   "lst": -8,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 70.7,
+   "sigma": 1.8,
+   "ourHigh": "71°",
+   "obsMaxSoFar": null,
+   "bestBracket": "69–70°",
+   "bestEdge": -19,
+   "brackets": [
+    {
+     "bracket": "≤64°",
+     "ticker": "KXHIGHLAX-26DEC07-T65",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 0,
+     "edge": 0,
+     "volume": 4
+    },
+    {
+     "bracket": "65–66°",
+     "ticker": "KXHIGHLAX-26DEC07-B65.5",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 1,
+     "edge": -1,
+     "volume": 112
+    },
+    {
+     "bracket": "67–68°",
+     "ticker": "KXHIGHLAX-26DEC07-B67.5",
+     "bid": 3,
+     "ask": 4,
+     "market": 4,
+     "fair": 10,
+     "edge": 6,
+     "volume": 40
+    },
+    {
+     "bracket": "69–70°",
+     "ticker": "KXHIGHLAX-26DEC07-B69.5",
+     "bid": 52,
+     "ask": 56,
+     "market": 54,
+     "fair": 35,
+     "edge": -19,
+     "volume": 54
+    },
+    {
+     "bracket": "71–72°",
+     "ticker": "KXHIGHLAX-26DEC07-B71.5",
+     "bid": 40,
+     "ask": 41,
+     "market": 40,
+     "fair": 38,
+     "edge": -2,
+     "volume": 245
+    },
+    {
+     "bracket": "≥73°",
+     "ticker": "KXHIGHLAX-26DEC07-T72",
+     "bid": 1,
+     "ask": 3,
+     "market": 2,
+     "fair": 16,
+     "edge": 14,
+     "volume": 106
+    }
+   ]
+  },
+  {
+   "key": "MIA",
+   "station": "KMIA",
+   "city": "Miami",
+   "name": "Miami (MIA)",
+   "series": "KXHIGHMIA",
+   "lst": -5,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 86.2,
+   "sigma": 1.8,
+   "ourHigh": "86°",
+   "obsMaxSoFar": null,
+   "bestBracket": "88–89°",
+   "bestEdge": 16,
+   "brackets": [
+    {
+     "bracket": "≤81°",
+     "ticker": "KXHIGHMIA-26DEC07-T82",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 0,
+     "edge": 0,
+     "volume": 1
+    },
+    {
+     "bracket": "82–83°",
+     "ticker": "KXHIGHMIA-26DEC07-B82.5",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 6,
+     "edge": 4,
+     "volume": 2
+    },
+    {
+     "bracket": "84–85°",
+     "ticker": "KXHIGHMIA-26DEC07-B84.5",
+     "bid": 35,
+     "ask": 39,
+     "market": 37,
+     "fair": 29,
+     "edge": -8,
+     "volume": 367
+    },
+    {
+     "bracket": "86–87°",
+     "ticker": "KXHIGHMIA-26DEC07-B86.5",
+     "bid": 55,
+     "ask": 59,
+     "market": 57,
+     "fair": 42,
+     "edge": -15,
+     "volume": 51
+    },
+    {
+     "bracket": "88–89°",
+     "ticker": "KXHIGHMIA-26DEC07-B88.5",
+     "bid": 3,
+     "ask": 4,
+     "market": 4,
+     "fair": 20,
+     "edge": 16,
+     "volume": 50
+    },
+    {
+     "bracket": "≥90°",
+     "ticker": "KXHIGHMIA-26DEC07-T89",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 3,
+     "edge": 3,
+     "volume": 0
+    }
+   ]
+  },
+  {
+   "key": "NYC",
+   "station": "KNYC",
+   "city": "New York",
+   "name": "New York (Central Park)",
+   "series": "KXHIGHNY",
+   "lst": -5,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 67.7,
+   "sigma": 1.8,
+   "ourHigh": "68°",
+   "obsMaxSoFar": null,
+   "bestBracket": "68–69°",
+   "bestEdge": 30,
+   "brackets": [
+    {
+     "bracket": "≤65°",
+     "ticker": "KXHIGHNY-26DEC07-T66",
+     "bid": 36,
+     "ask": 37,
+     "market": 36,
+     "fair": 11,
+     "edge": -25,
+     "volume": 39
+    },
+    {
+     "bracket": "66–67°",
+     "ticker": "KXHIGHNY-26DEC07-B66.5",
+     "bid": 50,
+     "ask": 53,
+     "market": 52,
+     "fair": 35,
+     "edge": -17,
+     "volume": 167
+    },
+    {
+     "bracket": "68–69°",
+     "ticker": "KXHIGHNY-26DEC07-B68.5",
+     "bid": 8,
+     "ask": 9,
+     "market": 8,
+     "fair": 38,
+     "edge": 30,
+     "volume": 34
+    },
+    {
+     "bracket": "70–71°",
+     "ticker": "KXHIGHNY-26DEC07-B70.5",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 14,
+     "edge": 12,
+     "volume": 6
+    },
+    {
+     "bracket": "72–73°",
+     "ticker": "KXHIGHNY-26DEC07-B72.5",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 2,
+     "edge": 2,
+     "volume": 52
+    },
+    {
+     "bracket": "≥74°",
+     "ticker": "KXHIGHNY-26DEC07-T73",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 0,
+     "edge": 0,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "OKC",
+   "station": "KOKC",
+   "city": "Oklahoma City",
+   "name": "Oklahoma City (Will Rogers)",
+   "series": "KXHIGHTOKC",
+   "lst": -6,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 48.4,
+   "sigma": 2.1,
+   "ourHigh": "48°",
+   "obsMaxSoFar": null,
+   "bestBracket": "50–51°",
+   "bestEdge": -16,
+   "brackets": [
+    {
+     "bracket": "≤43°",
+     "ticker": "KXHIGHTOKC-26DEC07-T44",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 1,
+     "edge": -1,
+     "volume": 3
+    },
+    {
+     "bracket": "44–45°",
+     "ticker": "KXHIGHTOKC-26DEC07-B44.5",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 7,
+     "edge": 5,
+     "volume": 2
+    },
+    {
+     "bracket": "46–47°",
+     "ticker": "KXHIGHTOKC-26DEC07-B46.5",
+     "bid": 9,
+     "ask": 14,
+     "market": 12,
+     "fair": 26,
+     "edge": 14,
+     "volume": 45
+    },
+    {
+     "bracket": "48–49°",
+     "ticker": "KXHIGHTOKC-26DEC07-B48.5",
+     "bid": 44,
+     "ask": 48,
+     "market": 46,
+     "fair": 37,
+     "edge": -9,
+     "volume": 84
+    },
+    {
+     "bracket": "50–51°",
+     "ticker": "KXHIGHTOKC-26DEC07-B50.5",
+     "bid": 37,
+     "ask": 41,
+     "market": 39,
+     "fair": 23,
+     "edge": -16,
+     "volume": 125
+    },
+    {
+     "bracket": "≥52°",
+     "ticker": "KXHIGHTOKC-26DEC07-T51",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 6,
+     "edge": 6,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "PHL",
+   "station": "KPHL",
+   "city": "Philadelphia",
+   "name": "Philadelphia (PHL)",
+   "series": "KXHIGHPHIL",
+   "lst": -5,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 68.2,
+   "sigma": 2.1,
+   "ourHigh": "68°",
+   "obsMaxSoFar": null,
+   "bestBracket": "66–67°",
+   "bestEdge": -21,
+   "brackets": [
+    {
+     "bracket": "≤65°",
+     "ticker": "KXHIGHPHIL-26DEC07-T66",
+     "bid": 12,
+     "ask": 18,
+     "market": 15,
+     "fair": 10,
+     "edge": -5,
+     "volume": 39
+    },
+    {
+     "bracket": "66–67°",
+     "ticker": "KXHIGHPHIL-26DEC07-B66.5",
+     "bid": 46,
+     "ask": 50,
+     "market": 48,
+     "fair": 27,
+     "edge": -21,
+     "volume": 55
+    },
+    {
+     "bracket": "68–69°",
+     "ticker": "KXHIGHPHIL-26DEC07-B68.5",
+     "bid": 28,
+     "ask": 29,
+     "market": 28,
+     "fair": 37,
+     "edge": 9,
+     "volume": 51
+    },
+    {
+     "bracket": "70–71°",
+     "ticker": "KXHIGHPHIL-26DEC07-B70.5",
+     "bid": 4,
+     "ask": 9,
+     "market": 6,
+     "fair": 21,
+     "edge": 15,
+     "volume": 1
+    },
+    {
+     "bracket": "72–73°",
+     "ticker": "KXHIGHPHIL-26DEC07-B72.5",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 5,
+     "edge": 3,
+     "volume": 3
+    },
+    {
+     "bracket": "≥74°",
+     "ticker": "KXHIGHPHIL-26DEC07-T73",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 0,
+     "edge": 0,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "PHX",
+   "station": "KPHX",
+   "city": "Phoenix",
+   "name": "Phoenix (Sky Harbor)",
+   "series": "KXHIGHTPHX",
+   "lst": -7,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 69.4,
+   "sigma": 1.8,
+   "ourHigh": "69°",
+   "obsMaxSoFar": null,
+   "bestBracket": "67–68°",
+   "bestEdge": -20,
+   "brackets": [
+    {
+     "bracket": "≤64°",
+     "ticker": "KXHIGHTPHX-26DEC07-T65",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 0,
+     "edge": -2,
+     "volume": 51
+    },
+    {
+     "bracket": "65–66°",
+     "ticker": "KXHIGHTPHX-26DEC07-B65.5",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 5,
+     "edge": 3,
+     "volume": 64
+    },
+    {
+     "bracket": "67–68°",
+     "ticker": "KXHIGHTPHX-26DEC07-B67.5",
+     "bid": 42,
+     "ask": 50,
+     "market": 46,
+     "fair": 26,
+     "edge": -20,
+     "volume": 1
+    },
+    {
+     "bracket": "69–70°",
+     "ticker": "KXHIGHTPHX-26DEC07-B69.5",
+     "bid": 48,
+     "ask": 51,
+     "market": 50,
+     "fair": 42,
+     "edge": -8,
+     "volume": 34
+    },
+    {
+     "bracket": "71–72°",
+     "ticker": "KXHIGHTPHX-26DEC07-B71.5",
+     "bid": 3,
+     "ask": 7,
+     "market": 5,
+     "fair": 22,
+     "edge": 17,
+     "volume": 0
+    },
+    {
+     "bracket": "≥73°",
+     "ticker": "KXHIGHTPHX-26DEC07-T72",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 4,
+     "edge": 4,
+     "volume": 2
+    }
+   ]
+  },
+  {
+   "key": "SAT",
+   "station": "KSAT",
+   "city": "San Antonio",
+   "name": "San Antonio (SAT)",
+   "series": "KXHIGHTSATX",
+   "lst": -6,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 62.9,
+   "sigma": 1.8,
+   "ourHigh": "63°",
+   "obsMaxSoFar": null,
+   "bestBracket": "62–63°",
+   "bestEdge": -20,
+   "brackets": [
+    {
+     "bracket": "≤59°",
+     "ticker": "KXHIGHTSATX-26DEC07-T60",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 3,
+     "edge": 1,
+     "volume": 27
+    },
+    {
+     "bracket": "60–61°",
+     "ticker": "KXHIGHTSATX-26DEC07-B60.5",
+     "bid": 16,
+     "ask": 23,
+     "market": 20,
+     "fair": 18,
+     "edge": -2,
+     "volume": 0
+    },
+    {
+     "bracket": "62–63°",
+     "ticker": "KXHIGHTSATX-26DEC07-B62.5",
+     "bid": 59,
+     "ask": 63,
+     "market": 61,
+     "fair": 41,
+     "edge": -20,
+     "volume": 70
+    },
+    {
+     "bracket": "64–65°",
+     "ticker": "KXHIGHTSATX-26DEC07-B64.5",
+     "bid": 15,
+     "ask": 24,
+     "market": 20,
+     "fair": 30,
+     "edge": 10,
+     "volume": 50
+    },
+    {
+     "bracket": "66–67°",
+     "ticker": "KXHIGHTSATX-26DEC07-B66.5",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 7,
+     "edge": 5,
+     "volume": 50
+    },
+    {
+     "bracket": "≥68°",
+     "ticker": "KXHIGHTSATX-26DEC07-T67",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 1,
+     "edge": 1,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "SEA",
+   "station": "KSEA",
+   "city": "Seattle",
+   "name": "Seattle (Sea-Tac)",
+   "series": "KXHIGHTSEA",
+   "lst": -8,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 51.7,
+   "sigma": 1.8,
+   "ourHigh": "52°",
+   "obsMaxSoFar": null,
+   "bestBracket": "50–51°",
+   "bestEdge": -32,
+   "brackets": [
+    {
+     "bracket": "≤47°",
+     "ticker": "KXHIGHTSEA-26DEC07-T48",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 1,
+     "edge": -1,
+     "volume": 6
+    },
+    {
+     "bracket": "48–49°",
+     "ticker": "KXHIGHTSEA-26DEC07-B48.5",
+     "bid": 3,
+     "ask": 7,
+     "market": 5,
+     "fair": 10,
+     "edge": 5,
+     "volume": 7
+    },
+    {
+     "bracket": "50–51°",
+     "ticker": "KXHIGHTSEA-26DEC07-B50.5",
+     "bid": 62,
+     "ask": 71,
+     "market": 66,
+     "fair": 34,
+     "edge": -32,
+     "volume": 78
+    },
+    {
+     "bracket": "52–53°",
+     "ticker": "KXHIGHTSEA-26DEC07-B52.5",
+     "bid": 20,
+     "ask": 28,
+     "market": 24,
+     "fair": 39,
+     "edge": 15,
+     "volume": 7
+    },
+    {
+     "bracket": "54–55°",
+     "ticker": "KXHIGHTSEA-26DEC07-B54.5",
+     "bid": 2,
+     "ask": 3,
+     "market": 2,
+     "fair": 15,
+     "edge": 13,
+     "volume": 2
+    },
+    {
+     "bracket": "≥56°",
+     "ticker": "KXHIGHTSEA-26DEC07-T55",
+     "bid": 0,
+     "ask": 1,
+     "market": 0,
+     "fair": 2,
+     "edge": 2,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "key": "SFO",
+   "station": "KSFO",
+   "city": "San Francisco",
+   "name": "San Francisco (SFO)",
+   "series": "KXHIGHTSFO",
+   "lst": -8,
+   "targetDate": "2026-12-07",
+   "nModels": 8,
+   "mu": 59.7,
+   "sigma": 1.8,
+   "ourHigh": "60°",
+   "obsMaxSoFar": null,
+   "bestBracket": "60–61°",
+   "bestEdge": -9,
+   "brackets": [
+    {
+     "bracket": "≤55°",
+     "ticker": "KXHIGHTSFO-26DEC07-T56",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 1,
+     "edge": -1,
+     "volume": 2
+    },
+    {
+     "bracket": "56–57°",
+     "ticker": "KXHIGHTSFO-26DEC07-B56.5",
+     "bid": 3,
+     "ask": 5,
+     "market": 4,
+     "fair": 10,
+     "edge": 6,
+     "volume": 0
+    },
+    {
+     "bracket": "58–59°",
+     "ticker": "KXHIGHTSFO-26DEC07-B58.5",
+     "bid": 32,
+     "ask": 40,
+     "market": 36,
+     "fair": 34,
+     "edge": -2,
+     "volume": 33
+    },
+    {
+     "bracket": "60–61°",
+     "ticker": "KXHIGHTSFO-26DEC07-B60.5",
+     "bid": 45,
+     "ask": 51,
+     "market": 48,
+     "fair": 39,
+     "edge": -9,
+     "volume": 8
+    },
+    {
+     "bracket": "62–63°",
+     "ticker": "KXHIGHTSFO-26DEC07-B62.5",
+     "bid": 7,
+     "ask": 13,
+     "market": 10,
+     "fair": 14,
+     "edge": 4,
+     "volume": 0
+    },
+    {
+     "bracket": "≥64°",
+     "ticker": "KXHIGHTSFO-26DEC07-T63",
+     "bid": 1,
+     "ask": 2,
+     "market": 2,
+     "fair": 2,
+     "edge": 0,
+     "volume": 3
+    }
+   ]
+  }
+ ]
+}

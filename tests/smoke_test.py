@@ -7,7 +7,7 @@ os.environ["DEWPOINT_SITE"] = os.path.join(_tmp, "site")
 os.environ["DEWPOINT_REPORTS"] = os.path.join(_tmp, "reports")
 from dewpoint import engine, sources as src
 
-def det(c, dates):
+def det(c, dates, rest_from=None, rest_day=None):
     return {"high": {"gfs_seamless": {d: 58.0 for d in dates}, "ncep_nbm_conus": {d: 59.0 for d in dates}},
             "low": {"gfs_seamless": {d: 41.0 for d in dates}, "ncep_nbm_conus": {d: 42.0 for d in dates}}}
 def ens(c, dates):
@@ -98,4 +98,13 @@ day = next(iter(fan["cities"]["NYC"].values()))
 assert len(day["paths"][0]) == 24 and set(day["shift"]) == {"high", "low"}, day.keys()
 assert all("sources" in c and "kind" in c for b in desk["boards"] for c in b["cities"])
 print("members feed ok:", len(desk["boards"]), "boards,", len(index["days"]), "archived days")
+# Same-day low: morning low already in -> mass sits at or just under the observed ceiling
+from dewpoint.model import sameday_low_pmf
+pm = sameday_low_pmf(50.0, 2.0, 45, {0: 0.25, 1: 0.6, 2: 0.15}, 1.5)
+assert abs(sum(pm.values()) - 1) < 1e-9 and max(pm) == 45, pm
+assert pm[44] > 0.5 and sum(p for k, p in pm.items() if k < 43) < 0.02, pm
+pm = sameday_low_pmf(36.0, 2.0, 45, {0: 0.25, 1: 0.6, 2: 0.15}, 1.5)  # front coming: R governs
+assert sum(p for k, p in pm.items() if k <= 42) > 0.95, pm
+assert engine._rest_extreme({"a": (60, 40), "b": (62, 42), "c": (61, 44)}, "low") == 42 - 0.6
+print("same-day low ok")
 print("smoke test passed")

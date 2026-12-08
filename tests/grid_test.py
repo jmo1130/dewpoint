@@ -35,3 +35,17 @@ con.commit()
 txt = grid.score()
 assert "strikes: 7" in txt, txt
 print("grid test OK")
+
+# Forecast logged before Kalshi listed the event: strikes are attached later, priced from the logged mu/sigma.
+past = (today - dt.timedelta(days=1)).isoformat()
+cur = con.execute("INSERT INTO grid_forecasts (run_ts, op_day, lead, event_ticker, fc_peak, fc_peak_he, mu, sigma, source)"
+                  " VALUES ('x', ?, 1, 'E', 56000, 17, 56000, 1300, 'test')", (past,))
+fid = cur.lastrowid
+con.execute("INSERT OR REPLACE INTO grid_settlements (op_day, peak) VALUES (?, 56500)", (past,))
+con.commit()
+grid.score()
+got = con.execute("SELECT strike, model_p, bench_bid FROM grid_strikes WHERE forecast_id=? ORDER BY strike", (fid,)).fetchall()
+assert len(got) == 7 and abs(got[3][1] - grid.p_above(56000, 1300, 56000)) < 1e-9 and got[0][2] == 30.0, got
+grid.score()  # idempotent
+assert con.execute("SELECT COUNT(*) FROM grid_strikes WHERE forecast_id=?", (fid,)).fetchone()[0] == 7
+print("backfill ok")

@@ -18,7 +18,9 @@ CREATE TABLE IF NOT EXISTS forecasts (
   n_obs INTEGER,
   n_models INTEGER, n_ens INTEGER,
   components TEXT,                -- JSON {source: forecast value F}
-  kind TEXT NOT NULL DEFAULT 'high'   -- 'high' or 'low'
+  kind TEXT NOT NULL DEFAULT 'high',  -- 'high' or 'low'
+  rest_extreme REAL               -- same-day only: median model max (high) / min (low) over the
+                                  -- rest of the day from run time, hourly-adjusted
 );
 CREATE TABLE IF NOT EXISTS brackets (
   forecast_id INTEGER NOT NULL REFERENCES forecasts(id),
@@ -49,6 +51,8 @@ def _migrate(con):
     cols = {r[1] for r in con.execute("PRAGMA table_info(forecasts)")}
     if "kind" not in cols:
         con.execute("ALTER TABLE forecasts ADD COLUMN kind TEXT NOT NULL DEFAULT 'high'")
+    if "rest_extreme" not in cols:
+        con.execute("ALTER TABLE forecasts ADD COLUMN rest_extreme REAL")
     cols = {r[1] for r in con.execute("PRAGMA table_info(settlements)")}
     if "kind" not in cols:
         con.executescript("""
@@ -77,12 +81,12 @@ def connect():
 def insert_forecast(con, row, brackets):
     cur = con.execute(
         """INSERT INTO forecasts (run_ts, city, kind, target_date, lead, event_ticker, mu_raw, bias,
-           mu, sigma, obs_max_so_far, n_obs, n_models, n_ens, components)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+           mu, sigma, obs_max_so_far, n_obs, n_models, n_ens, components, rest_extreme)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
         (row["run_ts"], row["city"], row.get("kind", "high"), row["target_date"], row["lead"],
          row.get("event_ticker"), row["mu_raw"], row["bias"], row["mu"], row["sigma"],
          row.get("obs_bound"), row.get("n_obs"), row["n_models"], row["n_ens"],
-         json.dumps(row["components"])))
+         json.dumps(row["components"]), row.get("rest_extreme")))
     fid = cur.lastrowid
     for b in brackets:
         con.execute(

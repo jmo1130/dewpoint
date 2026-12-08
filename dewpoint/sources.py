@@ -50,10 +50,12 @@ def _extremes_in_window(times, values, start, end):
 
 # ---------- Open-Meteo ----------
 
-def openmeteo_deterministic(city, dates):
+def openmeteo_deterministic(city, dates, rest_from=None, rest_day=None):
     """Returns {"high": {model: {date: max_F}}, "low": {model: {date: min_F}}} from hourly
     2 m temperature. One request for all
-    models; if that fails, falls back to one request per model and skips failures."""
+    models; if that fails, falls back to one request per model and skips failures.
+    With rest_from (UTC datetime) and rest_day, also "rest": {model: (max_F, min_F)} over the
+    rest of rest_day's climate day from that time (logged for same-day research)."""
     base = dict(latitude=city["lat"], longitude=city["lon"], hourly="temperature_2m",
                 temperature_unit="fahrenheit", timezone="GMT", past_days=1, forecast_days=4)
     hourly = {}
@@ -76,7 +78,14 @@ def openmeteo_deterministic(city, dates):
             key = next((k for k in h if k.startswith("temperature_2m")), None)
             if key:
                 hourly[m] = (h["time"], h[key])
-    out = {"high": {}, "low": {}}
+    out = {"high": {}, "low": {}, "rest": {}}
+    if rest_from is not None and rest_day is not None:
+        s0, e0 = day_window_utc(rest_day, city["lst"])
+        for m, (times, vals) in hourly.items():
+            v = [x for t, x in zip(times, vals) if x is not None
+                 and max(s0, rest_from) <= dt.datetime.fromisoformat(t) < e0]
+            if v:
+                out["rest"][m] = (max(v), min(v))
     for m, (times, vals) in hourly.items():
         out["high"][m], out["low"][m] = {}, {}
         for d in dates:

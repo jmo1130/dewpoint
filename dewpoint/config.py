@@ -74,4 +74,13 @@ BIAS_POOL_PRIOR_N = 4    # shared lean across all cities (same market kind and l
 BIAS_PRIOR_N = 10        # each city's own deviation from that shared lean: learns slowly
 BIAS_CAP_F = 4.0
 
+# Same-day lows: by the 11 AM ET run the morning low has usually already happened. The day's
+# low is then the lower of (a) the morning low already observed and (b) the rest of the day's
+# minimum. (a): offset of the settled low below the logged ceiling (min of the station's
+# hourly obs, rounded up), from settled same-day lows Dec 2-6: 0F 25%, 1F 60%, 2F 15%.
+# (b): the whole-day forecast min shifted warmer, since the coldest hours may be behind us.
+# Backtest (tools/calib_backtest.py): same-day lows Brier 0.57 -> 0.47.
+SAMEDAY_LOW_OFFSET_PMF = {0: 0.25, 1: 0.60, 2: 0.15}
+SAMEDAY_LOW_REST_SHIFT_F = 1.5
+
 KALSHI_BASE = "https://api.elections.kalshi.com/trade-api/v2"
