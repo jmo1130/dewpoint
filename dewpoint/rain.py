@@ -214,7 +214,7 @@ def fee(p):
 
 def _status(bt, lv):
     """Edge call for one city: backtest lead first, then live evidence once there is enough of it."""
-    bt_lead = bool(bt and bt["n"] >= 50 and min(bt["model"], bt["blend"]) <= bt["market"] - 0.005)
+    bt_lead = bool(bt and bt["n"] >= 50 and min(bt["model"], bt["blend"]) <= 0.93 * bt["market"])  # 7%+ better
     if lv["nk"] >= LIVE_MIN_N:
         beat = min(lv["bm"], lv["bb"]) / lv["nk"] < lv["bk"] / lv["nk"]
         pnl = sum(lv["trades"])
