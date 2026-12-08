@@ -6,6 +6,7 @@
   python -m dewpoint score      rebuild reports/scorecard.md
   python -m dewpoint discover   list Kalshi daily-high series and their settlement sources
   python -m dewpoint grid       grid desk (ERCOT daily peak, research): settle, log tomorrow, score
+  python -m dewpoint rain       rain desk (Kalshi daily rain, research): settle, log tomorrow, score
   Options: --cities NYC,CHI   --dry (don't write to the database)
            --force (daily: run even if today's snapshot was already taken)
 """
@@ -33,6 +34,9 @@ def main(argv):
     elif cmd == "grid":
         from . import grid
         grid.daily(dry=dry, force="--force" in argv)
+    elif cmd == "rain":
+        from . import rain
+        rain.daily(dry=dry, force="--force" in argv)
     elif cmd == "daily":
         # The workflow fires several times around 11 AM ET because GitHub's scheduler can skip
         # or delay a run. Only the first one takes the day's snapshot; later ones just re-settle
