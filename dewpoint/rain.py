@@ -31,8 +31,12 @@ WET_IN = 0.01
 EDGE_MIN = 0.06
 
 # P(rain) = logistic(W . [1, frac of models wet, log1p(20*median QPF in), log1p(20*max QPF in)])
-# Fit by tools/rain_backtest.py on the 06Z D-1 runs, Jul 15 - Dec 6 2026 (see reports/rain_backtest.md).
-W = [-3.2, 2.6, 1.6, 0.6]
+# Fit by tools/rain_backtest.py on archived runs started by ~10Z D-1 (no look-ahead), 3,667 city-days,
+# Jul 15 - Dec 6 2026 (see reports/rain_backtest.md). On its own this LOSES to the 11 AM market
+# (Brier 0.078 vs 0.073); the blend with the market price edges it (0.0715) but trades about breakeven.
+W = [-3.53, 2.47, 0.80, 0.64]
+# Blend: same features plus logit(market mid) as the last term.
+WB = [-1.10, 0.74, 0.10, 0.29, 0.93]
 
 # Kalshi city code -> (CLI station, lat, lon, LST offset hours west of UTC, name)
 CITIES = {
@@ -61,7 +65,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS rain_forecasts (
   id INTEGER PRIMARY KEY, run_ts TEXT NOT NULL, city TEXT NOT NULL, target_date TEXT NOT NULL,
   lead INTEGER NOT NULL, ticker TEXT, model_p REAL, frac_wet REAL, qpf_med REAL, qpf_max REAL,
-  n_models INTEGER, components TEXT, yes_bid REAL, yes_ask REAL, status TEXT);
+  n_models INTEGER, components TEXT, yes_bid REAL, yes_ask REAL, status TEXT, blend_p REAL);
 CREATE TABLE IF NOT EXISTS rain_settlements (
   city TEXT NOT NULL, date TEXT NOT NULL, rained INTEGER NOT NULL, precip_in REAL, source TEXT,
   fetched_ts TEXT, PRIMARY KEY (city, date));
@@ -84,8 +88,11 @@ def local_date(code, now=None):
     return (now - dt.timedelta(hours=CITIES[code][3])).date()
 
 
-def prob(frac, med, mx, w=W):
+def prob(frac, med, mx, w=W, mid=None):
     z = w[0] + w[1] * frac + w[2] * math.log1p(20 * med) + w[3] * math.log1p(20 * mx)
+    if mid is not None:
+        m = min(max(mid, 0.01), 0.99)
+        z += w[4] * math.log(m / (1 - m))
     return 1 / (1 + math.exp(-z))
 
 
@@ -186,13 +193,15 @@ def run(dry=False, force=False, cities=None):
         p = prob(frac, med, vals[-1])
         m = kalshi_market(code, d) or {}
         b, a = src._cents(m, "yes_bid"), src._cents(m, "yes_ask")
+        pb = prob(frac, med, vals[-1], WB, (b + a) / 200) if b is not None and a is not None and a > 0 else None
         rows.append((run_ts, code, d.isoformat(), 1, ticker(code, d), p, frac, med, vals[-1], len(vals),
-                     json.dumps({k: round(v, 3) for k, v in q.items()}), b, a, m.get("status")))
-        print(f"  rain {code:5s} {d}  model {p * 100:5.1f}%  market {b}/{a}  wet {frac:.2f}  med {med:.2f} in  max {vals[-1]:.2f} in")
+                     json.dumps({k: round(v, 3) for k, v in q.items()}), b, a, m.get("status"), pb))
+        print(f"  rain {code:5s} {d}  model {p * 100:5.1f}%  blend {pb * 100 if pb is not None else float('nan'):5.1f}%  "
+              f"market {b}/{a}  wet {frac:.2f}  med {med:.2f} in  max {vals[-1]:.2f} in")
     if dry or not rows:
         return rows
     con.executemany("""INSERT INTO rain_forecasts (run_ts, city, target_date, lead, ticker, model_p, frac_wet, qpf_med,
-                       qpf_max, n_models, components, yes_bid, yes_ask, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", rows)
+                       qpf_max, n_models, components, yes_bid, yes_ask, status, blend_p) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", rows)
     con.commit()
     return rows
 
@@ -203,19 +212,19 @@ def fee(p):
 
 def score(write=True):
     con = _con()
-    q = con.execute("""SELECT f.city, f.target_date, f.model_p, f.yes_bid, f.yes_ask, s.rained
+    q = con.execute("""SELECT f.city, f.target_date, f.model_p, f.yes_bid, f.yes_ask, s.rained, f.blend_p
                        FROM rain_forecasts f JOIN rain_settlements s ON s.city=f.city AND s.date=f.target_date
                        WHERE f.lead=1 AND f.id IN (SELECT MIN(id) FROM rain_forecasts WHERE lead=1 GROUP BY city, target_date)
                        ORDER BY f.target_date""").fetchall()
-    n, bm, bk, nk, trades, days = 0, 0.0, 0.0, 0, [], set()
-    for city, d, p, b, a, y in q:
+    n, bm, bk, bb, nk, trades, days = 0, 0.0, 0.0, 0.0, 0, [], set()
+    for city, d, p, b, a, y, pb in q:
         n += 1; days.add(d); bm += (p - y) ** 2
-        if b is not None and a is not None and 0 <= b <= a <= 100 and a > 0:
-            nk += 1; bk += ((b + a) / 200 - y) ** 2
+        if b is not None and a is not None and 0 <= b <= a <= 100 and a > 0 and pb is not None:
+            nk += 1; bk += ((b + a) / 200 - y) ** 2; bb += (pb - y) ** 2
             ask, bid = a / 100, b / 100
-            if ask < 1 and p - ask - fee(ask) > EDGE_MIN:
+            if ask < 1 and pb - ask - fee(ask) > EDGE_MIN:
                 trades.append(y - ask - fee(ask))
-            elif bid > 0 and bid - p - fee(bid) > EDGE_MIN:
+            elif bid > 0 and bid - pb - fee(bid) > EDGE_MIN:
                 trades.append(bid - y - fee(bid))
     lines = ["# Rain desk scorecard: Kalshi daily rain (research, not public)", "",
              f"City-days scored: {n} over {len(days)} days.", ""]
@@ -223,8 +232,9 @@ def score(write=True):
         lines.append(f"- Model Brier (logged 11 AM ET the day before): {bm / n:.4f}")
     if nk:
         lines.append(f"- Market Brier at the same moment (mid): {bk / nk:.4f} on {nk} city-days")
+        lines.append(f"- Blend (model + market price) Brier: {bb / nk:.4f}")
     if trades:
-        lines.append(f"- Paper trades with edge > {EDGE_MIN:.2f} after the taker fee: {len(trades)}, "
+        lines.append(f"- Blend paper trades with edge > {EDGE_MIN:.2f} after the taker fee: {len(trades)}, "
                      f"average {sum(trades) / len(trades) * 100:+.1f} cents per contract, total {sum(trades):+.2f} dollars per 1-lot")
     text = "\n".join(lines) + "\n"
     print(text)

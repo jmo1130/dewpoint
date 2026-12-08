@@ -17,7 +17,7 @@ assert rain.prob(0, 0, 0) < 0.1 and rain.prob(1, 0.5, 1.0) > 0.9
 rain.model_qpf = lambda code, d: {m: (0.2 if code == "SEA" else 0.0) for m in rain.MODELS}
 rain.kalshi_market = lambda code, d: dict(yes_bid_dollars="0.40", yes_ask_dollars="0.42", status="active")
 rows = rain.run(cities=["SEA", "LAX"])
-assert len(rows) == 2 and rows[0][5] > 0.8 and rows[1][5] < 0.1, rows
+assert len(rows) == 2 and rows[0][5] > 0.7 and rows[0][14] is not None and rows[1][5] < 0.1, rows
 assert rain.run(cities=["SEA", "LAX"]) == []  # no double logging
 con = rain._con()
 for code, y in (("SEA", 1), ("LAX", 0)):
@@ -25,5 +25,5 @@ for code, y in (("SEA", 1), ("LAX", 0)):
     con.execute("INSERT INTO rain_settlements VALUES (?,?,?,?,?,?)", (code, d, y, None, "kalshi", ""))
 con.commit()
 txt = rain.score()
-assert "City-days scored: 2" in txt and "Paper trades" in txt, txt
+assert "City-days scored: 2" in txt and "paper trades" in txt, txt
 print("rain test OK")

@@ -1,22 +1,19 @@
 name: Rain desk history pull
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**"]
-    paths: ["tools/rain_runs_pull.py", ".github/workflows/rain-pull.yml"]
 permissions:
   contents: write
 concurrency: rain-pull
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - run: python tools/rain_runs_pull.py
+      - run: python tools/rain_pull.py forecasts kalshi
       - name: Commit the pulled history
         run: |
           git config user.name "dewpoint-bot"
