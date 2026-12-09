@@ -224,8 +224,19 @@ def _status(bt, lv):
     return "watch: backtest lead" if bt_lead else "no edge in backtest"
 
 
-def score(write=True):
-    con = _con()
+def _signal(pb, b, a):
+    """'yes' / 'no' when the blend beats the price by EDGE_MIN after the taker fee, else None."""
+    if pb is None or b is None or a is None or a <= 0:
+        return None
+    ask, bid = a / 100, b / 100
+    if ask < 1 and pb - ask - fee(ask) > EDGE_MIN:
+        return "yes"
+    if bid > 0 and bid - pb - fee(bid) > EDGE_MIN:
+        return "no"
+    return None
+
+
+def _live(con):
     q = con.execute("""SELECT f.city, f.target_date, f.model_p, f.yes_bid, f.yes_ask, s.rained, f.blend_p
                        FROM rain_forecasts f JOIN rain_settlements s ON s.city=f.city AND s.date=f.target_date
                        WHERE f.lead=1 AND f.id IN (SELECT MIN(id) FROM rain_forecasts WHERE lead=1 GROUP BY city, target_date)
@@ -239,15 +250,25 @@ def score(write=True):
             acc["n"] += 1; acc["bm"] += (p - y) ** 2
             if b is not None and a is not None and 0 <= b <= a <= 100 and a > 0 and pb is not None:
                 acc["nk"] += 1; acc["bk"] += ((b + a) / 200 - y) ** 2; acc["bb"] += (pb - y) ** 2
-                ask, bid = a / 100, b / 100
-                if ask < 1 and pb - ask - fee(ask) > EDGE_MIN:
-                    acc["trades"].append(y - ask - fee(ask))
-                elif bid > 0 and bid - pb - fee(bid) > EDGE_MIN:
-                    acc["trades"].append(bid - y - fee(bid))
+                sig = _signal(pb, b, a)
+                if sig == "yes":
+                    acc["trades"].append(y - a / 100 - fee(a / 100))
+                elif sig == "no":
+                    acc["trades"].append(b / 100 - y - fee(b / 100))
+    return tot, per, days
+
+
+def _backtest():
     try:
-        bt = json.load(open(BACKTEST_BY_CITY))
+        return json.load(open(BACKTEST_BY_CITY))
     except Exception:
-        bt = {"cities": {}}
+        return {"cities": {}}
+
+
+def score(write=True):
+    con = _con()
+    tot, per, days = _live(con)
+    bt = _backtest()
     btc = bt.get("cities", {})
     lines = ["# Rain desk scorecard: Kalshi daily rain (research, not public)", "",
              f"City-days scored live: {tot['n']} over {len(days)} days.", ""]
@@ -291,8 +312,68 @@ def score(write=True):
     return text
 
 
+def export_members(outdir=None):
+    """site/_members/rain.json for the members-area rain page (served only through /api/members?f=rain)."""
+    outdir = outdir or os.path.join(os.environ.get("DEWPOINT_SITE") or os.path.join(ROOT, "site"), "_members")
+    con = _con()
+    first = """SELECT f.city, f.target_date, f.run_ts, f.model_p, f.blend_p, f.yes_bid, f.yes_ask, f.frac_wet, s.rained
+               FROM rain_forecasts f LEFT JOIN rain_settlements s ON s.city=f.city AND s.date=f.target_date
+               WHERE f.lead=1 AND f.target_date=? AND f.id IN
+                 (SELECT MIN(id) FROM rain_forecasts WHERE lead=1 GROUP BY city, target_date)"""
+
+    def board(d):
+        rows = []
+        for city, td, run_ts, p, pb, b, a, wet, y in con.execute(first, (d,)).fetchall():
+            if city not in CITIES:
+                continue
+            mid = (b + a) / 200 if b is not None and a is not None and a > 0 else None
+            rows.append(dict(key=city, name=CITIES[city][4], station=CITIES[city][0],
+                             bid=b, ask=a, market=mid, dewpoint=pb if pb is not None else p, model=p,
+                             agree=wet, signal=_signal(pb, b, a), rained=y, publishedAt=run_ts))
+        return rows
+
+    dates = [r[0] for r in con.execute("SELECT DISTINCT target_date FROM rain_forecasts WHERE lead=1 ORDER BY target_date DESC")]
+    latest = dates[0] if dates else None
+    settled = next((d for d in dates if con.execute(
+        "SELECT 1 FROM rain_settlements WHERE date=?", (d,)).fetchone()), None)
+    tot, per, days = _live(con)
+    bt = _backtest()
+    cities = []
+    for c in CITIES:
+        b, lv = bt.get("cities", {}).get(c), per[c]
+        cities.append(dict(
+            key=c, name=CITIES[c][4], status=_status(b, lv),
+            backtest=dict(days=b["n"], market=b["market"], model=b["model"], blend=b["blend"],
+                          skill=round(1 - min(b["model"], b["blend"]) / b["market"], 4) if b["market"] else None,
+                          trades=b["trades"], pnlCents=b.get("pnl_c")) if b else None,
+            live=dict(days=lv["nk"], market=round(lv["bk"] / lv["nk"], 4) if lv["nk"] else None,
+                      dewpoint=round(lv["bb"] / lv["nk"], 4) if lv["nk"] else None,
+                      trades=len(lv["trades"]),
+                      pnlCents=round(sum(lv["trades"]) / len(lv["trades"]) * 100, 2) if lv["trades"] else None)))
+    out = dict(
+        generated=dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        edgeMin=EDGE_MIN, liveMinDays=LIVE_MIN_N,
+        board=dict(targetDate=latest, cities=board(latest)) if latest else None,
+        results=dict(targetDate=settled, cities=board(settled)) if settled and settled != latest else None,
+        summary=dict(liveDays=len(days), liveCityDays=tot["nk"],
+                     market=round(tot["bk"] / tot["nk"], 4) if tot["nk"] else None,
+                     dewpoint=round(tot["bb"] / tot["nk"], 4) if tot["nk"] else None,
+                     trades=len(tot["trades"]),
+                     pnlCents=round(sum(tot["trades"]) / len(tot["trades"]) * 100, 2) if tot["trades"] else None,
+                     backtestDays=bt.get("days")),
+        cities=cities)
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "rain.json"), "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+    print(f"rain: members feed written ({len(out['board']['cities']) if out['board'] else 0} cities on the board)")
+    return out
+
+
 def daily(dry=False, force=False):
-    for step, fn in (("rain settle", settle), ("rain run", lambda: run(dry=dry, force=force)), ("rain score", score)):
+    steps = (("rain settle", settle), ("rain run", lambda: run(dry=dry, force=force)), ("rain score", score))
+    if not dry:
+        steps += (("rain members feed", export_members),)
+    for step, fn in steps:
         print(f"\n######## {step}")
         try:
             fn()
