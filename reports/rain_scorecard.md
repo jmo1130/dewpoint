@@ -16,12 +16,12 @@ Backtest = tools/rain_backtest.py clean hybrid, 11 AM ET D-1, 2026-07-15 to 2026
 | EWR (Newark) | watch: backtest lead | 99 | 0.053 | 0.044 | 0.045 | 5 | +39.0 | 0 |  |  |  | 0 |  |
 | DEN (Denver) | watch: backtest lead | 133 | 0.107 | 0.099 | 0.102 | 9 | -2.8 | 0 |  |  |  | 0 |  |
 | NYC (New York (Central Park)) | watch: backtest lead | 133 | 0.081 | 0.080 | 0.075 | 8 | +4.0 | 0 |  |  |  | 0 |  |
-| NOLA (New Orleans) | watch: backtest lead | 134 | 0.113 | 0.113 | 0.107 | 21 | +4.8 | 0 |  |  |  | 0 |  |
 | SEA (Seattle) | watch: backtest lead | 136 | 0.067 | 0.062 | 0.062 | 10 | +18.6 | 0 |  |  |  | 0 |  |
+| BOS (Boston) | watch: backtest lead | 130 | 0.064 | 0.071 | 0.060 | 11 | -1.8 | 0 |  |  |  | 0 |  |
+| DAL (Dallas (DFW)) | watch: backtest lead | 136 | 0.049 | 0.047 | 0.044 | 4 | +34.5 | 0 |  |  |  | 0 |  |
+| SATX (San Antonio) | watch: backtest lead | 135 | 0.060 | 0.057 | 0.056 | 6 | +15.7 | 0 |  |  |  | 0 |  |
 | SDF (Louisville) | no edge in backtest | 22 | 0.025 | 0.021 | 0.016 | 3 | +35.2 | 0 |  |  |  | 0 |  |
-| BOS (Boston) | no edge in backtest | 130 | 0.064 | 0.071 | 0.060 | 11 | -1.8 | 0 |  |  |  | 0 |  |
-| DAL (Dallas (DFW)) | no edge in backtest | 136 | 0.049 | 0.047 | 0.044 | 4 | +34.5 | 0 |  |  |  | 0 |  |
-| SATX (San Antonio) | no edge in backtest | 135 | 0.060 | 0.057 | 0.056 | 6 | +15.7 | 0 |  |  |  | 0 |  |
+| NOLA (New Orleans) | no edge in backtest | 134 | 0.113 | 0.113 | 0.107 | 21 | +4.8 | 0 |  |  |  | 0 |  |
 | PHIL (Philadelphia) | no edge in backtest | 134 | 0.084 | 0.088 | 0.081 | 11 | +9.0 | 0 |  |  |  | 0 |  |
 | AUS (Austin) | no edge in backtest | 134 | 0.067 | 0.068 | 0.064 | 5 | +20.2 | 0 |  |  |  | 0 |  |
 | IND (Indianapolis) | no edge in backtest | 60 | 0.064 | 0.061 | 0.061 | 4 | +3.1 | 0 |  |  |  | 0 |  |
