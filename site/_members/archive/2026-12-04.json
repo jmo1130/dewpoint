@@ -849,7 +849,7 @@
      "fair": 18,
      "edge": -3,
      "volume": 16,
-     "won": false
+     "won": true
     },
     {
      "bracket": "≥87°",
@@ -862,10 +862,10 @@
      "fair": 14,
      "edge": 14,
      "volume": 566,
-     "won": true
+     "won": false
     }
    ],
-   "settled": 88
+   "settled": 86
   },
   {
    "key": "LAS",
