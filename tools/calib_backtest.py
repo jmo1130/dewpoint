@@ -18,7 +18,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dewpoint.model import integer_pmf, sameday_low_pmf, bracket_prob, in_bracket  # noqa: E402
-from dewpoint.config import SAMEDAY_LOW_OFFSET_PMF, SAMEDAY_LOW_REST_SHIFT_F  # noqa: E402
+from dewpoint.config import SAMEDAY_LOW_OFFSET_PMF, SAMEDAY_LOW_REST_SHIFT_F, BIAS_WINDOW_DAYS  # noqa: E402
 
 DB = os.environ.get("DEWPOINT_DB") or os.path.join(os.path.dirname(__file__), "..", "data", "dewpoint.db")
 
@@ -57,9 +57,9 @@ def run_date(f):
 
 # ---------- bias schemes ----------
 
-def bias_ew(train, f, half_life=None, window=30, pool_n=4.0, city_n=10.0, cap=4.0, pool_leads=False):
+def bias_ew(train, f, half_life=None, window=BIAS_WINDOW_DAYS, pool_n=4.0, city_n=10.0, cap=4.0, pool_leads=False):
     """Pooled lean + shrunk per-city part, with optional exponential recency weights.
-    half_life=None reproduces the current flat 30-day window. Only uses days settled before
+    half_life=None reproduces the engine's current flat window. Only uses days settled before
     the run (target_date < run date)."""
     rd = run_date(f)
     rows = [t for t in train if t["kind"] == f["kind"]
@@ -172,7 +172,8 @@ def main():
 
     row("as logged (live bias)", lambda f: f["bias"] or 0.0)
     row("no bias", lambda f: 0.0)
-    row("current: flat 30d, n0 4/10", lambda f: bias_ew(train, f))
+    row(f"current: flat {BIAS_WINDOW_DAYS}d, n0 4/10", lambda f: bias_ew(train, f))
+    row("previous: flat 30d", lambda f: bias_ew(train, f, window=30))
     for hl in (1, 2, 3, 5):
         for pn in (2, 4, 8):
             row(f"half-life {hl}d, pool n0 {pn}", lambda f, hl=hl, pn=pn: bias_ew(train, f, half_life=hl, pool_n=pn))

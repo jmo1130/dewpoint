@@ -20,7 +20,7 @@ track record that runs for 4 to 6 weeks before launch.
 
    Each model's max is taken over the climate day, which is midnight to midnight
    **local standard time** (as the CLI uses), not the clock day. The models are blended
-   with fixed starting weights, a rolling 30-day bias per city and lead is learned
+   with fixed starting weights, a rolling 7-day bias per city and lead is learned
    once settlements exist, and the spread comes from ensemble spread plus model
    disagreement with a floor. That gives a probability for every integer high (or low), which
    is summed into Kalshi's brackets.

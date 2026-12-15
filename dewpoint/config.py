@@ -69,7 +69,7 @@ SIGMA_FLOOR = {0: 1.3, 1: 1.8, 2: 2.3}
 SIGMA_INFLATE = 1.15
 
 # Bias learning: shrink rolling mean error toward 0 with this pseudo-count.
-BIAS_WINDOW_DAYS = 30
+BIAS_WINDOW_DAYS = 7     # was 30; shortened 2026-12-15 (tools/calib_backtest.py: day-ahead highs Dec 8-14 Brier 0.727 -> 0.722)
 BIAS_POOL_PRIOR_N = 4    # shared lean across all cities (same market kind and lead): learns fast
 BIAS_PRIOR_N = 10        # each city's own deviation from that shared lean: learns slowly
 BIAS_CAP_F = 4.0
