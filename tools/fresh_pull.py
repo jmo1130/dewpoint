@@ -30,7 +30,10 @@ MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NO
 
 
 def event_date(ticker):
+    """Climate day of a daily event; date.min for tickers that aren't in the daily format."""
     s = ticker.split("-")[1]
+    if len(s) != 7 or s[2:5] not in MON:
+        return dt.date.min
     return dt.date(2000 + int(s[:2]), MON.index(s[2:5]) + 1, int(s[5:7]))
 
 
@@ -61,9 +64,9 @@ def candles(m):
     return []
 
 
-def kalshi():
+def kalshi(shard=0, shards=1):
     todo = []
-    for key, c in CITIES.items():
+    for key, c in list(CITIES.items())[shard::shards]:
         for kind, series in (("high", c["series"]), ("low", c["low_series"])):
             seen = {}
             for src, url in (("live", "markets"), ("historical", "historical/markets")):
@@ -77,7 +80,7 @@ def kalshi():
             todo += keep
     ok = 0
     t0 = time.time()
-    with gzip.open(os.path.join(OUT, "kalshi.jsonl.gz"), "wt") as f, ThreadPoolExecutor(4) as ex:
+    with gzip.open(os.path.join(OUT, f"kalshi_{shard}.jsonl.gz"), "wt") as f, ThreadPoolExecutor(4) as ex:
         for i, (m, cs) in enumerate(zip(todo, ex.map(candles, todo))):
             ok += bool(cs)
             if i == 0:
@@ -118,5 +121,7 @@ def obs():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for what in sys.argv[1:] or ["obs", "kalshi"]:
-        {"obs": obs, "kalshi": kalshi}[what]()
+    if sys.argv[1] == "obs":
+        obs()
+    else:  # kalshi SHARD SHARDS
+        kalshi(int(sys.argv[2]), int(sys.argv[3]))
