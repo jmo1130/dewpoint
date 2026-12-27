@@ -46,7 +46,16 @@ def cents(d, *keys):
     return None
 
 
+def slim(cs):
+    return [[c["end_period_ts"],
+             cents(c.get("yes_bid"), "close_dollars", "close"),
+             cents(c.get("yes_ask"), "close_dollars", "close"),
+             cents(c.get("price"), "close_dollars", "close"),
+             float(c.get("volume_fp") or c.get("volume") or 0)] for c in cs]
+
+
 def candles(m):
+    """Hourly candles for one market (slow path)."""
     t, series = m["ticker"], m["_series"]
     p = dict(start_ts=G.ts(m["open_time"]), end_ts=G.ts(m["close_time"]) + 3600, period_interval=60)
     urls = [f"{G.KALSHI}/series/{series}/markets/{t}/candlesticks",
@@ -56,12 +65,22 @@ def candles(m):
     for u in urls:
         j = G.get(u, p, tries=5, ok404=True)
         if j and j.get("candlesticks"):
-            return [[c["end_period_ts"],
-                     cents(c.get("yes_bid"), "close_dollars", "close"),
-                     cents(c.get("yes_ask"), "close_dollars", "close"),
-                     cents(c.get("price"), "close_dollars", "close"),
-                     float(c.get("volume_fp") or c.get("volume") or 0)] for c in j["candlesticks"]]
+            return slim(j["candlesticks"])
     return []
+
+
+def event_candles(ms):
+    """{ticker: candles} for one event's markets in a single request, else one market at a time."""
+    got = {}
+    if ms[0]["_source"] == "live":
+        p = dict(market_tickers=",".join(m["ticker"] for m in ms), period_interval=60,
+                 start_ts=min(G.ts(m["open_time"]) for m in ms),
+                 end_ts=max(G.ts(m["close_time"]) for m in ms) + 3600)
+        j = G.get(f"{G.KALSHI}/markets/candlesticks", p, tries=5, ok404=True) or {}
+        for x in j.get("markets", []):
+            if x.get("candlesticks"):
+                got[x["market_ticker"]] = slim(x["candlesticks"])
+    return {m["ticker"]: got.get(m["ticker"]) or candles(m) for m in ms}, len(got)
 
 
 def kalshi(shard=0, shards=1):
@@ -78,20 +97,27 @@ def kalshi(shard=0, shards=1):
                 m.update(_city=key, _kind=kind)
             print(f"{series}: {len(seen)} markets, {len(keep)} in range", flush=True)
             todo += keep
-    ok = 0
+    events = {}
+    for m in todo:
+        events.setdefault(m["event_ticker"], []).append(m)
+    events = list(events.values())
+    ok = fast = 0
     t0 = time.time()
-    with gzip.open(os.path.join(OUT, f"kalshi_{shard}.jsonl.gz"), "wt") as f, ThreadPoolExecutor(4) as ex:
-        for i, (m, cs) in enumerate(zip(todo, ex.map(candles, todo))):
-            ok += bool(cs)
-            if i == 0:
-                print("first market", {k: v for k, v in m.items() if k != "rules_primary"}, cs[:3])
-            f.write(json.dumps(dict(
-                city=m["_city"], kind=m["_kind"], date=event_date(m["event_ticker"]).isoformat(),
-                ticker=m["ticker"], type=m.get("strike_type"), floor=m.get("floor_strike"),
-                cap=m.get("cap_strike"), result=m["result"], value=m.get("expiration_value"),
-                open=m["open_time"], close=m["close_time"], c=cs), separators=(",", ":")) + "\n")
-            if i % 1000 == 0:
-                print(f"  candles {i}/{len(todo)}, {ok} ok, {time.time() - t0:.0f}s", flush=True)
+    with gzip.open(os.path.join(OUT, f"kalshi_{shard}.jsonl.gz"), "wt") as f, \
+            ThreadPoolExecutor(4) as ex:
+        for i, (ms, (cs, n)) in enumerate(zip(events, ex.map(event_candles, events))):
+            fast += n
+            for m in ms:
+                c = cs[m["ticker"]]
+                ok += bool(c)
+                f.write(json.dumps(dict(
+                    city=m["_city"], kind=m["_kind"], date=event_date(m["event_ticker"]).isoformat(),
+                    ticker=m["ticker"], type=m.get("strike_type"), floor=m.get("floor_strike"),
+                    cap=m.get("cap_strike"), result=m["result"], value=m.get("expiration_value"),
+                    open=m["open_time"], close=m["close_time"], c=c), separators=(",", ":")) + "\n")
+            if i % 50 == 0:
+                print(f"  events {i}/{len(events)}, {ok} markets ok, {fast} in bulk, "
+                      f"{time.time() - t0:.0f}s", flush=True)
     print(f"candles for {ok}/{len(todo)} markets")
 
 
