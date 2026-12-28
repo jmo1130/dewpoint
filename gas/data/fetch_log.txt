@@ -1,0 +1,20 @@
+candles KXAAAGASW: 1284 markets
+candle fail KXAAAGASW-26MAR16-4.270
+candle fail KXAAAGASW-26MAR16-4.230
+candle fail KXAAAGASW-26MAR16-4.190
+candle fail KXAAAGASW-26MAR16-4.150
+candle fail KXAAAGASW-26MAR16-4.110
+candles KXAAAGASW: ok 1263 fail 21
+candles KXAAAGASM: 573 markets
+candle fail KXAAAGASM-26DEC31-3.40
+candles KXAAAGASM: ok 572 fail 1
+saved kalshi_gas_candles_wm
+candles KXAAAGASDCA: 700 markets
+candles KXAAAGASDCA: ok 700 fail 0
+candles KXAAAGASDFL: 700 markets
+candles KXAAAGASDFL: ok 700 fail 0
+candles KXAAAGASDTX: 700 markets
+candles KXAAAGASDTX: ok 700 fail 0
+candles KXAAAGASDNY: 700 markets
+candles KXAAAGASDNY: ok 700 fail 0
+saved kalshi_gas_candles_states
