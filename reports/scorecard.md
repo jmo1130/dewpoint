@@ -1,6 +1,6 @@
 # Dewpoint scorecard
 
-Generated 2027-01-01 17:11 UTC. First priced snapshot per city, market, day and lead, settled on the value Kalshi resolved on (NWS Daily Climate Report via The Weather Company). Market = Kalshi mid price at the time of the snapshot, normalised per event.
+Generated 2027-01-01 21:52 UTC. First priced snapshot per city, market, day and lead, settled on the value Kalshi resolved on (NWS Daily Climate Report via The Weather Company). Market = Kalshi mid price at the time of the snapshot, normalised per event.
 
 ## Daily highs
 
